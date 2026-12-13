@@ -189,12 +189,23 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .tk .go .btn.b-chalk{background:var(--night);color:#fff}
 .tk.hot{outline:4px solid var(--clay);outline-offset:-4px}
 .tk .flag{position:absolute;top:0;right:24px;background:var(--clay);color:#fff;font-size:14px;padding:4px 10px}
+.flow{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:none}
+.flow li{display:flex;gap:14px;align-items:flex-start;background:rgba(7,20,12,.45);border:2px solid rgba(243,239,230,.25);padding:18px}
+.flow b{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--clay);color:#fff;font:400 26px Anton,sans-serif}
+.flow h3{font-size:24px;margin:2px 0 4px}
+.flow p{margin:0;color:#d5e3d8;font-size:15px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}}
 .pr .fine{text-align:center;color:#b9cdbf;margin-top:22px;font-size:15px}
 @media(max-width:900px){.tix{grid-template-columns:1fr}}
 </style>
 <section id="pricing" class="pr">
   <div class="wrap">
-    <div class="sh"><div><h2>Pick your ticket</h2><p>Pay securely with Stripe. Right after checkout you'll land on a short form to send us your clip. Your reel lands in your inbox within 72 hours.</p></div></div>
+    <div class="sh"><div><h2>Pick your ticket</h2><p>Ordering takes about 3 minutes, all in one go:</p></div></div>
+    <ol class="flow">
+      <li><b>1</b><div><h3>Pay</h3><p>Pick a reel below and check out securely with Stripe.</p></div></li>
+      <li><b>2</b><div><h3>Send your clip</h3><p>Right after you pay, you're taken straight to our order form. Upload the video (or paste a link) and tell us about the moment.</p></div></li>
+      <li><b>3</b><div><h3>Get your reel</h3><p>Hit submit and you're done. Your reel arrives by email within 72 hours.</p></div></li>
+    </ol>
     <div class="tix">
       <div class="tk">
         <div class="stub"><div><div class="cond">General admission</div><h3>Highlight Reel</h3></div><div class="px"><sup>$</sup>25</div></div>
@@ -213,7 +224,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
         <div class="go"><a class="btn b-chalk" data-pay="stripeBundle" href="#">Buy 3-clip bundle</a></div>
       </div>
     </div>
-    <p class="fine"><b>After you pay, you'll go straight to a quick 2-minute form to send your clip.</b></p>
+    <p class="fine"><b>After you pay, you'll go straight to a quick 2-minute form to send your clip.</b> Uploading a video asks you to sign in with Google. No Google account? Paste a link or email it instead.</p>
   </div>
 </section>
 
@@ -236,7 +247,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
     <div class="lineup">
       <div class="lh"><div>#</div><div>How it works</div></div>
       <div class="ln"><div class="n">1</div><div class="t"><h3>Pick and pay</h3><p>Choose your reel and check out with Stripe.</p></div></div>
-      <div class="ln"><div class="n">2</div><div class="t"><h3>Send your clip</h3><p>Right after checkout you'll go straight to our order form. Upload the video or paste a link from GameChanger, Google Drive, Dropbox, iCloud or YouTube. Or just email it.</p></div></div>
+      <div class="ln"><div class="n">2</div><div class="t"><h3>Fill out the order form</h3><p>You're sent there automatically right after you pay. Upload the video or paste a link from GameChanger, Google Drive, Dropbox, iCloud or YouTube, then hit submit.</p></div></div>
       <div class="ln"><div class="n">3</div><div class="t"><h3>We build it</h3><p>A coach finds the moment, traces the ball, checks every number and puts it in your team's colors.</p></div></div>
       <div class="ln"><div class="n">4</div><div class="t"><h3>Post it</h3><p>Your reel arrives within 72 hours, ready for Instagram, TikTok, Facebook, YouTube, the team page or recruiting.</p></div></div>
     </div>
@@ -259,16 +270,16 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 </style>
 <section id="order" class="order">
   <div class="wrap">
-    <div class="sh"><div><h2>Send your clip</h2><p>Paid but closed the form? No worries. Open it again here. It takes about 2 minutes.</p></div></div>
+    <div class="sh"><div><h2>Already paid?</h2><p>After checkout you should have landed on our order form automatically. If you closed it before submitting, open it again here.</p></div></div>
     <div class="card2">
-      <h3>Have these ready</h3>
+      <h3>What the form asks for</h3>
       <ul>
         <li>The clip: upload it from your phone, or paste a link (GameChanger, Google Drive, Dropbox, iCloud, YouTube)</li>
         <li>Player name, team, age group and jersey #</li>
         <li>What the moment is, plus radar velo if you have it</li>
         <li>Team colors and logo, if you'd like them on the reel</li>
       </ul>
-      <a id="formBtn" class="btn b-clay" href="#" target="_blank" rel="noopener">Open the order form</a>
+      <a id="formBtn" class="btn b-clay" href="#" target="_blank" rel="noopener">Reopen the order form</a>
       <p class="alt"><b>Trouble with the form or uploading?</b> No problem. Email everything to <a class="mail" href="#"></a>: your name, the player's name, which reel you bought, and the video or a link to it. We'll take it from there.</p>
     </div>
   </div>
