@@ -109,7 +109,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
       <h1>Every kid has a highlight. <em>We make it look big league.</em></h1>
       <p>Send us a game clip. We send back a ready-to-post reel for Instagram, TikTok, Facebook, YouTube or the team group chat, with ball traces, slow-mo zooms, your team's colors and real numbers like velo and exit velo.</p>
       <div class="ctas">
-        <a class="btn b-clay" href="#pricing">Order a reel · from $25</a>
+        <a class="btn b-clay" href="#pricing">Order a reel · intro price from $10</a>
         <a class="btn b-chalk" href="#examples">Watch examples</a>
       </div>
       <div class="stats">
@@ -195,12 +195,14 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .flow h3{font-size:24px;margin:2px 0 4px}
 .flow p{margin:0;color:#d5e3d8;font-size:15px}
 @media(max-width:900px){.flow{grid-template-columns:1fr}}
+.tk .px s{font-size:.42em;color:#7a8595;margin-right:8px;vertical-align:middle;text-decoration-thickness:2px;text-decoration-color:var(--clay)}
+.intro{display:inline-block;background:var(--clay);color:#fff;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:14px;padding:2px 10px;margin-right:6px;transform:rotate(-2deg)}
 .pr .fine{text-align:center;color:#b9cdbf;margin-top:22px;font-size:15px}
 @media(max-width:900px){.tix{grid-template-columns:1fr}}
 </style>
 <section id="pricing" class="pr">
   <div class="wrap">
-    <div class="sh"><div><h2>Pick your ticket</h2><p>Ordering takes about 3 minutes, all in one go:</p></div></div>
+    <div class="sh"><div><h2>Pick your ticket</h2><p><span class="intro">Intro pricing</span> Launch prices for a limited time. Ordering takes about 3 minutes, all in one go:</p></div></div>
     <ol class="flow">
       <li><b>1</b><div><h3>Pay</h3><p>Pick a reel below and check out securely with Stripe.</p></div></li>
       <li><b>2</b><div><h3>Send your clip</h3><p>Right after you pay, you're taken straight to our order form. Upload the video (or paste a link) and tell us about the moment.</p></div></li>
@@ -208,18 +210,18 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
     </ol>
     <div class="tix">
       <div class="tk">
-        <div class="stub"><div><div class="cond">General admission</div><h3>Highlight Reel</h3></div><div class="px"><sup>$</sup>25</div></div>
+        <div class="stub"><div><div class="cond">General admission</div><h3>Highlight Reel</h3></div><div class="px"><s>$25</s><sup>$</sup>10</div></div>
         <ul><li>Ball trace on the big moment</li><li>Slow-mo zoom</li><li>Team colors, logo and player card</li><li>Sized for any app, with game audio</li></ul>
         <div class="go"><a class="btn b-chalk" data-pay="stripeReel" href="#">Buy highlight reel</a></div>
       </div>
       <div class="tk hot">
         <span class="flag cond">Most popular</span>
-        <div class="stub"><div><div class="cond">Box seats</div><h3>Velo Reel</h3></div><div class="px"><sup>$</sup>35</div></div>
+        <div class="stub"><div><div class="cond">Box seats</div><h3>Velo Reel</h3></div><div class="px"><s>$35</s><sup>$</sup>15</div></div>
         <ul><li>Everything in the Highlight Reel</li><li>Pitch velo from your radar or PG/GameChanger data</li><li>Exit velo and distance when the clip supports it</li><li>Pitch-by-pitch at-bat card</li><li>"Plays like" big-league equivalent</li></ul>
         <div class="go"><a class="btn b-clay" data-pay="stripeVelo" href="#">Buy velo reel</a></div>
       </div>
       <div class="tk">
-        <div class="stub"><div><div class="cond">Season pass</div><h3>3-Clip Bundle</h3></div><div class="px"><sup>$</sup>50</div></div>
+        <div class="stub"><div><div class="cond">Season pass</div><h3>3-Clip Bundle</h3></div><div class="px"><s>$50</s><sup>$</sup>25</div></div>
         <ul><li>Up to 3 clips in one reel</li><li>Traces and slow-mo on each</li><li>Each clip in its own team's colors</li><li>Great for season recaps and showcases</li></ul>
         <div class="go"><a class="btn b-chalk" data-pay="stripeBundle" href="#">Buy 3-clip bundle</a></div>
       </div>
@@ -360,7 +362,7 @@ footer a{color:var(--chalk);text-decoration:none}
   const ig=document.getElementById('igLink');ig.textContent='@'+CONFIG.instagram;ig.href='https://instagram.com/'+CONFIG.instagram;
   document.getElementById('yr').textContent=new Date().getFullYear();
 
-  const pk={reel:'Highlight Reel ($25)',velo:'Velo / Exit-Velo Reel ($35)',bundle:'3-Clip Bundle ($50)'};
+  const pk={reel:'Highlight Reel',velo:'Velo / Exit-Velo Reel',bundle:'3-Clip Bundle'};
   const p=new URLSearchParams(location.search).get('pkg');
   let fu=CONFIG.orderForm;
   if(p in pk) fu+='?usp=pp_url&entry.1161313584='+encodeURIComponent(pk[p])+'&entry.569756093=Yes';
