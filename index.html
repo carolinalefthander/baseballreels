@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseball Reel IQ | Baseball &amp; Softball Highlight Reels</title>
+<meta name="claude:search" content="A sales and order page for baseball and softball highlight reels. Visitors watch example reels, pick one of three packages, pay through a checkout link and open an order form to send their game clip. Night-ballpark styling with clay-orange accents, chalk lines, ticket-stub pricing and a scorecard-style order card. Also: landing page, sports video service, order form.">
+<meta name="description" content="Ready-to-post baseball and softball highlight reels with ball traces, slow-mo zooms, team colors and real velo. Built by a coach, delivered in 72 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* ===================== EDIT THESE ===================== */
+const CONFIG = {
+  orderEmail:  "info@carolinalefthander.com",                 // where orders and clips go
+  stripeReel:  "https://buy.stripe.com/cNieVd7cZ6Jm4MD1Bn9bO02",  // $25 Highlight Reel payment link
+  stripeVelo:  "https://buy.stripe.com/7sYbJ1eFrgjWendbbX9bO04",  // $35 Velo / Exit-Velo Reel payment link
+  stripeBundle:"https://buy.stripe.com/14A14napb4Be4MDbbX9bO05",  // $50 3-Clip Bundle payment link
+  instagram:   "leftybaseballiq",
+  orderForm:   "https://docs.google.com/forms/d/e/1FAIpQLSfZexyzlD8D12pv99b1q3PwyNb8mB6rMyo7sivHpSbanWR8tw/viewform"
+};
+/* ====================================================== */
+</script>
+<style>
+:root{--night:#0b1422;--night2:#132036;--clay:#d4683a;--clay2:#b8542a;--chalk:#f3efe6;--grass:#17462d;--stitch:#d23a3a;--mute:#9aa8bb;--ink:#111a26}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--night);color:var(--chalk);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.3px}
+.cond{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.8px;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.b-clay{background:var(--clay);color:#fff}
+.b-chalk{background:var(--chalk);color:var(--night)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(11,20,34,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--clay)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{flex:none}
+.wm{font-family:Anton,sans-serif;font-size:24px;letter-spacing:.5px;line-height:1;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.wm b{font-weight:400;background:var(--clay);color:#fff;padding:3px 6px 2px;transform:skewX(-10deg);display:inline-block}
+.navl{display:flex;gap:22px;align-items:center}
+.navl a.nl{font-family:"Barlow Condensed";font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.8px;text-decoration:none;color:var(--mute)}
+.navl a.nl:hover{color:var(--chalk)}
+.navl .btn{min-height:42px;font-size:17px;padding:0 18px}
+@media(max-width:760px){.navl a.nl{display:none}.wm{font-size:20px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Baseball Reel IQ home">
+      <svg width="40" height="44" viewBox="0 0 40 44" aria-hidden="true">
+        <path d="M3 3h34v20L20 41 3 23z" fill="#f3efe6"/>
+        <path d="M8 8.5c2.5 4 2.5 10 0 14M32 8.5c-2.5 4-2.5 10 0 14" stroke="#d23a3a" stroke-width="1.8" fill="none" stroke-dasharray="2.2 1.8"/>
+        <path d="M15.5 12.5v14l11-7z" fill="#d4683a"/>
+      </svg>
+      <span class="wm">BASEBALL REEL <b>IQ</b></span>
+    </a>
+    <nav class="navl">
+      <a class="nl" href="#examples">Examples</a>
+      <a class="nl" href="#pricing">Pricing</a>
+      <a class="nl" href="#how">How it works</a>
+      <a class="btn b-clay" href="#pricing">Order a reel</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 78% 10%,#1d3254 0,transparent 65%),var(--night);padding:56px 0 0}
+.hero .diamond{position:absolute;right:-120px;top:40px;width:760px;opacity:.13;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.kick{color:var(--clay);font-size:18px}
+.hero h1{font-size:clamp(50px,7vw,90px);margin:14px 0 18px;line-height:.92}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.hero p{font-size:20px;color:#c7d0dc;max-width:520px;margin:0 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.stats{display:flex;gap:0;border-top:1px solid #2a3a55;margin-bottom:56px}
+.stats div{padding:14px 22px 0 0;margin-right:22px;border-right:1px solid #2a3a55}
+.stats div:last-child{border:0}
+.stats b{display:block;font-family:Anton;font-weight:400;font-size:34px;line-height:1;color:var(--chalk)}
+.stats span{font-family:"Barlow Condensed";font-weight:600;text-transform:uppercase;letter-spacing:.7px;font-size:14px;color:var(--mute)}
+.phones{position:relative;height:560px}
+.ph{position:absolute;width:300px;aspect-ratio:4/5;background:#000;border:7px solid #1f2d44;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.ph video,.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.a{right:160px;top:0;transform:rotate(-6deg);opacity:.75}
+.ph.b{right:10px;top:70px;width:330px;z-index:2}
+.clay{height:22px;background:repeating-linear-gradient(90deg,var(--clay) 0 60px,var(--clay2) 60px 62px);position:relative;z-index:3}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .phones{height:470px;max-width:420px;margin:0 auto;width:100%}
+  .ph{width:230px}.ph.b{width:260px;right:6px;top:70px}.ph.a{right:auto;left:0;top:20px}
+  .stats{margin-bottom:26px}
+}
+</style>
+<section class="hero">
+  <svg class="diamond" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#f3efe6" stroke-width="2"><path d="M200 380 L380 200 L200 20 L20 200 Z"/><circle cx="200" cy="215" r="22"/><path d="M200 380 L20 200M200 380 L380 200" stroke-width="4"/><rect x="190" y="10" width="20" height="20" transform="rotate(45 200 20)"/><rect x="370" y="190" width="20" height="20" transform="rotate(45 380 200)"/><rect x="10" y="190" width="20" height="20" transform="rotate(45 20 200)"/></g></svg>
+  <div class="wrap">
+    <div>
+      <div class="cond kick">Baseball &amp; softball highlight reels</div>
+      <h1>Every kid has a highlight. <em>We make it look big league.</em></h1>
+      <p>Send us a game clip. We send back a ready-to-post reel for Instagram, TikTok, Facebook, YouTube or the team group chat, with ball traces, slow-mo zooms, your team's colors and real numbers like velo and exit velo.</p>
+      <div class="ctas">
+        <a class="btn b-clay" href="#pricing">Order a reel · from $25</a>
+        <a class="btn b-chalk" href="#examples">Watch examples</a>
+      </div>
+      <div class="stats">
+        <div><b>72 HR</b><span>Delivery</span></div>
+        <div><b>ANY</b><span>Feed, story or Shorts</span></div>
+        <div><b>100%</b><span>Checked by a coach</span></div>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="ph a"><img src="homerun.jpg" alt="Example reel: home run with ball-flight trace"></div>
+      <div class="ph b"><video src="velo.mp4" poster="velo.jpg" autoplay muted loop playsinline aria-label="Example reel: strikeout with pitch velocity"></video></div>
+    </div>
+  </div>
+  <div class="clay"></div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<style>
+.tick{background:var(--chalk);color:var(--night);overflow:hidden;white-space:nowrap;border-bottom:4px solid var(--night)}
+.tick div{display:inline-block;padding:12px 0;animation:tk 32s linear infinite;font-family:"Barlow Condensed";font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:1px}
+.tick i{font-style:normal;color:var(--stitch);margin:0 18px}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<!-- ================= EXAMPLES ================= -->
+<style>
+.ex{padding:80px 0;background:var(--night)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sh h2{font-size:clamp(40px,6vw,64px)}
+.sh p{margin:6px 0 0;color:var(--mute);max-width:520px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border:2px solid #2a3a55;background:transparent;color:var(--chalk);font-size:22px;cursor:pointer}
+.arrows button:hover{border-color:var(--clay);color:var(--clay)}
+.reel-row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.card{flex:0 0 300px;scroll-snap-align:start}
+.vid{position:relative;aspect-ratio:4/5;background:#000;border:3px solid #24344f;overflow:hidden;cursor:pointer}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .snd{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;border:0;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;font-size:14px;padding:6px 10px;cursor:pointer;letter-spacing:.6px}
+.card .lab{display:inline-block;background:var(--clay);color:#fff;margin-top:12px;padding:3px 9px;font-size:15px}
+.card h3{font-size:24px;margin:8px 0 4px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+</style>
+<section id="examples" class="ex">
+  <div class="wrap">
+    <div class="sh">
+      <div><h2>Film room</h2><p>Real reels we've made for travel-ball players. Tap any one to watch with sound.</p></div>
+      <div class="arrows"><button id="prev" aria-label="Previous example">‹</button><button id="next" aria-label="Next example">›</button></div>
+    </div>
+    <div class="reel-row" id="row"></div>
+    <p class="note">Real game clips. Player names changed for privacy.</p>
+  </div>
+</section>
+
+<!-- ================= PRICING (ticket stubs) ================= -->
+<style>
+.pr{background:var(--grass);padding:80px 0;position:relative}
+.pr:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 80px,transparent 80px 160px);pointer-events:none}
+.pr .wrap{position:relative}
+.pr .sh p{color:#b9cdbf}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tk{background:var(--chalk);color:var(--ink);display:flex;flex-direction:column;position:relative;
+  -webkit-mask:radial-gradient(circle 13px at 0 118px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 118px,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 13px at 0 118px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 118px,#0000 98%,#000) right/51% 100% no-repeat}
+.tk .stub{height:118px;padding:20px 24px;border-bottom:2px dashed #c9c0ad;display:flex;justify-content:space-between;align-items:center}
+.tk .stub .cond{font-size:15px;color:#6b6152}
+.tk h3{font-size:28px;margin-top:4px}
+.tk .px{font-family:Anton;font-size:64px;line-height:1;color:var(--night)}
+.tk .px sup{font-size:28px;vertical-align:top;position:relative;top:6px}
+.tk ul{list-style:none;margin:0;padding:20px 24px 4px;flex:1}
+.tk li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #e2dbcc;font-size:16px}
+.tk li:before{content:"";position:absolute;left:0;top:13px;width:14px;height:14px;border-radius:50%;border:2px solid var(--stitch)}
+.tk li:after{content:"";position:absolute;left:4px;top:16px;width:6px;height:4px;border-left:2px solid var(--stitch);border-bottom:2px solid var(--stitch);transform:rotate(-45deg)}
+.tk .go{padding:18px 24px 24px}
+.tk .go .btn{width:100%}
+.tk .go .btn.b-chalk{background:var(--night);color:#fff}
+.tk.hot{outline:4px solid var(--clay);outline-offset:-4px}
+.tk .flag{position:absolute;top:0;right:24px;background:var(--clay);color:#fff;font-size:14px;padding:4px 10px}
+.pr .fine{text-align:center;color:#b9cdbf;margin-top:22px;font-size:15px}
+@media(max-width:900px){.tix{grid-template-columns:1fr}}
+</style>
+<section id="pricing" class="pr">
+  <div class="wrap">
+    <div class="sh"><div><h2>Pick your ticket</h2><p>Pay securely with Stripe. Then send us your clip. Your reel lands in your inbox within 72 hours.</p></div></div>
+    <div class="tix">
+      <div class="tk">
+        <div class="stub"><div><div class="cond">General admission</div><h3>Highlight Reel</h3></div><div class="px"><sup>$</sup>25</div></div>
+        <ul><li>Ball trace on the big moment</li><li>Slow-mo zoom</li><li>Team colors, logo and player card</li><li>Sized for any app, with game audio</li></ul>
+        <div class="go"><a class="btn b-chalk" data-pay="stripeReel" href="#">Buy highlight reel</a></div>
+      </div>
+      <div class="tk hot">
+        <span class="flag cond">Most popular</span>
+        <div class="stub"><div><div class="cond">Box seats</div><h3>Velo Reel</h3></div><div class="px"><sup>$</sup>35</div></div>
+        <ul><li>Everything in the Highlight Reel</li><li>Pitch velo from your radar or PG/GameChanger data</li><li>Exit velo and distance when the clip supports it</li><li>Pitch-by-pitch at-bat card</li><li>"Plays like" big-league equivalent</li></ul>
+        <div class="go"><a class="btn b-clay" data-pay="stripeVelo" href="#">Buy velo reel</a></div>
+      </div>
+      <div class="tk">
+        <div class="stub"><div><div class="cond">Season pass</div><h3>3-Clip Bundle</h3></div><div class="px"><sup>$</sup>50</div></div>
+        <ul><li>Up to 3 clips in one reel</li><li>Traces and slow-mo on each</li><li>Each clip in its own team's colors</li><li>Great for season recaps and showcases</li></ul>
+        <div class="go"><a class="btn b-chalk" data-pay="stripeBundle" href="#">Buy 3-clip bundle</a></div>
+      </div>
+    </div>
+    <p class="fine">After you pay, you'll come back here to send your clip.</p>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS (lineup card) ================= -->
+<style>
+.how{padding:80px 0;background:var(--night)}
+.lineup{background:var(--chalk);color:var(--ink);max-width:880px;margin:0 auto;border:3px solid var(--chalk);box-shadow:10px 10px 0 var(--clay)}
+.lineup .lh{background:var(--night2);color:var(--chalk);display:grid;grid-template-columns:70px 1fr;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:15px}
+.lineup .lh div{padding:10px 16px}
+.lineup .ln{display:grid;grid-template-columns:70px 1fr;border-top:1px solid #d6cdb9}
+.lineup .ln .n{font-family:Anton;font-size:40px;color:var(--stitch);display:grid;place-items:center;border-right:1px solid #d6cdb9}
+.lineup .ln .t{padding:16px 20px}
+.lineup h3{font-size:26px}
+.lineup p{margin:4px 0 0;color:#4d4638;font-size:16px}
+.how h2{font-size:clamp(40px,6vw,64px);text-align:center;margin-bottom:30px}
+</style>
+<section id="how" class="how">
+  <div class="wrap">
+    <h2>Today's lineup</h2>
+    <div class="lineup">
+      <div class="lh"><div>#</div><div>How it works</div></div>
+      <div class="ln"><div class="n">1</div><div class="t"><h3>Pick and pay</h3><p>Choose your reel and check out with Stripe.</p></div></div>
+      <div class="ln"><div class="n">2</div><div class="t"><h3>Send your clip</h3><p>Share a link from GameChanger, Google Drive, Dropbox, iCloud, YouTube or anywhere else. Or just email the video.</p></div></div>
+      <div class="ln"><div class="n">3</div><div class="t"><h3>We build it</h3><p>A coach finds the moment, traces the ball, checks every number and puts it in your team's colors.</p></div></div>
+      <div class="ln"><div class="n">4</div><div class="t"><h3>Post it</h3><p>Your reel arrives within 72 hours, ready for Instagram, TikTok, Facebook, YouTube, the team page or recruiting.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ORDER ================= -->
+<style>
+.order{padding:80px 0;background:var(--night2);border-top:4px solid var(--clay)}
+.order h2{font-size:clamp(40px,6vw,64px)}
+.order .sh p{color:var(--mute)}
+.card2{max-width:820px;margin:0 auto;background:var(--chalk);color:var(--ink);padding:30px;background-image:linear-gradient(#e3dccb 1px,transparent 1px),linear-gradient(90deg,#e3dccb 1px,transparent 1px);background-size:28px 28px}
+.card2 h3{font-size:28px;margin-bottom:10px}
+.card2 ul{margin:0 0 22px;padding-left:20px}
+.card2 li{margin:5px 0}
+.card2 .btn{width:100%;min-height:60px;font-size:22px}
+.card2 .alt{margin:18px 0 0;padding-top:16px;border-top:2px dashed #c9c0ad;font-size:16px;color:#4d4638}
+.card2 .alt b{color:var(--ink)}
+.card2 .alt a{color:var(--clay2);font-weight:600}
+</style>
+<section id="order" class="order">
+  <div class="wrap">
+    <div class="sh"><div><h2>Send your clip</h2><p>Already paid? Fill out our quick order form. It takes about 2 minutes.</p></div></div>
+    <div class="card2">
+      <h3>Have these ready</h3>
+      <ul>
+        <li>The clip: upload it from your phone, or paste a link (GameChanger, Google Drive, Dropbox, iCloud, YouTube)</li>
+        <li>Player name, team, age group and jersey #</li>
+        <li>What the moment is, plus radar velo if you have it</li>
+        <li>Team colors and logo, if you'd like them on the reel</li>
+      </ul>
+      <a id="formBtn" class="btn b-clay" href="#" target="_blank" rel="noopener">Open the order form</a>
+      <p class="alt"><b>Trouble with the form or uploading?</b> No problem. Email everything to <a class="mail" href="#"></a>: your name, the player's name, which reel you bought, and the video or a link to it. We'll take it from there.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMISE + FAQ ================= -->
+<style>
+.faqs{padding:80px 0;background:var(--night)}
+.faqs .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.promise{border:3px solid var(--clay);padding:28px;align-self:start}
+.promise h2{font-size:40px;margin-bottom:12px}
+.promise p{color:#c7d0dc;margin:0}
+details{border-bottom:1px solid #2a3a55;padding:18px 0}
+summary{font-family:"Barlow Condensed";font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--clay);font-size:26px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:10px 0 0;color:var(--mute)}
+@media(max-width:900px){.faqs .wrap{grid-template-columns:1fr}}
+</style>
+<section class="faqs">
+  <div class="wrap">
+    <div class="promise">
+      <h2>Our numbers promise</h2>
+      <p>We only put a number on a reel when we can stand behind it. Radar readings come from you or the scorekeeping app. Video estimates like exit velo are measured carefully and shown only when the clip supports them. If your clip can't support a number, we'll tell you before we start.</p>
+    </div>
+    <div>
+      <details><summary>What clips work best?</summary><p>Any baseball or softball game clip where you can see the moment: GameChanger clips, phone video or Perfect Game video. Behind home plate or down the line is great. For velo, a clip that shows the pitch from release to the catch helps most.</p></details>
+      <details><summary>Do you do softball?</summary><p>Yes. Softball reels get the same traces, slow-mo and team look. For pitching velo we use the right circle distance for the age group, and the "plays like" comparison is made for softball.</p></details>
+      <details><summary>Do I need radar for a velo reel?</summary><p>No. If you have it, from a Pocket Radar, Perfect Game or GameChanger pitch data, send it and we'll use it. If not, we'll estimate from video when the clip allows and let you know if it doesn't.</p></details>
+      <details><summary>Can I get changes?</summary><p>Yes. If we got a name, number or color wrong, we'll fix it. Just reply to your delivery email.</p></details>
+      <details><summary>Who makes the reels?</summary><p>A travel-ball coach in Wilmington, NC. Every reel is built and checked by hand by people who know the game.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<style>
+footer{background:#070d17;border-top:2px solid var(--clay);padding:30px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer a{color:var(--chalk);text-decoration:none}
+</style>
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Baseball Reel IQ · A Carolina Lefthander LLC company · Wilmington, NC</div>
+    <div><a id="igLink" href="#"></a> · <a class="mail" href="#"></a></div>
+  </div>
+</footer>
+
+<script>
+{
+  const EX=[
+    {src:'velo.mp4',poster:'velo.jpg',lab:'Velo reel',t:'64 MPH. Strike three.',d:'PG radar velo, pitch-by-pitch card, ball trace and slow-mo.'},
+    {src:'homerun.mp4',poster:'homerun.jpg',lab:'Exit-velo reel',t:'Gone. 290 feet.',d:'Full ball-flight trace with exit velo, launch, hang time and carry.'},
+    {src:'exitvelo.mp4',poster:'exitvelo.jpg',lab:'Exit-velo reel',t:'Off the wall, 233 feet',d:'Exit velo, launch angle and distance measured from the video.'},
+    {src:'catch.mp4',poster:'catch.jpg',lab:'Highlight reel',t:'Tracking it down',d:'Slow-mo zoom on the read, the route and the catch.'},
+    {src:'double.mp4',poster:'double.jpg',lab:'Highlight reel',t:'First-pitch double',d:'Ball trace on a line drive off 12U Major pitching.'}
+  ];
+  const row=document.getElementById('row');
+  row.innerHTML=EX.map((e,i)=>`<div class="card"><div class="vid" data-i="${i}"><video src="${e.src}" poster="${e.poster}" muted loop playsinline preload="metadata"></video><button class="snd" type="button">▶ Play</button></div><div class="lab cond">${e.lab}</div><h3>${e.t}</h3><p>${e.d}</p></div>`).join('');
+  row.querySelectorAll('.vid').forEach(v=>{
+    const vid=v.querySelector('video'),b=v.querySelector('.snd');
+    v.addEventListener('click',()=>{
+      row.querySelectorAll('video').forEach(o=>{if(o!==vid){o.pause();o.muted=true;o.nextElementSibling.textContent='▶ Play';}});
+      if(vid.paused||vid.muted){vid.muted=false;vid.currentTime=0;vid.play().catch(()=>{});b.textContent='■ Stop';}
+      else{vid.pause();vid.muted=true;b.textContent='▶ Play';}
+    });
+  });
+  const step=()=>row.querySelector('.card').offsetWidth+18;
+  document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
+  document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
+
+  const T=['Ball traces','Slow-mo zooms','Real velo','Exit velo','Team colors & logos','Baseball & softball','Post anywhere','72-hour delivery','Checked by a coach'];
+  const s=T.map(x=>x+'<i>◆</i>').join('');document.getElementById('tk').innerHTML=s+s;
+
+  document.querySelectorAll('[data-pay]').forEach(a=>{a.href=CONFIG[a.dataset.pay];a.target='_blank';a.rel='noopener';});
+  document.querySelectorAll('.mail').forEach(a=>{a.textContent=CONFIG.orderEmail;a.href='mailto:'+CONFIG.orderEmail;});
+  const ig=document.getElementById('igLink');ig.textContent='@'+CONFIG.instagram;ig.href='https://instagram.com/'+CONFIG.instagram;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  const pk={reel:'Highlight Reel ($25)',velo:'Velo / Exit-Velo Reel ($35)',bundle:'3-Clip Bundle ($50)'};
+  const p=new URLSearchParams(location.search).get('pkg');
+  let fu=CONFIG.orderForm;
+  if(p in pk) fu+='?usp=pp_url&entry.1161313584='+encodeURIComponent(pk[p])+'&entry.569756093=Yes';
+  document.getElementById('formBtn').href=fu;
+}
+</script>
+</body>
+</html>
