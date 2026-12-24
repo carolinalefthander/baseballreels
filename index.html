@@ -64,6 +64,15 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 </head>
 <body>
 
+<!-- ================= BETA CREW BANNER (auto-hides after Dec 31, 2026) ================= -->
+<style>
+.beta{background:linear-gradient(90deg,#1f7a46,#17462d);color:#fff;text-align:center;padding:10px 16px;font:600 16px/1.4 Barlow,system-ui,sans-serif;border-bottom:2px solid #e8be5a}
+.beta b{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.6px;color:#e8be5a;margin-right:6px;text-transform:uppercase}
+.beta a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:760px){.beta{font-size:14px;padding:8px 12px}}
+</style>
+<div class="beta" id="betaBanner" role="region" aria-label="Beta test crew"><b>Join our beta test crew</b> Through Dec 31, send us a hitting or fielding clip and get a free analysis while we fine-tune our software. <a href="mailto:info@carolinalefthander.com?subject=Beta%20crew">Email info@carolinalefthander.com</a></div>
+<script>try{if(new Date()>new Date('2027-01-01T05:00:00Z'))document.getElementById('betaBanner').remove()}catch(e){}</script>
 <!-- ================= TOP BAR ================= -->
 <style>
 .top{position:sticky;top:0;z-index:20;background:rgba(11,20,34,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--clay)}
