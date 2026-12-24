@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(Date.now()<Date.parse("2027-01-01T05:00:00Z"))document.documentElement.classList.add("free");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baseball Reel IQ | Highlight Reels + At-Home Training With Former Pros</title>
@@ -71,7 +72,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .beta a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:760px){.beta{font-size:14px;padding:8px 12px}}
 </style>
-<div class="beta" id="betaBanner" role="region" aria-label="Beta test crew"><b>Join our beta test crew</b> Through Dec 31, send us a hitting or fielding clip and get a free analysis while we fine-tune our software. <a href="mailto:info@carolinalefthander.com?subject=Beta%20crew">Email info@carolinalefthander.com</a></div>
+<div class="beta" id="betaBanner" role="region" aria-label="Beta test crew"><b>Everything is free through Dec 31</b> Send us a game or practice clip and get a free reel or pro review while we fine-tune our software. <a href="mailto:info@carolinalefthander.com?subject=Beta%20crew">Email info@carolinalefthander.com</a></div>
 <script>try{if(new Date()>new Date('2027-01-01T05:00:00Z'))document.getElementById('betaBanner').remove()}catch(e){}</script>
 <!-- ================= TOP BAR ================= -->
 <style>
@@ -315,34 +316,53 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .pr .fine{text-align:center;color:#b9cdbf;margin-top:22px;font-size:15px}
 @media(max-width:900px){.tix{grid-template-columns:1fr}}
 </style>
+
+<style>
+.ifree{display:none}html.free .ifree{display:inline}html.free .ipaid{display:none}
+html.free div.ifree,html.free p.ifree{display:block}
+.tk .stub{position:relative}
+html.free .tk .px{filter:blur(5px);opacity:.6;user-select:none}
+.freetag{display:none;position:absolute;right:18px;bottom:-22px;transform:rotate(-4deg);background:#1f7a46;color:#fff;font-family:Anton,sans-serif;font-size:26px;z-index:2;letter-spacing:1px;padding:4px 16px;border:3px solid #e8be5a;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+html.free .freetag{display:block}
+.soontag{position:absolute;right:18px;bottom:-18px;transform:rotate(-4deg);z-index:2;background:var(--night);color:#e8be5a;font-family:Anton,sans-serif;font-size:22px;letter-spacing:1px;padding:4px 12px;border:2px solid #e8be5a;border-radius:6px}
+.tk.soon .px{filter:blur(5px);opacity:.6;user-select:none}
+.freenote{display:none;background:linear-gradient(90deg,#1f7a46,#17462d);color:#fff;border:2px solid #e8be5a;border-radius:10px;padding:16px 20px;margin:0 0 24px;text-align:center;font-size:17px}
+.freenote b{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.6px;color:#e8be5a;font-size:24px;display:block;margin-bottom:4px;text-transform:uppercase}
+html.free .freenote{display:block}
+.tix.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tix+.tix{margin-top:22px}
+.tr h3.grp{margin:34px 0 14px;font-size:30px}
+@media(max-width:900px){.tix.two{grid-template-columns:1fr}}
+</style>
 <section id="pricing" class="pr">
   <div class="wrap">
-    <div class="sh"><div><h2>Pick your ticket</h2><p><span class="intro">Intro pricing</span> Launch prices for a limited time. Ordering takes about 3 minutes, all in one go:</p></div></div>
+    <div class="sh"><div><h2>Pick your ticket</h2><p class="ipaid"><span class="intro">Intro pricing</span> Launch prices for a limited time. Ordering takes about 3 minutes, all in one go:</p><p class="ifree"><span class="intro">Free this week</span> Every reel is free through Dec 31 while we fine-tune our software. Ordering takes about 2 minutes:</p></div></div>
     <ol class="flow">
-      <li><b>1</b><div><h3>Pay</h3><p>Pick a reel below and check out securely with Stripe.</p></div></li>
-      <li><b>2</b><div><h3>Send your clip</h3><p>Right after you pay, you're taken straight to our order form. Upload the video (or paste a link) and tell us about the moment.</p></div></li>
+      <li><b>1</b><div><h3><span class="ipaid">Pay</span><span class="ifree">Pick a reel</span></h3><p><span class="ipaid">Pick a reel below and check out securely with Stripe.</span><span class="ifree">Choose a reel below. No payment needed this week.</span></p></div></li>
+      <li><b>2</b><div><h3>Send your clip</h3><p><span class="ipaid">Right after you pay, you're taken straight to our order form.</span><span class="ifree">The button takes you straight to our order form.</span> Upload the video (or paste a link) and tell us about the moment.</p></div></li>
       <li><b>3</b><div><h3>Get your reel</h3><p>Hit submit and you're done. Your reel arrives by email within 72 hours.</p></div></li>
     </ol>
+    <div class="freenote"><b>Free through Dec 31</b>We're fine-tuning our software, so every reel and review is free this week. Real prices are shown blurred.</div>
     <div class="tix">
       <div class="tk">
-        <div class="stub"><div><div class="cond">General admission</div><h3>Highlight Reel</h3></div><div class="px"><s>$25</s><sup>$</sup>10</div></div>
-        <ul><li>Ball trace on the big moment</li><li>Slow-mo zoom</li><li>Team colors, logo and player card</li><li>Sized for any app, with game audio</li></ul>
-        <div class="go"><a class="btn b-chalk" data-pay="stripeReel" href="#">Buy highlight reel</a></div>
+        <div class="stub"><div><div class="cond">General admission</div><h3>Highlight Reel</h3></div><div class="px"><s>$25</s><sup>$</sup>10</div><span class="freetag">FREE</span></div>
+        <ul><li><b>One at-bat or play</b></li><li>Ball trace on the big moment</li><li>Slow-mo zoom</li><li>Team colors, logo and player card</li><li>Sized for any app, with game audio</li></ul>
+        <div class="go"><a class="btn b-chalk" data-pay="stripeReel" href="#"><span class="ipaid">Buy highlight reel</span><span class="ifree">Send your clip free</span></a></div>
       </div>
       <div class="tk hot">
         <span class="flag cond">Most popular</span>
-        <div class="stub"><div><div class="cond">Box seats</div><h3>Velo Reel</h3></div><div class="px"><s>$35</s><sup>$</sup>15</div></div>
-        <ul><li>Everything in the Highlight Reel</li><li>Pitch velo when provided</li><li>Beta: pitch velo from video</li><li>Exit velo and distance when the clip supports it</li><li>Pitch-by-pitch at-bat card</li><li>"Plays like" big-league equivalent</li></ul>
-        <div class="go"><a class="btn b-clay" data-pay="stripeVelo" href="#">Buy velo reel</a></div>
+        <div class="stub"><div><div class="cond">Box seats</div><h3>Velo Reel</h3></div><div class="px"><s>$35</s><sup>$</sup>15</div><span class="freetag">FREE</span></div>
+        <ul><li><b>One at-bat or pitch</b></li><li>Everything in the Highlight Reel</li><li>Pitch velo when provided</li><li>Beta: pitch velo from video</li><li>Exit velo and distance when the clip supports it</li><li>Pitch-by-pitch at-bat card</li><li>"Plays like" big-league equivalent</li></ul>
+        <div class="go"><a class="btn b-clay" data-pay="stripeVelo" href="#"><span class="ipaid">Buy velo reel</span><span class="ifree">Send your clip free</span></a></div>
       </div>
       <div class="tk">
-        <div class="stub"><div><div class="cond">Season pass</div><h3>3-Clip Bundle</h3></div><div class="px"><s>$50</s><sup>$</sup>25</div></div>
-        <ul><li>Up to 3 clips in one reel</li><li>Traces and slow-mo on each</li><li>Each clip in its own team's colors</li><li>Great for season recaps and showcases</li></ul>
-        <div class="go"><a class="btn b-chalk" data-pay="stripeBundle" href="#">Buy 3-clip bundle</a></div>
+        <div class="stub"><div><div class="cond">Season pass</div><h3>3-Clip Bundle</h3></div><div class="px"><s>$50</s><sup>$</sup>25</div><span class="freetag">FREE</span></div>
+        <ul><li><b>Up to 3 clips in one reel</b></li><li>Traces and slow-mo on each</li><li>Each clip in its own team's colors</li><li>Great for season recaps and showcases</li></ul>
+        <div class="go"><a class="btn b-chalk" data-pay="stripeBundle" href="#"><span class="ipaid">Buy 3-clip bundle</span><span class="ifree">Send your clip free</span></a></div>
       </div>
     </div>
     <div class="mbg"><div class="seal cond">100%<small>Money back</small></div><div><h3>Love it or your money back</h3><p>If you're not happy with your reel for any reason, reply to your delivery email and we'll refund you in full. No questions, no hassle.</p></div></div>
-    <p class="fine"><b>After you pay, you'll go straight to a quick 2-minute form to send your clip.</b> Uploading a video asks you to sign in with Google. No Google account? Paste a link or email it instead.</p>
+    <p class="fine"><b><span class="ipaid">After you pay, you'll go straight to a quick 2-minute form to send your clip.</span><span class="ifree">This week the button goes straight to a quick 2-minute form to send your clip.</span></b> Uploading a video asks you to sign in with Google. No Google account? Paste a link or email it instead.</p>
   </div>
 </section>
 
@@ -405,27 +425,55 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
       <div><b>3</b><h4>Drill check-in</h4><p>Send a 20-second clip of the drill. The coach makes sure it's right.</p></div>
       <div><b>4</b><h4>Before &amp; after</h4><p>Send a new swing in 4 weeks. Get it side by side with the first.</p></div>
     </div>
-    <div class="tix">
+    <div class="freenote"><b>Free through Dec 31</b>We're fine-tuning our software, so every reel and review is free this week. Real prices are shown blurred.</div>
+    <h3 class="grp">Video reviews</h3>
+    <div class="tix two">
       <div class="tk">
-        <div class="stub"><div><div class="cond">Video review</div><h3>Swing or Glove Check</h3></div><div class="px"><s>$49</s><sup>$</sup>29</div></div>
-        <ul><li>Breakdown video reviewed by a former pro</li><li>What's working and one thing to fix</li><li>3 drills with reps to do at home</li><li>Back in 72 hours</li></ul>
-        <div class="go"><a class="btn b-chalk" data-pay="stripeCheck" href="#train">Buy a check</a></div>
+        <div class="stub"><div><div class="cond">Practice</div><h3>Swing or Glove Check</h3></div><div class="px"><s>$49</s><sup>$</sup>29</div><span class="freetag">FREE</span></div>
+        <ul><li><b>One practice session: BP, cage, tee or fielding</b></li><li>We pull the best reps and the ones that need work</li><li>Exit velo on the best hit</li><li>A former pro's fix, at-home drills and a #1 priority</li><li>Back in 72 hours</li></ul>
+        <div class="go"><a class="btn b-chalk" data-pay="stripeCheck" href="#train"><span class="ipaid">Buy a check</span><span class="ifree">Send your clip free</span></a></div>
       </div>
       <div class="tk hot">
-        <span class="flag cond">Most popular</span>
-        <div class="stub"><div><div class="cond">Before &amp; after</div><h3>Progress Pack</h3></div><div class="px"><s>$79</s><sup>$</sup>49</div></div>
+        <span class="flag cond">New</span>
+        <div class="stub"><div><div class="cond">Games</div><h3>Pro Game Breakdown</h3></div><div class="px"><s>$119</s><sup>$</sup>89</div><span class="freetag">FREE</span></div>
+        <ul><li><b>2 to 4 live game at-bats</b></li><li>At least one good hit and one that wasn't, so we show what made the difference</li><li>A former pro's notes on every at-bat</li><li>Exit velo and distance estimates</li><li>Drills, a #1 priority and a team-branded cover</li></ul>
+        <div class="go"><a class="btn b-clay" data-mail="Pro Game Breakdown" href="#train"><span class="ipaid">Order a breakdown</span><span class="ifree">Send your at-bats free</span></a></div>
+      </div>
+    </div>
+    <h3 class="grp">Packs</h3>
+    <div class="tix two">
+      <div class="tk">
+        <div class="stub"><div><div class="cond">Before &amp; after</div><h3>Progress Pack</h3></div><div class="px"><s>$79</s><sup>$</sup>49</div><span class="freetag">FREE</span></div>
         <ul><li>Swing or glove check with 3 drills</li><li>Send a drill video after week 1: we make sure it's right</li><li>Send a new swing after 4 weeks</li><li>Side-by-side before &amp; after video</li></ul>
-        <div class="go"><a class="btn b-clay" data-pay="stripeProgress" href="#train">Buy progress pack</a></div>
+        <div class="go"><a class="btn b-chalk" data-pay="stripeProgress" href="#train"><span class="ipaid">Buy progress pack</span><span class="ifree">Start free</span></a></div>
       </div>
       <div class="tk">
         <span class="flag cond" style="background:var(--night)">Best value</span>
-        <div class="stub"><div><div class="cond">All in</div><h3>Development Pack</h3></div><div class="px"><s>$129</s><sup>$</sup>99</div></div>
+        <div class="stub"><div><div class="cond">All in</div><h3>Development Pack</h3></div><div class="px"><s>$129</s><sup>$</sup>99</div><span class="freetag">FREE</span></div>
         <ul><li>Everything in the Progress Pack</li><li>Plus a 30-minute live session with one of our coaches on Zoom or FaceTime</li><li>Coach teaches the drills face to face</li><li>Pick a time that works for you</li></ul>
-        <div class="go"><a class="btn b-chalk" data-pay="stripeDev" href="#train">Buy full pack</a></div>
+        <div class="go"><a class="btn b-chalk" data-pay="stripeDev" href="#train"><span class="ipaid">Buy full pack</span><span class="ifree">Start free</span></a></div>
+      </div>
+    </div>
+    <h3 class="grp">Memberships and teams</h3>
+    <div class="tix">
+      <div class="tk soon">
+        <div class="stub"><div><div class="cond">Monthly</div><h3>Membership</h3></div><div class="px"><sup>$</sup>129</div><span class="soontag">JAN 2027</span></div>
+        <ul><li>One Pro Game Breakdown a month</li><li>Plus one Swing or Glove Check a month</li><li>Cancel anytime</li></ul>
+        <div class="go"><a class="btn b-chalk" data-mail="Monthly membership waitlist" href="#train">Get on the list</a></div>
+      </div>
+      <div class="tk soon">
+        <div class="stub"><div><div class="cond">6 months</div><h3>Season</h3></div><div class="px"><sup>$</sup>599</div><span class="soontag">JAN 2027</span></div>
+        <ul><li>Everything in the monthly membership</li><li>About $100 a month, paid up front</li><li>Built for a full spring or fall season</li></ul>
+        <div class="go"><a class="btn b-chalk" data-mail="Season membership waitlist" href="#train">Get on the list</a></div>
+      </div>
+      <div class="tk soon">
+        <div class="stub"><div><div class="cond">Up to 12 players</div><h3>Team package</h3></div><div class="px"><sup>$</sup>750</div><span class="soontag">JAN 2027</span></div>
+        <ul><li>A Pro Game Breakdown for every player</li><li>In your team's colors and logo</li><li>About $62 a player</li></ul>
+        <div class="go"><a class="btn b-chalk" data-mail="Team package" href="#train">Ask about your team</a></div>
       </div>
     </div>
     <div class="mbg"><div class="seal cond">100%<small>Money back</small></div><div><h3>Same guarantee</h3><p>Not happy with a check or a session for any reason? Reply to your email and we'll refund you in full.</p></div></div>
-    <p class="fine"><b>Just want a live session?</b> <a data-pay="stripeSession" href="#train">30 minutes with one of our coaches for $59</a>. <b>Ordering a reel?</b> <a data-pay="stripeReelCheck" href="#train">Get a reel and a swing check for $39 total</a>.</p>
+    <p class="fine ipaid"><b>Just want a live session?</b> <a data-pay="stripeSession" href="#train">30 minutes with one of our coaches for $59</a>. <b>Ordering a reel?</b> <a data-pay="stripeReelCheck" href="#train">Get a reel and a swing check for $39 total</a>, or <a data-mail="Velo Reel + Pro Game Breakdown" href="#train">a Velo Reel and a Pro Game Breakdown for $99</a>.</p><p class="fine ifree"><b>Live sessions ($59) and combos</b> (reel + swing check $39, Velo Reel + Pro Game Breakdown $99) return Jan 1. This week every reel and review is free.</p>
   </div>
 </section>
 
@@ -562,7 +610,13 @@ footer a{color:var(--chalk);text-decoration:none}
   const T=['Ball traces','Slow-mo zooms','Real velo','Exit velo','Team colors & logos','Baseball & softball','Post anywhere','72-hour delivery','Checked by a coach','Money-back guarantee'];
   const s=T.map(x=>x+'<i>◆</i>').join('');document.getElementById('tk').innerHTML=s+s;
 
-  document.querySelectorAll('[data-pay]').forEach(a=>{a.href=CONFIG[a.dataset.pay];a.target='_blank';a.rel='noopener';});
+  const FREE=document.documentElement.classList.contains('free');
+  const fpk={stripeReel:'Highlight Reel',stripeVelo:'Velo / Exit-Velo Reel',stripeBundle:'3-Clip Bundle',stripeCheck:'Swing or Glove Check',stripeProgress:'Progress Pack',stripeDev:'Development Pack'};
+  document.querySelectorAll('[data-pay]').forEach(a=>{
+    if(FREE&&fpk[a.dataset.pay]) a.href=CONFIG.orderForm+'?usp=pp_url&entry.1161313584='+encodeURIComponent(fpk[a.dataset.pay]);
+    else a.href=CONFIG[a.dataset.pay];
+    a.target='_blank';a.rel='noopener';});
+  document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+CONFIG.orderEmail+'?subject='+encodeURIComponent((FREE&&!/waitlist|Team/.test(a.dataset.mail)?'Free beta: ':'')+a.dataset.mail);});
   document.querySelectorAll('.mail').forEach(a=>{a.textContent=CONFIG.orderEmail;a.href='mailto:'+CONFIG.orderEmail;});
   const ig=document.getElementById('igLink');ig.textContent='@'+CONFIG.instagram;ig.href='https://instagram.com/'+CONFIG.instagram;
   document.getElementById('yr').textContent=new Date().getFullYear();
