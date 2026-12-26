@@ -130,18 +130,22 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .stats div:last-child{border:0}
 .stats b{display:block;font-family:Anton;font-weight:400;font-size:34px;line-height:1;color:var(--chalk)}
 .stats span{font-family:"Barlow Condensed";font-weight:600;text-transform:uppercase;letter-spacing:.7px;font-size:14px;color:var(--mute)}
-.phones{position:relative;height:560px}
-.ph{position:absolute;width:300px;aspect-ratio:4/5;background:#000;border:7px solid #1f2d44;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.ph video,.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph.a{right:290px;top:36px;width:270px;transform:rotate(-7deg);opacity:.9}
-.tagp{position:absolute;left:10px;bottom:10px;background:var(--clay);color:#fff;font-size:14px;padding:3px 9px}
-.ph.b{right:0;top:0;width:440px;z-index:2}
-.hsnd{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.72);color:#fff;border:0;font-size:16px;min-height:44px;padding:0 14px;cursor:pointer}
+.phones{position:relative;width:100%;max-width:540px;margin:0 auto 34px}
+.stage{position:relative;aspect-ratio:1/1}
+.ph{position:absolute;top:0;right:0;height:100%;aspect-ratio:4/5;background:#000;border:7px solid #1f2d44;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:0 50%;transition:transform .35s,opacity .35s}
+.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.ph.front{z-index:2}
+.ph.back{z-index:1;cursor:pointer;opacity:.85;transform:translateX(-25%) rotate(-6deg) scale(.8)}
+.vtog{display:grid;grid-template-columns:1fr 1fr auto;margin-top:16px;border:2px solid var(--clay)}
+.vtog button{min-height:50px;border:0;background:transparent;color:var(--chalk);font-size:19px;cursor:pointer}
+.vtog button+button{border-left:2px solid var(--clay)}
+#heroSnd{padding:0 14px;min-width:92px;color:#c7d0dc}
+@media(max-width:480px){.vtog button{font-size:16px;padding:0 6px}#heroSnd{min-width:78px;padding:0 8px}}
+.vtog button[aria-pressed=true]{background:var(--clay);color:#fff}
 .clay{height:22px;background:repeating-linear-gradient(90deg,var(--clay) 0 60px,var(--clay2) 60px 62px);position:relative;z-index:3}
 @media(max-width:900px){
   .hero .wrap{grid-template-columns:1fr}
-  .phones{height:400px;max-width:420px;margin:0 auto;width:100%;order:-1}
-  .ph.b{width:300px;right:0;top:0}.ph.a{width:210px;right:auto;left:0;top:44px}
+  .phones{order:-1;max-width:420px;margin-bottom:0}
   .stats{margin-bottom:26px}
 }
 </style>
@@ -166,8 +170,15 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
       <p class="mbg-hero">&#10003; Money-back guarantee &nbsp;·&nbsp; Checks reviewed by Jamie Hemingway and Shawn Collyer</p>
     </div>
     <div class="phones">
-      <div class="ph a"><video src="velo.mp4" poster="velo.jpg" autoplay muted loop playsinline aria-label="Example highlight reel with pitch velocity"></video><span class="tagp cond">The reel</span></div>
-      <div class="ph b"><video id="heroVid" src="christmas.mp4" poster="christmas.jpg" autoplay muted loop playsinline aria-label="Baseball Reel IQ Christmas video: four player swings with exit velo and distance, and feedback from Jamie Hemingway"></video><button id="heroSnd" class="hsnd cond" type="button" aria-pressed="false">Tap for sound</button></div>
+      <div class="stage">
+        <div class="ph front"><video src="christmas.mp4" poster="christmas.jpg" autoplay muted loop playsinline aria-label="Baseball Reel IQ Christmas video: four player swings with exit velo and distance, and feedback from Jamie Hemingway"></video></div>
+        <div class="ph back"><video src="velo.mp4" poster="velo.jpg" autoplay muted loop playsinline aria-label="Example highlight reel with pitch velocity"></video></div>
+      </div>
+      <div class="vtog" role="group" aria-label="Pick a video">
+        <button class="cond" type="button" aria-pressed="true">Christmas video</button>
+        <button class="cond" type="button" aria-pressed="false">Highlight reel</button>
+        <button id="heroSnd" class="cond" type="button">Sound on</button>
+      </div>
     </div>
   </div>
   <div class="clay"></div>
@@ -616,9 +627,16 @@ footer a{color:var(--chalk);text-decoration:none}
       else{vid.pause();vid.muted=true;b.textContent='▶ Play';}
     });
   });
-  const hv=document.getElementById('heroVid'),hb=document.getElementById('heroSnd');
-  const heroSound=()=>{const on=hv.muted;hv.muted=!on;if(on)hv.currentTime=0;hv.play().catch(()=>{});hb.textContent=on?'Sound off':'Tap for sound';hb.setAttribute('aria-pressed',on);};
-  hb.addEventListener('click',heroSound);
+  const cards=[...document.querySelectorAll('.stage .ph')],tabs=[...document.querySelectorAll('.vtog [aria-pressed]')],snd=document.getElementById('heroSnd');
+  let cur=0;
+  const mute=()=>{cards.forEach(c=>c.querySelector('video').muted=true);snd.textContent='Sound on';};
+  const show=n=>{if(n===cur)return;cur=n;mute();
+    cards.forEach((c,i)=>{c.classList.toggle('front',i===n);c.classList.toggle('back',i!==n);});
+    tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===n));
+    const v=cards[n].querySelector('video');v.currentTime=0;v.play().catch(()=>{});};
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+  cards.forEach((c,i)=>c.addEventListener('click',()=>show(i)));
+  snd.addEventListener('click',()=>{const v=cards[cur].querySelector('video');if(!v.muted)return mute();v.muted=false;v.currentTime=0;v.play().catch(()=>{});snd.textContent='Sound off';});
   const step=()=>row.querySelector('.card').offsetWidth+18;
   document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
   document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
