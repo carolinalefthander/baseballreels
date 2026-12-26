@@ -35,9 +35,10 @@ const CONFIG = {
   stripeReel:  "https://buy.stripe.com/cNieVd7cZ6Jm4MD1Bn9bO02",  // $10 Highlight Reel
   stripeVelo:  "https://buy.stripe.com/7sYbJ1eFrgjWendbbX9bO04",  // $15 Velo / Exit-Velo Reel
   stripeBundle:"https://buy.stripe.com/14A14napb4Be4MDbbX9bO05",  // $25 3-Clip Bundle
-  stripeCheck: "",  // $39 Swing Check: paste the $39 link here. While blank, the button emails us instead
+  stripeCheck: "https://buy.stripe.com/4gMfZh1SF4Be2EvbbX9bO0b",  // $39 Swing Check
+  stripeBreakdown: "https://buy.stripe.com/cNicN52WJ7Nqbb17ZL9bO0d",  // $89 Pro Game Breakdown
   stripeProgress:"https://buy.stripe.com/9B6eVdeFrebO3Iz0xj9bO07", // $49 Progress Pack
-  stripeReelCheck:"", // $49 Reel + Swing Check: paste the $49 link here. While blank, the button emails us instead
+  stripeReelCheck:"https://buy.stripe.com/cNi6oH7cZ6Jmbb15RD9bO0c", // $49 Reel + Swing Check
   instagram:   "leftybaseballiq",
   orderForm:   "https://docs.google.com/forms/d/e/1FAIpQLSfZexyzlD8D12pv99b1q3PwyNb8mB6rMyo7sivHpSbanWR8tw/viewform"
 };
@@ -443,7 +444,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
         <span class="flag cond">New</span>
         <div class="stub"><div><div class="cond">Games</div><h3>Pro Game Breakdown</h3></div><div class="px"><s>$119</s><sup>$</sup>89</div></div>
         <ul><li><b>2 to 4 game at-bats or fielding plays</b></li><li>At least one good one and one that wasn't, so we show what made the difference</li><li>Notes from Jamie (hitting) or Shawn (fielding) on each one</li><li>Exit velo and distance estimates on hits</li><li>Drills, a #1 priority and a team-branded cover</li></ul>
-        <div class="go"><a class="btn b-clay" data-mail="Pro Game Breakdown" href="#train">Order a breakdown</a></div>
+        <div class="go"><a class="btn b-clay" data-pay="stripeBreakdown" href="#train">Order a breakdown</a></div>
       </div>
     </div>
     <h3 class="grp">Go further</h3>
@@ -642,7 +643,7 @@ footer a{color:var(--chalk);text-decoration:none}
   const T=['Ball traces','Slow-mo zooms','Real velo','Exit velo','Team colors & logos','Baseball & softball','Post anywhere','72-hour delivery','Checked by a coach','Money-back guarantee'];
   const s=T.map(x=>x+'<i>◆</i>').join('');document.getElementById('tk').innerHTML=s+s;
 
-  const ORDER={stripeCheck:'Order: Swing Check ($39)',stripeReelCheck:'Order: Reel + Swing Check ($49)'};
+  const ORDER={stripeBreakdown:'Order: Pro Game Breakdown ($89)',stripeCheck:'Order: Swing Check ($39)',stripeReelCheck:'Order: Reel + Swing Check ($49)'};
   document.querySelectorAll('[data-pay]').forEach(a=>{
     const url=CONFIG[a.dataset.pay];
     if(!url){a.href='mailto:'+CONFIG.orderEmail+'?subject='+encodeURIComponent(ORDER[a.dataset.pay]||'Order');return;}
