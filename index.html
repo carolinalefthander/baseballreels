@@ -81,9 +81,11 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .wm b{font-weight:400;background:var(--clay);color:#fff;padding:3px 6px 2px;transform:skewX(-10deg);display:inline-block}
 .navl{display:flex;gap:22px;align-items:center}
 .navl a.nl{font-family:"Barlow Condensed";font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.8px;text-decoration:none;color:var(--mute)}
+.navl a.nl{white-space:nowrap}
 .navl a.nl:hover{color:var(--chalk)}
 .navl .btn{min-height:42px;font-size:17px;padding:0 18px}
-@media(max-width:760px){.navl a.nl{display:none}.wm{font-size:20px}}
+@media(max-width:1120px){.navl a.nl{display:none}}
+@media(max-width:760px){.wm{font-size:20px}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -99,6 +101,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
       <a class="nl" href="#examples">Examples</a>
       <a class="nl" href="#pricing">Reels</a>
       <a class="nl" href="#train">Train with the pros</a>
+      <a class="nl" href="#data">Player data</a>
       <a class="nl" href="#how">How it works</a>
       <a class="nl" href="#ask">Questions</a>
       <a class="btn b-clay" href="#pricing">Order a reel</a>
@@ -483,6 +486,37 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
   </div>
 </section>
 
+<!-- ================= CAROLINA LEFTHANDER ================= -->
+<style>
+.cl{background:#1b2229;padding:80px 0}
+.cl .cg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:52px;align-items:center}
+.cl .by{color:#e0a530;font-size:18px}
+.cl h2{font-size:clamp(38px,5vw,60px);margin:10px 0 16px}
+.cl .cg p{font-size:19px;color:#c7d0dc;margin:0 0 24px;max-width:520px}
+.cl .btn{background:#e0a530;color:#1b2229}
+.cl dl{margin:0;border-top:2px solid #e0a530}
+.cl dl div{padding:18px 0;border-bottom:1px solid #3a444f}
+.cl dt{font-size:24px;line-height:1.15}
+.cl dd{margin:4px 0 0;color:#b4bfcc;font-size:17px}
+@media(max-width:860px){.cl{padding:60px 0}.cl .cg{grid-template-columns:minmax(0,1fr);gap:34px}}
+</style>
+<section id="data" class="cl">
+  <div class="wrap cg">
+    <div>
+      <div class="cond by">Powered by Carolina Lefthander</div>
+      <h2>A reel shows the moment.<br>The numbers show the season.</h2>
+      <p>Carolina Lefthander is the baseball analytics company behind Baseball Reel IQ. It turns a player's or team's stats into a clear written report for parents, coaches and clubs.</p>
+      <a class="btn" href="https://carolinalefthander.com" target="_blank" rel="noopener">Visit Carolina Lefthander</a>
+    </div>
+    <dl>
+      <div><dt class="cond">Player profiles</dt><dd>Hitting, pitching and fielding in one report, with a ranked list of what to work on next.</dd></div>
+      <div><dt class="cond">Lineups and rotations</dt><dd>Batting orders built to score more runs, and pitching rotations built around arm health.</dd></div>
+      <div><dt class="cond">End-of-season team reports</dt><dd>Every qualifying player ranked, written so a coach can hand it to a parent.</dd></div>
+      <div><dt class="cond">Blind tryout audits</dt><dd>Names stay off the sheet until the grading is done.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <!-- ================= QUESTIONS / CUSTOM WORK ================= -->
 <style>
 .ask{background:var(--clay2);color:#fff;padding:54px 0;text-align:center}
@@ -600,7 +634,7 @@ footer a{color:var(--chalk);text-decoration:none}
 </style>
 <footer>
   <div class="wrap">
-    <div>© <span id="yr"></span> Baseball Reel IQ · A Carolina Lefthander LLC company · Wilmington, NC</div>
+    <div>© <span id="yr"></span> Baseball Reel IQ · A <a href="https://carolinalefthander.com" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Carolina Lefthander LLC</a> company · Wilmington, NC</div>
     <div><a id="igLink" href="#"></a> · <a class="mail" href="#"></a></div>
   </div>
 </footer>
