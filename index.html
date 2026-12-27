@@ -137,12 +137,13 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .ph{position:absolute;top:0;right:0;height:100%;aspect-ratio:4/5;background:#000;border:7px solid #1f2d44;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:0 50%;transition:transform .35s,opacity .35s}
 .ph video{width:100%;height:100%;object-fit:cover;display:block}
 .ph.front{z-index:2}
-.ph.back{z-index:1;cursor:pointer;opacity:.85;transform:translateX(-25%) rotate(-6deg) scale(.8)}
-.vtog{display:grid;grid-template-columns:1fr 1fr auto;margin-top:16px;border:2px solid var(--clay)}
+.ph.back{z-index:1;cursor:pointer;filter:brightness(.8);transform:translateX(-20%) rotate(-5deg) scale(.84)}
+.ph.back2{z-index:0;cursor:pointer;filter:brightness(.6);transform:translateX(-31%) rotate(-10deg) scale(.7)}
+.vtog{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border:2px solid var(--clay)}
 .vtog button{min-height:50px;border:0;background:transparent;color:var(--chalk);font-size:19px;cursor:pointer}
 .vtog button+button{border-left:2px solid var(--clay)}
-#heroSnd{padding:0 14px;min-width:92px;color:#c7d0dc}
-@media(max-width:480px){.vtog button{font-size:16px;padding:0 6px}#heroSnd{min-width:78px;padding:0 8px}}
+.vtog #heroSnd{grid-column:1/-1;min-height:44px;border-left:0;border-top:2px solid var(--clay);color:#c7d0dc}
+@media(max-width:480px){.vtog button{font-size:16px;padding:0 6px}}
 .vtog button[aria-pressed=true]{background:var(--clay);color:#fff}
 .clay{height:22px;background:repeating-linear-gradient(90deg,var(--clay) 0 60px,var(--clay2) 60px 62px);position:relative;z-index:3}
 @media(max-width:900px){
@@ -175,10 +176,12 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
       <div class="stage">
         <div class="ph front"><video src="christmas.mp4" poster="christmas.jpg" autoplay muted loop playsinline aria-label="Baseball Reel IQ Christmas video: four player swings with exit velo and distance, and feedback from Jamie Hemingway"></video></div>
         <div class="ph back"><video src="matthew.mp4" poster="matthew.jpg" autoplay muted loop playsinline aria-label="Highlight reel: a home run and two doubles, with ball flight, distance and exit velo"></video></div>
+        <div class="ph back2"><video src="glovecheck.mp4" poster="glovecheck.jpg" muted loop playsinline preload="none" aria-label="Glove Check: a diving double play and a throw on the run, with feedback from fielding coach Shawn Collyer"></video></div>
       </div>
       <div class="vtog" role="group" aria-label="Pick a video">
-        <button class="cond" type="button" aria-pressed="true">Christmas video</button>
+        <button class="cond" type="button" aria-pressed="true">Christmas</button>
         <button class="cond" type="button" aria-pressed="false">Highlight reel</button>
+        <button class="cond" type="button" aria-pressed="false">Glove Check</button>
         <button id="heroSnd" class="cond" type="button">Sound on</button>
       </div>
     </div>
@@ -664,7 +667,7 @@ footer a{color:var(--chalk);text-decoration:none}
   let cur=0;
   const mute=()=>{cards.forEach(c=>c.querySelector('video').muted=true);snd.textContent='Sound on';};
   const show=n=>{if(n===cur)return;cur=n;mute();
-    cards.forEach((c,i)=>{c.classList.toggle('front',i===n);c.classList.toggle('back',i!==n);});
+    cards.forEach((c,i)=>{const p=(i-n+cards.length)%cards.length;c.className='ph '+['front','back','back2'][p];const o=c.querySelector('video');if(p&&o.preload==='none')o.pause();});
     tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===n));
     const v=cards[n].querySelector('video');v.currentTime=0;v.play().catch(()=>{});};
   tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
