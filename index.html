@@ -29,6 +29,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
+/* ===================== TOP VIDEOS =====================
+   The carousel at the top of the page. To swap a video, add its .mp4 and .jpg
+   next to this file and change one line. name = the button under the videos,
+   start = the second where the action begins (it skips the title card),
+   about = a short description for screen readers. */
+const TOP_VIDEOS = [
+  {file:"christmas",  name:"Christmas",      start:2.6, about:"Baseball Reel IQ Christmas video: four player swings with exit velo and distance, and feedback from Jamie Hemingway"},
+  {file:"matthew",    name:"Highlight reel", start:3.4, about:"Highlight reel: a home run and two doubles, with ball flight, distance and exit velo"},
+  {file:"glovecheck", name:"Glove Check",    start:3.5, about:"Glove Check: a diving double play and a throw on the run, with feedback from fielding coach Shawn Collyer"}
+];
+const SECONDS_PER_VIDEO = 7;
 /* ===================== EDIT THESE ===================== */
 const CONFIG = {
   orderEmail:  "info@carolinalefthander.com",                 // where orders and clips go
@@ -134,17 +145,22 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .stats span{font-family:"Barlow Condensed";font-weight:600;text-transform:uppercase;letter-spacing:.7px;font-size:14px;color:var(--mute)}
 .phones{position:relative;width:100%;max-width:540px;margin:0 auto 34px}
 .stage{position:relative;aspect-ratio:1/1}
-.ph{position:absolute;top:0;right:0;height:100%;aspect-ratio:4/5;background:#000;border:7px solid #1f2d44;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:0 50%;transition:transform .35s,opacity .35s}
+.ph{position:absolute;top:0;right:0;height:100%;aspect-ratio:4/5;background:#000;border:7px solid #1f2d44;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:0 50%;transition:transform .45s,filter .45s}
 .ph video{width:100%;height:100%;object-fit:cover;display:block}
 .ph.front{z-index:2}
 .ph.back{z-index:1;cursor:pointer;filter:brightness(.8);transform:translateX(-20%) rotate(-5deg) scale(.84)}
 .ph.back2{z-index:0;cursor:pointer;filter:brightness(.6);transform:translateX(-31%) rotate(-10deg) scale(.7)}
-.vtog{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border:2px solid var(--clay)}
+.ph{cursor:pointer;touch-action:pan-y}
+.vtog{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:2px solid var(--clay)}
+.vtog .tabs{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;min-height:50px;border-bottom:2px solid var(--clay)}
 .vtog button{min-height:50px;border:0;background:transparent;color:var(--chalk);font-size:19px;cursor:pointer}
 .vtog button+button{border-left:2px solid var(--clay)}
-.vtog #heroSnd{grid-column:1/-1;min-height:44px;border-left:0;border-top:2px solid var(--clay);color:#c7d0dc}
-@media(max-width:480px){.vtog button{font-size:16px;padding:0 6px}}
+.vtog>button{min-height:44px;color:#c7d0dc}
+.vtog .tabs button{position:relative;overflow:hidden}
 .vtog button[aria-pressed=true]{background:var(--clay);color:#fff}
+.vtog.auto button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--chalk);transform-origin:0 50%;animation:fill var(--sec) linear}
+@keyframes fill{from{transform:scaleX(0)}}
+@media(max-width:480px){.vtog button{font-size:16px;padding:0 6px}}
 .clay{height:22px;background:repeating-linear-gradient(90deg,var(--clay) 0 60px,var(--clay2) 60px 62px);position:relative;z-index:3}
 @media(max-width:900px){
   .hero .wrap{grid-template-columns:1fr}
@@ -173,15 +189,10 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
       <p class="mbg-hero">&#10003; Money-back guarantee &nbsp;·&nbsp; Checks reviewed by Jamie Hemingway and Shawn Collyer</p>
     </div>
     <div class="phones">
-      <div class="stage">
-        <div class="ph front"><video src="christmas.mp4" poster="christmas.jpg" autoplay muted loop playsinline aria-label="Baseball Reel IQ Christmas video: four player swings with exit velo and distance, and feedback from Jamie Hemingway"></video></div>
-        <div class="ph back"><video src="matthew.mp4" poster="matthew.jpg" autoplay muted loop playsinline aria-label="Highlight reel: a home run and two doubles, with ball flight, distance and exit velo"></video></div>
-        <div class="ph back2"><video src="glovecheck.mp4" poster="glovecheck.jpg" muted loop playsinline preload="none" aria-label="Glove Check: a diving double play and a throw on the run, with feedback from fielding coach Shawn Collyer"></video></div>
-      </div>
+      <div class="stage" id="stage"></div>
       <div class="vtog" role="group" aria-label="Pick a video">
-        <button class="cond" type="button" aria-pressed="true">Christmas</button>
-        <button class="cond" type="button" aria-pressed="false">Highlight reel</button>
-        <button class="cond" type="button" aria-pressed="false">Glove Check</button>
+        <div class="tabs" id="heroTabs"></div>
+        <button id="heroAuto" class="cond" type="button">Pause</button>
         <button id="heroSnd" class="cond" type="button">Sound on</button>
       </div>
     </div>
@@ -663,16 +674,44 @@ footer a{color:var(--chalk);text-decoration:none}
       else{vid.pause();vid.muted=true;b.textContent='▶ Play';}
     });
   });
-  const cards=[...document.querySelectorAll('.stage .ph')],tabs=[...document.querySelectorAll('.vtog [aria-pressed]')],snd=document.getElementById('heroSnd');
-  let cur=0;
-  const mute=()=>{cards.forEach(c=>c.querySelector('video').muted=true);snd.textContent='Sound on';};
-  const show=n=>{if(n===cur)return;cur=n;mute();
-    cards.forEach((c,i)=>{const p=(i-n+cards.length)%cards.length;c.className='ph '+['front','back','back2'][p];const o=c.querySelector('video');if(p&&o.preload==='none')o.pause();});
-    tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===n));
-    const v=cards[n].querySelector('video');v.currentTime=0;v.play().catch(()=>{});};
-  tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
-  cards.forEach((c,i)=>c.addEventListener('click',()=>show(i)));
-  snd.addEventListener('click',()=>{const v=cards[cur].querySelector('video');if(!v.muted)return mute();v.muted=false;v.currentTime=0;v.play().catch(()=>{});snd.textContent='Sound off';});
+  // Top carousel: moves on by itself until someone taps, swipes or turns the sound on.
+  const stage=document.getElementById('stage'),tabBox=document.getElementById('heroTabs'),vt=stage.nextElementSibling,snd=document.getElementById('heroSnd'),autoBtn=document.getElementById('heroAuto');
+  const N=TOP_VIDEOS.length,wrap=i=>(i%N+N)%N;
+  stage.innerHTML=TOP_VIDEOS.map(v=>`<div class="ph"><video src="${v.file}.mp4" poster="${v.file}.jpg" muted loop playsinline preload="none" aria-label="${v.about}"></video></div>`).join('');
+  tabBox.innerHTML=TOP_VIDEOS.map(v=>`<button class="cond" type="button">${v.name}</button>`).join('');
+  vt.style.setProperty('--sec',SECONDS_PER_VIDEO+'s');
+  const cards=[...stage.children],vids=cards.map(c=>c.firstElementChild),tabs=[...tabBox.children];
+  let cur=0,auto=false,timer=0,seen=true;
+  const seek=(v,t)=>{v.dataset.t=t;if(v.readyState)v.currentTime=t;};
+  vids.forEach(v=>v.addEventListener('loadedmetadata',()=>{if(v.dataset.t>0)v.currentTime=+v.dataset.t;}));
+  const show=(n,t)=>{cur=wrap(n);
+    cards.forEach((c,i)=>{const p=wrap(i-cur);c.className='ph '+(p?p===1?'back':'back2':'front');if(p){vids[i].pause();vids[i].muted=true;}});
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+    snd.textContent='Sound on';
+    vids[cur].preload='auto';seek(vids[cur],t);vids[cur].play().catch(()=>{});};
+  const setAuto=on=>{auto=on;clearTimeout(timer);vt.classList.toggle('auto',on);autoBtn.textContent=on?'Pause':'Play all';if(on)queue();};
+  const queue=()=>{clearTimeout(timer);
+    vt.classList.remove('auto');void vt.offsetWidth;vt.classList.add('auto');
+    vids[wrap(cur+1)].preload='auto';
+    timer=setTimeout(()=>{if(!auto)return;if(seen&&!document.hidden)show(cur+1,TOP_VIDEOS[wrap(cur+1)].start);queue();},SECONDS_PER_VIDEO*1000);};
+  const pick=n=>{setAuto(false);show(n,0);};
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+  cards.forEach((c,i)=>c.addEventListener('click',()=>{
+    if(i!==cur||auto)return pick(i);
+    const v=vids[i];if(v.paused)v.play().catch(()=>{});else v.pause();}));
+  let sx=0,sy=0;
+  stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))pick(cur+(dx<0?1:-1));},{passive:true});
+  autoBtn.addEventListener('click',()=>{if(auto){setAuto(false);vids[cur].pause();}else{show(cur,TOP_VIDEOS[cur].start);setAuto(true);}});
+  snd.addEventListener('click',()=>{const v=vids[cur];
+    if(!v.muted){v.muted=true;snd.textContent='Sound on';return;}
+    if(auto){setAuto(false);seek(v,0);}
+    v.muted=false;v.play().catch(()=>{});snd.textContent='Sound off';});
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting;}).observe(stage);
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  show(0,TOP_VIDEOS[0].start);
+  if(calm)vids[0].pause();
+  setAuto(!calm&&N>1);
   const step=()=>row.querySelector('.card').offsetWidth+18;
   document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
   document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
