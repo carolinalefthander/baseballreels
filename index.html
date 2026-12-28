@@ -159,6 +159,8 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .stage{position:relative;aspect-ratio:1/1}
 .ph{position:absolute;top:0;right:0;height:100%;aspect-ratio:4/5;background:#000;border:7px solid #1f2d44;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:0 50%;transition:transform .45s,filter .45s,opacity .45s}
 .ph video{width:100%;height:100%;object-fit:cover;display:block}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ph.live img{opacity:0;transition:opacity .2s}
 .ph.front{z-index:2}
 .ph.back{z-index:1;cursor:pointer;filter:brightness(.8);transform:translateX(-20%) rotate(-5deg) scale(.84)}
 .ph.back2{z-index:0;cursor:pointer;filter:brightness(.6);transform:translateX(-31%) rotate(-10deg) scale(.7)}
@@ -720,7 +722,7 @@ footer a{color:var(--chalk);text-decoration:none}
   // Top carousel: moves on by itself until someone taps, swipes or turns the sound on.
   const stage=document.getElementById('stage'),tabBox=document.getElementById('heroTabs'),vt=document.querySelector('.vtog'),say=document.getElementById('say'),snd=document.getElementById('heroSnd'),autoBtn=document.getElementById('heroAuto');
   const N=TOP_VIDEOS.length,wrap=i=>(i%N+N)%N;
-  stage.innerHTML=TOP_VIDEOS.map(v=>`<div class="ph"><video src="${v.file}.mp4" poster="${v.file}.jpg" muted loop playsinline preload="none" aria-label="${v.about}"></video></div>`).join('');
+  stage.innerHTML=TOP_VIDEOS.map(v=>`<div class="ph"><video src="${v.file}.mp4" poster="${v.file}.jpg" muted loop playsinline preload="none" aria-label="${v.about}"></video><img src="${v.file}.jpg" alt=""></div>`).join('');
   tabBox.innerHTML=TOP_VIDEOS.map(v=>`<button class="cond" type="button">${v.name}</button>`).join('');
   say.innerHTML=TOP_VIDEOS.map(v=>`<div>${v.pic.includes('.')?`<img class="pic" src="${v.pic}" alt="">`:`<span class="pic" aria-hidden="true">${v.pic}</span>`}<div><b class="cond">${v.who}</b><p>${v.note}</p></div></div>`).join('');
   vt.style.setProperty('--sec',SECONDS_PER_VIDEO+'s');
@@ -728,12 +730,29 @@ footer a{color:var(--chalk);text-decoration:none}
   let cur=0,auto=false,timer=0,seen=true;
   const seek=(v,t)=>{v.dataset.t=t;if(v.readyState)v.currentTime=t;};
   vids.forEach(v=>v.addEventListener('loadedmetadata',()=>{if(v.dataset.t>0)v.currentTime=+v.dataset.t;}));
-  const show=(n,t)=>{cur=wrap(n);
+  // iPhones can show a black box until a video's first frame is ready. The still picture stays on
+  // top of each video and only comes off once the front video is really showing frames.
+  let turn=0;
+  const cover=()=>{turn++;cards[cur].classList.remove('live');};
+  const uncover=i=>{const v=vids[i],mine=turn;let left=2;
+    const frame=()=>{if(mine!==turn||i!==cur)return;if(--left)next();else cards[i].classList.add('live');};
+    const next=()=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(frame):v.addEventListener('timeupdate',frame,{once:true});
+    next();};
+  vids.forEach((v,i)=>{
+    v.addEventListener('playing',()=>{if(i===cur&&!cards[i].classList.contains('live'))uncover(i);});
+    ['emptied','error'].forEach(e=>v.addEventListener(e,()=>{if(i===cur)cover();}));});
+  // Coming back from another app or tab: cover up, and start again if it was playing.
+  let wasPlaying=false;
+  const away=()=>{wasPlaying=wasPlaying||!vids[cur].paused;cover();};
+  const back=()=>{const v=vids[cur];if(wasPlaying||auto){v.play().catch(()=>{});uncover(cur);}wasPlaying=false;};
+  document.addEventListener('visibilitychange',()=>document.hidden?away():back());
+  addEventListener('pageshow',e=>{if(e.persisted){away();back();}});
+  const show=(n,t)=>{turn++;cur=wrap(n);
     cards.forEach((c,i)=>{const p=wrap(i-cur);c.className='ph '+(['front','back','back2'][p]||'off');if(p){vids[i].pause();vids[i].muted=true;}});
     tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
     [...say.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
     snd.textContent='Sound on';
-    vids[cur].preload='auto';seek(vids[cur],t);vids[cur].play().catch(()=>{});};
+    vids[cur].preload='auto';seek(vids[cur],t);uncover(cur);vids[cur].play().catch(()=>{});};
   const setAuto=on=>{auto=on;clearTimeout(timer);vt.classList.toggle('auto',on);autoBtn.textContent=on?'Pause':'Play all';if(on)queue();};
   const queue=()=>{clearTimeout(timer);
     vt.classList.remove('auto');void vt.offsetWidth;vt.classList.add('auto');
