@@ -93,6 +93,7 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 #growth.on{display:flex;flex-direction:column;height:100svh;padding-bottom:62px;overflow:hidden}#growth .say{padding-block:26px 16px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 30px}#growth .say h2{grid-column:1/-1;font-size:clamp(44px,4.6vw,76px)}#growth .say p{margin:0;max-width:none}
 .gr{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr}.gr>div{min-height:0;display:flex;flex-direction:column}.gr>div:last-child{background:var(--chalk);color:var(--night);overflow:auto;scrollbar-width:thin}.gr .roll{flex:1;max-height:none}.gr .avg{padding:14px 26px 8px}.gr .figs{background:#c5cfdd;border-block:1px solid #c5cfdd}.gr .figs div{background:var(--chalk);color:#4d5a70;padding:8px 6px 10px 14px;font-size:14px;line-height:1.3}.gr .figs div:first-child{padding-left:26px}.gr .figs b{color:var(--night);font-size:32px}.gr .share{padding:18px 26px}.gr .share h3{font-size:30px;margin-bottom:4px}.gr .share p{font-size:15px;line-height:1.4;margin-bottom:12px}.gr #tops{gap:10px 20px}.gr #tops b{font-size:15px;display:block;line-height:1.25}.gr #tops li{font-size:14px;padding:6px 0}.gr #tops i{font-size:21px;white-space:nowrap}}
 #opts .pg{background:var(--panel);border-left:6px solid var(--clay);padding:12px 14px;font-size:15px;line-height:1.35;margin:0;max-width:none}
+.ja{display:block;width:100%;height:auto;aspect-ratio:8/5;font-family:Inter,Arial,sans-serif}
 </style></head>
 <body>
 <section id="welcome"><header><div class="lg"><img src="logo.png" alt="Carolina Lefthander LLC"><img src="reel-iq.png" alt="Baseball Reel IQ"><img src="data-iq.png" alt="Baseball Data IQ"></div><span>For Diamond Athletics</span></header>
@@ -116,7 +117,7 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 </div><div><p class="avg">Average change, all 30 athletes</p><div class="figs" id="figs"></div>
 <div class="share"><h3>Worth sharing</h3><p>Big numbers and big jumps are great for social media. We only share results that make a kid look good, and only when the parent has opted in.</p><div id="tops"></div></div></div></div></section>
 
-<section id="player-page" class="side"><div class="say"><h2>Now open the page like a parent</h2><p>Every athlete gets their own. Families get the link and PIN once, then check it whenever they like. New results show up once you say they're ready.</p><p class="do">Try it: tap Open to see Dani's page, then turn on the parent choices at the bottom.</p></div>
+<section id="player-page" class="side"><div class="say"><h2>Now open the page like a parent</h2><p>Every athlete gets their own. Families get the link and PIN once, then check it whenever they like. New results show up once you say they're ready.</p><p class="do">Try it: tap Open, then scroll down Dani's page to see the jump before and after. The parent choices are at the bottom.</p></div>
 <div class="pane" id="pp"></div></section>
 
 <section id="connections" class="side"><div class="say"><h2>How the jump ties to hitting and throwing</h2><p>Research links them, and with all three stations in one place you can show parents how their own kid is doing. Parents get these links too, on their page.</p></div>
@@ -143,7 +144,7 @@ const h=(i,k,m)=>(i*7+k*11+i*i*3+k*k*5)%m;
 const kids=names.map((n,i)=>{const b=by[ages[i]].map((v,k)=>v+h(i,k,3)-1),
  w4=b.map((v,k)=>Math.min(k==2?10:999,v+g4[k][mix(i,k)])),w8=b.map((v,k)=>Math.min(k==2?10:999,v+g8[k][mix(i,k)]));
  return{n,age:ages[i],b,w4,w8,a:12+h(i,1,3)}});
-Object.assign(kids[3],{b:[61,56,6,70],w4:[61,57,7,71],w8:[63,58,8,72],a:14});
+Object.assign(kids[3],{b:[61,56,6,70],w4:[61,57,7,72],w8:[63,58,8,74],a:14});
 const M=[['Exit velo','mph','Hitting'],['Throwing velo','mph','Throwing'],['Clean grounders','of 10','Fielding'],['Broad jump','','Training']];
 const drills=['Step and pull your hands back together. No bat, go slow, keep your head back. Then do it off a tee.','Step and throw to a target: 20 easy throws','Wall ball grounders: 3 rounds of 10, two hands','Ankle rocks and glute bridges: 10 of each'];
 const notes=['Great effort at every station.','Really listening and making adjustments.','A leader in the group.'];
@@ -172,11 +173,32 @@ function score(i,w,rows){const k=kids[i],c=(x,o='')=>`<td align="center" style="
 // What a family keeps after the program: drills and reading.
 const keep=[['Hitting','Step and pull your hands back at the same time, with no bat. Then take it to the tee.'],['Fielding','Have someone roll you ground balls. Field each one as close to the batter as you can.'],['Throwing','Make 20 easy throws to a target. Stop if your arm is sore.'],['Training','Do three balanced broad jumps, then 10 glute bridges.']];
 const reads=[['Jumping and hitting','In 51 youth players, longer broad jumps went with higher exit velo, even allowing for height.','Read the study','https://digitalcommons.wku.edu/ijesab/vol16/iss2/30'],['Throwing harder','Players ages 11 to 15 added about 2 mph in a 4-week program of bands, throwing and stretching.','Read the study','https://scholars.csus.edu/esploro/outputs/journalArticle/Effects-of-a-4-week-youth-baseball/99257880234501671'],['Taking care of the arm','MLB and USA Baseball list pitch limits and rest days by age. For ages 13 and 14, they suggest at least four months a year off from throwing.','Read the guidelines','https://www.mlb.com/pitch-smart/pitching-guidelines/ages-13-14']];
+// Broad jump before and after. Week 1 and week 8 leave the line together, then the view moves in on the landing.
+// Pose angles in degrees from straight down, forward positive: torso (from up), upper arm, forearm, thigh, shin.
+const JP=[[0,[4,170,175,2,-2]],[.18,[42,-60,-45,52,-34]],[.3,[28,150,160,-14,-34]],[.46,[12,165,165,30,-50]],[.66,[34,80,70,72,24]],[.76,[44,60,60,74,-22]],[.9,[20,70,80,40,-24]],[1,[4,20,30,3,-3]]];
+const jumper=(q,x0,dist,G,col)=>{const r=Math.PI/180,L={t:64,u:31,f:29,h:48,s:48},UP=.3,DN=.76;
+ const pose=q=>{let i=1;while(i<JP.length-1&&q>JP[i][0])i++;const[a,A]=JP[i-1],[b,B]=JP[i];let u=Math.max(0,Math.min(1,(q-a)/(b-a)));u=u*u*(3-2*u);return A.map((x,k)=>x+(B[k]-x)*u)};
+ const leg=p=>[L.h*Math.sin(p[3]*r)+L.s*Math.sin(p[4]*r),L.h*Math.cos(p[3]*r)+L.s*Math.cos(p[4]*r)],p=pose(q),g=leg(p);let hx,hy;
+ if(q<=UP){hx=x0-g[0];hy=G-g[1]}else if(q>=DN){hx=x0+dist-g[0];hy=G-g[1]}
+ else{const u=(q-UP)/(DN-UP),a=leg(pose(UP)),b=leg(pose(DN));hx=(x0-a[0])*(1-u)+(x0+dist-b[0])*u;hy=G-(a[1]*(1-u)+b[1]*u)-165*u*(1-u)}
+ const d=(x,y,l,a)=>[x+l*Math.sin(a*r),y+l*Math.cos(a*r)],sh=[hx+L.t*Math.sin(p[0]*r),hy-L.t*Math.cos(p[0]*r)],el=d(...sh,L.u,p[1]),ha=d(...el,L.f,p[2]),kn=d(hx,hy,L.h,p[3]),an=d(...kn,L.s,p[4]),hd=[sh[0]+21*Math.sin(p[0]*r),sh[1]-23*Math.cos(p[0]*r)],ft=q>UP&&q<DN?-20:0,to=[an[0]+17*Math.cos(ft*r),an[1]+17*Math.sin(ft*r)];
+ const s=(w,...z)=>`<polyline points="${z.map(v=>v.map(n=>n.toFixed(1)).join()).join(' ')}" stroke-width="${w}"/>`;
+ return`<g stroke="${col}" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -4)">${s(22,[hx,hy],sh)}${s(14,[hx,hy],kn,an)}${s(8,an,to)}${s(10,sh,el,ha)}<circle cx="${hd[0]}" cy="${hd[1]}" r="14" fill="${col}" stroke="none"/></g>`};
+// t is seconds into a 7 second loop; a and b are the two jumps in inches, w is the week of the second one.
+const jumpArt=(t,a,b,w=8)=>{const W=640,H=400,G=300,x0=84,k=Math.min(6.4,490/b),e=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},ft=n=>`${Math.floor(n/12)}'${n%12}"`;
+ const q=t<.4?0:t<2.4?(t-.4)/2*.82:.82,z=e((t-2.9)/.9),s=1+2.4*z,cx=x0+(a+b)/2*k,tx=(W/2-cx*s)*z,ty=(232-G*s)*z,X=n=>(x0+n*k)*s+tx,Y=G*s+ty,on=e((t-3.6)/.4);
+ let r='';for(let i=0;i<=108;i++){const f=i%12==0,h=f?16:i%6==0?11:7;if(f||z>.3)r+=`<path d="M${X(i)} ${Y}v${f?h+z*8:h}" stroke="#8fa3c4" stroke-width="${f?3:2}" ${f?'':`opacity="${z}"`}/>`;if(f&&i&&on<.02)r+=`<text x="${X(i)}" y="${Y+38}" text-anchor="middle" font-size="17" font-weight="600" fill="#8fa3c4" opacity="${1-z}">${i/12} ft</text>`}
+ const lab=(n,w,c,an,dx)=>`<path d="M${X(n)} ${Y}V${Y+74}" stroke="${c}" stroke-width="4"/><text x="${X(n)+dx}" y="${Y+60}" text-anchor="${an}" fill="${c}" font-size="19" font-weight="700">${w}</text><text x="${X(n)+dx}" y="${Y+116}" text-anchor="${an}" fill="${c}" font-family="Anton,Impact,sans-serif" font-size="54">${ft(n)}</text>`;
+ return`<rect width="${W}" height="${H}" fill="#0b1730"/><g transform="translate(${tx} ${ty}) scale(${s})"><path d="M${x0-1} ${G-14}V${G}" stroke="#f4f8fc" stroke-width="5"/>${jumper(q,x0,a*k,G,'#7f93b5')}${jumper(q,x0,b*k,G,'#06e9d2')}</g><rect y="${Y}" width="${W}" height="${H}" fill="#13274c"/><path d="M0 ${Y}H${W}" stroke="#8fa3c4" stroke-width="3"/>${r}<g opacity="${on}">${lab(a,'Week 1','#c3d6ec','end',-14)}${lab(b,'Week '+w,'#06e9d2','start',14)}<g fill="#f4f8fc" font-family="Anton,Impact,sans-serif" font-size="42"><text x="24" y="96">${b-a} ${b-a==1?'INCH':'INCHES'}</text><text x="24" y="144">FARTHER</text></g></g><g opacity="${1-z}" font-weight="700" font-size="18"><circle cx="30" cy="34" r="8" fill="#7f93b5"/><text x="46" y="40" fill="#c3d6ec">Week 1</text><circle cx="130" cy="34" r="8" fill="#06e9d2"/><text x="146" y="40" fill="#06e9d2">Week ${w}</text></g>`};
+// Runs the drawing in an <svg data-jump="70,74,8">. It starts over each time it comes into view.
+{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=new WeakMap();const tick=now=>{for(const e of document.querySelectorAll('svg[data-jump]')){const b=e.getBoundingClientRect(),[x,y,w]=e.dataset.jump.split(',').map(Number);if(!b.width||b.bottom<0||b.top>innerHeight-90){if(!e.firstChild)e.innerHTML=jumpArt(0,x,y,w);t0.delete(e);continue}
+ if(still){if(e.dataset.on!=e.dataset.jump){e.dataset.on=e.dataset.jump;e.innerHTML=jumpArt(5,x,y,w)}continue}
+ if(!t0.has(e))t0.set(e,now);e.innerHTML=jumpArt((now-t0.get(e))/1000%7.5,x,y,w)}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 let pin=false;
 function playerPage(){const k=kids[3],row=m=>{const d=k.w8[m]-k.b[m];return`<tr><td>${M[m][0]}</td>${[k.b,k.w4,k.w8].map(v=>`<td>${short(m,v[m])}</td>`).join('')}<td>${d?sign(d)+(m==3?'"':''):'Same'}</td></tr>`};
  const body=()=>`<div class="pname">Dani</div><p class="pweek">Final update, week 8</p><button class="vid" data-v="progress" aria-label="Play Dani's 8 weeks"><video src="progress-preview.mp4" poster="progress.jpg" autoplay muted loop playsinline tabindex="-1"></video><span class="pl"></span></button>
  <h3 class="ph">The numbers</h3><table class="pt"><thead><tr><th></th><th>Wk 1</th><th>Wk 4</th><th>Wk 8</th><th>Change</th></tr></thead><tbody>${[0,1,2,3].map(row).join('')}</tbody></table>
- 
+ <h3 class="ph" id="bj">Broad jump, week 1 and week 8</h3><svg class="ja" data-jump="${k.b[3]},${k.w8[3]},8" viewBox="0 0 640 400" role="img" aria-label="Drawing of Dani's week 1 jump of 5 feet 10 inches beside the week 8 jump of 6 feet 2 inches"></svg>
  <h3 class="ph">From the coach</h3><p class="pp">${notes[0]} ${notes[1]}</p>
  <h3 class="ph">Swing tip</h3><button class="vid" data-v="tip" aria-label="Play Dani's swing tip and drill"><video src="tip-preview.mp4" poster="tip.jpg" autoplay muted loop playsinline tabindex="-1"></video><span class="pl"></span></button>
  <div class="phome" style="margin-top:0"><h3>Keep working after the program</h3><ol class="pl2">${keep.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ol></div>
