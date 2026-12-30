@@ -4,168 +4,127 @@
 <meta name="description" content="A short walkthrough of what Carolina Lefthander could add to an 8-week winter program. The program's athletes are made up.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
 <style>
-:root{--navy:#14263f;--gold:#e0a52e;--soft:#4a5a70;--line:#d3dbe5;--fill:#edf2f8;--blue:#1f5d8f}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--navy);font:17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip;color-scheme:light}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(40px,7vw,72px);line-height:1.02;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,46px);line-height:1.06;font-weight:800;text-wrap:balance}
-h3{font-size:21px;line-height:1.2;font-weight:800}
-.wrap{max-width:1080px;margin:auto;padding:0 20px;width:100%}
-header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
-header .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-block:12px}
-header b{font-weight:800;font-size:17px;white-space:nowrap}header span{font-size:13px;color:#cbd6e4;text-align:right}
-section{display:none}section.on{display:block}
-#welcome{background:var(--navy);color:#fff}
-#welcome .wrap{padding-block:44px 0}
-#welcome p{font-size:19px;color:#dbe4ef;max-width:34em;margin:16px 0 24px}
-#welcome svg{margin-top:12px}@media(min-width:860px){#welcome{min-height:calc(100vh - 56px);display:none}#welcome.on{display:grid;align-items:center}#welcome .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-block:40px}}
-.step{padding:28px 0 120px}
-.two{display:grid;gap:24px}
-.say p{margin-top:12px;max-width:34em}.say .try{background:#fff3d6;border-radius:10px;padding:12px 16px;font-weight:600}
-.panel{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
-.pad{padding:16px}
-button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff}
-button{cursor:pointer;font-weight:600;padding:6px 12px}
-.big{display:inline-block;background:var(--gold);color:var(--navy);border:0;border-radius:10px;font-size:19px;font-weight:800;padding:14px 26px;text-decoration:none}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);z-index:2;padding-bottom:env(safe-area-inset-bottom,0)}
-nav .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
-nav .mid{flex:1;text-align:center;font-size:14px;color:var(--soft)}
-nav .bar{height:5px;border-radius:3px;background:var(--line);margin-top:5px}nav .bar i{display:block;height:100%;border-radius:3px;background:var(--gold)}
-nav button{min-width:86px;font-size:17px}#next{background:var(--navy);color:#fff;border-color:var(--navy)}
-.seg{display:flex;gap:4px}.seg button{flex:1}
-.sub,.st{font-size:14px;color:var(--soft)}
-.kid{border-top:1px solid var(--line);padding:11px 0}
-.top{display:flex;align-items:center;gap:10px}.who{flex:1}.who b{display:block;line-height:1.2}
-.top .seg{flex:none}.top .seg button{padding:6px 9px;font-size:15px}
-.more{margin-top:8px;width:100%;color:var(--blue)}
-.form{background:var(--fill);border-radius:10px;padding:14px;margin-top:10px;display:grid;gap:14px}
-.lab{font-weight:600;font-size:15px;display:block;margin-bottom:5px}
-.jump{display:flex;gap:8px;align-items:center}.jump input{width:72px;text-align:center;font-size:22px;font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.chips button{font-size:14px;padding:6px 10px}
-textarea,select{width:100%;padding:10px}
-.go{background:var(--navy);color:#fff;border-color:var(--navy);width:100%;margin-top:12px}.go:disabled{opacity:.5;cursor:default}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-#subj{background:var(--fill);padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:15px}
-.fam div{padding:14px 18px;border-top:1px solid var(--line)}.fam h3{background:var(--navy);color:#fff;padding:18px;border-bottom:4px solid var(--gold);font-size:24px}
-.fam b{display:block;color:var(--blue);font-size:15px}.fam em{font-style:normal;color:var(--soft)}
-.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.figs b{display:block;font-size:30px;line-height:1.1;font-weight:800}.figs span{font-size:14px;color:var(--soft);line-height:1.3;display:block}
-.num{display:flex;gap:6px;align-items:center;font-size:15px}.num input{width:58px;text-align:center;font-weight:800;font-size:18px;padding:4px}
-table.d{width:100%;border-collapse:collapse;font-size:16px}.d th{text-align:left;font-size:14px;color:var(--soft);font-weight:600}.d td,.d th{padding:9px 6px 9px 0;border-top:1px solid var(--line)}.d tr>:last-child{text-align:right;padding-right:0}
-.d button{min-height:40px;padding:4px 10px;font-size:15px;color:var(--blue)}
-svg{display:block;width:100%;height:auto}
-.scene{background:var(--navy);border-radius:14px;overflow:hidden;position:relative}
-video{display:block;width:100%;border-radius:14px;background:#0c1727}
-.cap{font-size:14px;color:var(--soft);margin-top:8px}
-.vids{display:grid;gap:24px;margin-top:22px}.vids h3{margin-bottom:10px}
-.split{display:grid;gap:16px;margin:22px 0}.split>div{border-radius:14px;padding:22px}.split ul{margin:10px 0 0;padding-left:20px}.split li{margin:6px 0}
-.you{background:var(--fill)}.us{background:var(--navy);color:#fff}
-@media(max-width:480px){.figs{grid-template-columns:1fr 1fr}.d{font-size:14px}.d td,.d th{padding-right:4px}.d td b{white-space:nowrap}}
-@media(min-width:860px){.two{grid-template-columns:5fr 6fr;gap:56px;align-items:start}.say{position:sticky;top:28px}.vids{grid-template-columns:3fr 2fr}.split{grid-template-columns:1fr 2fr}.step{padding-top:48px}}
-.win{margin-top:12px!important;max-width:40em}.win b{color:var(--blue)}
-@media(min-width:860px){.split.even{grid-template-columns:1fr 1fr}}
-.g td,.g th{text-align:center!important}.g tr>:first-child{text-align:left!important}.g small{display:block;font-size:13px;color:var(--soft);line-height:1.1}.g td b{white-space:nowrap}.g .f{background:#ffe6ad}.g .f small{color:var(--navy)}.g button{min-height:44px;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
-#dw button{white-space:nowrap;padding-inline:6px;font-size:15px}
-.key{display:inline-block;width:14px;height:14px;background:#ffe6ad;border:1px solid var(--gold);vertical-align:-2px;margin-right:6px}
-.three{display:grid;gap:10px;margin:22px 0}.three div{border:1px solid var(--line);border-radius:12px;padding:16px}.three b{display:block;font-size:19px}
-@media(min-width:700px){.three{grid-template-columns:repeat(3,1fr)}}
-#plot{height:330px}#plot text{font-size:14px;fill:var(--soft)}
-.edit{display:grid;gap:12px;background:var(--fill);border-radius:12px;padding:14px;margin-bottom:12px}
-@media(max-width:480px){.kid.t .top{flex-wrap:wrap}}
+:root{--night:#0b1422;--panel:#102036;--chalk:#f3efe6;--sky:#b2cedf;--clay:#d4683a;--rule:#2c3d57}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--night);color:var(--chalk);font:17px/1.5 Inter,Arial,sans-serif;overflow-x:clip;color-scheme:dark}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;text-wrap:balance}
+img,video{display:block;max-width:100%}
+section{display:none;padding-bottom:76px}section.on{display:block}
+h2{font-size:clamp(44px,7.4vw,96px)}
+.say{padding:clamp(28px,5vw,72px) 5vw 28px}.say p{margin-top:16px;max-width:36em;font-size:18px}
+.do{color:var(--sky);font-weight:600}
+button,select,input{font:inherit;color:inherit;border:0;border-radius:0;background:none;min-height:44px}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+.big{display:inline-block;background:var(--clay);color:var(--night);font:400 24px/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:19px 30px 17px;text-decoration:none}
+#welcome{padding:0}
+#welcome.on{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(11,20,34,.55),rgba(11,20,34,0) 24%,rgba(11,20,34,0) 34%,#0b1422 80%),url(night.jpg) 62% 0/auto 74svh no-repeat}
+#welcome header{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;font-weight:600;font-size:15px;gap:16px}#welcome header span{text-align:right}#welcome header img{height:54px;width:auto;flex:none}
+#welcome .t{padding:0 5vw 6vh}h1{font-size:clamp(58px,11.4vw,168px);line-height:.98}
+#welcome p{font-size:19px;margin:16px 0 24px;max-width:34em}#welcome small{display:block;margin-top:16px;font-size:14px;color:#c4ccd6}
+.tri{display:grid;gap:6px;background:var(--chalk);padding:6px 0}
+.p{position:relative;height:270px;background:var(--panel) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 5vw}
+.p h3{font-size:38px;position:relative}.p span{position:relative}.p.f::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,20,34,0) 30%,#0b1422 92%)}
+.p.s{background:var(--sky);color:var(--night)}.p.s svg{position:absolute;left:0;top:0;width:100%;height:120px}
+.strip{background:var(--clay);color:var(--night);padding:24px 5vw;display:flex;flex-wrap:wrap;gap:4px 26px;align-items:baseline;font-size:18px;font-weight:600}.strip b{font:400 clamp(38px,5vw,64px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.five{padding:34px 5vw 40px;display:grid;gap:18px 40px}.five h3{font-size:28px;color:var(--sky)}
+.card{background:var(--chalk);color:var(--night);color-scheme:light}
+.cardtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 5vw 12px}.cardtop h3{font-size:34px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--night)}.tabs button+button{border-left:2px solid var(--night)}.tabs [aria-pressed=true]{background:var(--night);color:var(--chalk)}.sub2{border-top:0}.sub2 [aria-pressed=true]{background:var(--sky);color:var(--night)}
+.how{padding:12px 5vw;font-size:15px;font-weight:600}
+.line{display:flex;align-items:center;gap:10px;padding:0 5vw;border-bottom:1px solid #c9c3b4;min-height:56px}.line>i{font:400 22px/1 Anton,Impact,sans-serif;width:26px;color:#8b8474}.line>b{flex:1;font-size:18px;line-height:1.2}.line small{display:block;font-size:14px;font-weight:400;color:#5d5748}
+.tri3{display:flex;align-self:stretch}.tri3 button{padding:0 11px;font-size:16px;min-height:56px;border-left:1px solid #c9c3b4}.tri3 [aria-pressed=true]{background:var(--night);color:var(--chalk)}.tri3 [data-here=Sore][aria-pressed=true]{background:var(--clay);color:var(--night)}
+.num{display:flex;align-items:center;gap:5px;font-size:14px}.num input{width:52px;height:46px;text-align:center;border-bottom:3px solid var(--night);background:#fff;font:400 24px/1 Anton,Impact,sans-serif}
+.fam{padding:26px 5vw 34px}.fam h3{font-size:clamp(40px,5vw,60px);margin-bottom:16px}.fam dl{display:grid;grid-template-columns:auto 1fr;border-top:3px solid var(--night)}.fam dt,.fam dd{padding:12px 0;border-bottom:1px solid #c9c3b4}.fam dt{font-weight:700;padding-right:22px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-block:1px solid var(--rule)}.pick select,.pick button,.pick label{background:var(--panel);padding:0 14px;width:100%;min-height:52px}.pick option{background:var(--panel)}.pick [aria-pressed=true]{background:var(--sky);color:var(--night)}
+#dw{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}.figs div{background:var(--night);padding:16px 5vw;font-size:15px;color:#c4ccd6}.figs b{display:block;font:400 44px/1.1 Anton,Impact,sans-serif;color:var(--chalk)}
+.avg{padding:16px 5vw 10px;font-weight:600}
+table.d{width:100%;border-collapse:collapse}.d th{font-size:13px;line-height:1.2;color:var(--sky);font-weight:600;padding:12px 3px}.d td{border-top:1px solid var(--rule);text-align:center;padding:6px 2px;font:400 23px/1.1 Anton,Impact,sans-serif}.d td small{display:block;font:600 13px/1.3 Inter,Arial,sans-serif;color:#c4ccd6}.d tr>:first-child{text-align:left;padding-left:5vw}.d tr>:last-child{padding-right:3vw}
+.d button{font:600 16px/1.2 Inter,Arial,sans-serif;text-align:left;text-decoration:underline;text-underline-offset:4px;padding:0;white-space:nowrap}
+.d .f{background:var(--clay);color:var(--night)}.d .f small{color:var(--night)}
+.cap{padding:14px 5vw;font-size:14px;color:#c4ccd6}.key{display:inline-block;width:14px;height:14px;background:var(--clay);vertical-align:-2px;margin-right:7px}
+.inbox{background:#d9dee4;color:var(--night);padding:0 0 1px}#subj{padding:16px 5vw;font-size:15px;font-weight:600}
+#mail{max-width:560px;margin:0 auto 24px;background:#fff}
+.vid{display:block;position:relative;width:100%;padding:0}.vid video{width:100%;pointer-events:none}
+.pl{position:absolute;right:0;top:0;width:64px;height:64px;background:rgba(11,20,34,.86)}.pl::before{content:"";position:absolute;left:23px;top:17px;border:15px solid transparent;border-left:23px solid var(--chalk);border-right:0}
+.go{display:block;width:100%;background:var(--clay);color:var(--night);font:400 24px/1 Anton,Impact,sans-serif;text-transform:uppercase;min-height:64px}.go:disabled{background:var(--rule);color:#c4ccd6;cursor:default}
+#link{background:var(--panel);padding:26px 5vw}
+.facts{display:grid;gap:26px;padding:30px 5vw}.facts h3{font-size:34px;color:var(--sky);margin-bottom:6px}.facts a,.end a{color:inherit;text-underline-offset:4px}
+.two{display:grid;gap:6px;background:var(--chalk);padding:6px 0}.two>div{background:var(--night)}.two h3{font-size:32px;padding:18px 5vw}
+.ask{display:grid}.ask>div{padding:30px 5vw}.ask h3{font-size:38px;margin-bottom:12px}.ask ul{list-style:none;padding:0}.ask li{padding:11px 0;border-top:1px solid;font-size:18px;font-weight:600}
+.ask .us{background:var(--sky);color:var(--night)}
+.end{padding:34px 5vw}.end p{margin-bottom:20px;max-width:34em;font-size:19px}.end button{text-decoration:underline;margin-top:14px;padding:0;text-underline-offset:4px}
+nav{position:fixed;inset:auto 0 0;background:var(--night);border-top:2px solid var(--chalk);z-index:2;display:flex;align-items:stretch;padding-bottom:env(safe-area-inset-bottom,0)}nav[hidden]{display:none}
+nav button{min-height:58px;padding:0 20px;font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase}#next{background:var(--clay);color:var(--night)}
+.inn{flex:1;display:flex;justify-content:center;align-items:center;gap:1px}.inn i{font:400 16px/28px Anton,Impact,sans-serif;width:20px;text-align:center;color:#7c8aa0}.inn .on{background:var(--chalk);color:var(--night)}
+dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);margin:auto}dialog::backdrop{background:rgba(5,9,16,.88)}dialog video{max-height:82svh;margin:auto}dialog button{width:100%;min-height:52px}
+@media(min-width:900px){.tri{grid-template-columns:repeat(3,1fr)}.p{height:400px;padding:26px 2.4vw}.p:first-child{padding-left:5vw}.p h3{font-size:46px}.p.s svg{height:190px}.five{grid-template-columns:repeat(5,1fr)}
+#welcome.on{background:linear-gradient(180deg,rgba(11,20,34,.55),rgba(11,20,34,0) 26%,rgba(11,20,34,0) 40%,#0b1422 82%),url(night.jpg) 50% 0/100% auto no-repeat}
+.side.on{display:grid;grid-template-columns:1fr minmax(0,620px);align-items:start;min-height:100svh}.side .say{position:sticky;top:0}.side .say h2{font-size:clamp(48px,5.6vw,92px)}.side .cardtop,.side .line,.side .how,.side .fam,.side #subj,.side #link{padding-inline:32px}
+.side .pane{min-height:100svh}.figs{grid-template-columns:repeat(4,1fr)}.facts{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.two .vid{max-width:620px}.two h3{padding-inline:32px}.two>div:first-child h3{padding-left:5vw}.ask{grid-template-columns:2fr 3fr}.inn i{width:34px;font-size:20px;line-height:34px}nav button{padding:0 5vw}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style></head>
 <body>
-<header><div class="wrap"><b>Diamond Athletics</b><span>Demo by Carolina Lefthander</span></div></header>
-<main>
-<section id="welcome"><div class="wrap"><div>
-<h1>Your program. We handle the rest.</h1>
-<p>Hitting, fielding and throwing, and training for ages 9 to 14, all in one place. We organize the data, show every athlete's growth and what to work on next, and make the reels.</p><p style="font-size:15px">A three-minute demo. The program's athletes and numbers are made up.</p>
-<button class="big" id="begin">Start the demo</button></div>
-<svg class="js" viewBox="0 0 640 300" role="img" aria-label="Drawing of an athlete's broad jump in week 1 and a longer one in week 8"></svg>
-</div></section>
+<section id="welcome"><header><img src="logo.png" alt="Carolina Lefthander LLC"><span>For Diamond Athletics</span></header>
+<div class="t"><h1>Your program. We handle the rest.</h1><p>One system for hitting, fielding, throwing and training. Less work for your coaches and clear progress for your families.</p>
+<button class="big" id="begin">Take the tour</button><small>Three minutes. The program's athletes and numbers are made up.</small></div></section>
 
-<section id="your-program" class="step"><div class="wrap">
-<h2>Three groups, three stations, one system</h2><p style="margin-top:12px;max-width:40em">The coaching stays yours. We take the work around it off your plate and connect all three parts.</p>
-<div class="three"><div><b>Hitting</b>Up to 10 athletes</div><div><b>Fielding and throwing</b>Up to 10 athletes</div><div><b>Training</b>Your 8-week program, up to 10 athletes</div></div>
-<div class="us" style="border-radius:14px;padding:22px"><h3>What we add around it</h3><ul style="margin:10px 0 0;padding-left:20px"><li><b>Management:</b> three groups, attendance and results in one place</li><li><b>Curation:</b> coaches and families each see only what they need</li><li><b>Data entry:</b> a few taps, then we do the rest</li><li><b>Technology:</b> growth, next steps and parent emails, filled in for you</li><li><b>Reels:</b> before and after videos and highlights</li></ul></div>
-<p class="win"><b>Saves time:</b> one paper log per athlete per session would be 480 pages for 30 athletes over 16 sessions. Taps replace them.</p></div></section>
+<section id="stations"><div class="say"><h2>Hitting, fielding and training in one place</h2><p>Your coaches run it their way. We keep all three parts tied together.</p></div>
+<div class="tri"><div class="p f" style="background-image:url(day.jpg);background-position:64% 50%"><h3>Hitting</h3><span>10 athletes max</span></div><div class="p f" style="background-image:url(field.jpg)"><h3>Fielding and throwing</h3><span>10 athletes max</span></div><div class="p s"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMin slice" id="tape" aria-hidden="true"></svg><h3>Training</h3><span>Your 8-week program, 10 athletes max</span></div></div>
+<div class="five"><div><h3>Management</h3>All three groups and every result in one place.</div><div><h3>Curation</h3>Coaches and parents see only what they need.</div><div><h3>Data entry</h3>Coaches tap a few buttons and we do the rest.</div><div><h3>Technology</h3>It works out each athlete's growth and next step.</div><div><h3>Video</h3>Clips that show progress and one drill to do at home.</div></div></section>
 
-<section id="families" class="step"><div class="wrap two"><div class="say">
-<h2>Families get one page, not nine</h2><p>The training packet is a coach's document. Parents only need the goal, the schedule, what to bring and how progress is measured.</p><p>Coaches keep the full packet.</p><p class="win"><b>Adds value:</b> parents know what they signed up for from day one.</p></div>
-<div class="panel fam"><h3>8-Week Winter Program</h3>
-<div><b>Who it's for</b>Ages 9 to 14</div>
-<div><b>The goal</b>Better hitters, fielders and throwers, and stronger, faster athletes.</div>
-<div><b>Three stations</b>Hitting, fielding and throwing, and training, in groups of 10 or fewer</div>
-<div><b>Where and when</b><em>Your schedule and location go here.</em></div>
-<div><b>Bring</b>Bat, glove, athletic shoes and water</div>
-<div><b>How we measure progress</b>Exit velo, throwing velo, clean grounders and broad jump in weeks 1, 4 and 8. You'll get an email after weeks 4 and 8.</div>
-<div><b>Good to know</b>Technique comes first. If something hurts, we stop.</div></div></div></section>
+<section id="families" class="side"><div class="say"><h2>A one-page handout for parents</h2><p>The nine-page packet stays with your coaches. This is all a family needs.</p></div>
+<div class="card pane"><div class="fam"><h3>Winter program</h3><dl><dt>Who</dt><dd>Ages 9 to 14</dd><dt>What</dt><dd>Hitting, fielding and throwing, and training</dd><dt>Groups</dt><dd>10 athletes or fewer</dd><dt>When</dt><dd>8 weeks. Your days, times and place go here.</dd><dt>Bring</dt><dd>Bat, glove, athletic shoes, water</dd><dt>Tests</dt><dd>Weeks 1, 4 and 8</dd><dt>Updates</dt><dd>An email with video after weeks 4 and 8</dd><dt>Safety</dt><dd>Technique first. If it hurts, we stop.</dd></dl></div></div></section>
 
-<section id="check-in" class="step"><div class="wrap two"><div class="say">
-<h2>Check-in is one tap per athlete</h2><p>A coach picks a group and taps. On a regular day, that's all there is to enter. "Sore" tells every station to go easy.</p>
-<p class="try">Try it: tap Here, Sore or Out for Mason and Reese.</p><p class="win"><b>Saves time:</b> no logs to print, fill in or collect.</p></div>
-<div class="panel pad" id="c3"></div></div></section>
+<section id="check-in" class="side"><div class="say"><h2>Attendance takes one tap</h2><p>On a regular day, this is all a coach enters.</p><p class="do">Try it with Mason and Reese.</p></div><div class="card pane" id="c3"></div></section>
 
-<section id="test-day" class="step"><div class="wrap two"><div class="say">
-<h2>On test days, each station types its own number</h2><p>That happens in weeks 1, 4 and 8. Your packet already tests the broad jump. We'd add exit velo, throwing velo and clean grounders.</p>
-<p class="try">Try it: type 64 for Dani's exit velo, then tap Next.</p><p class="win"><b>Saves time:</b> a number is typed once, then used everywhere.</p></div>
-<div class="panel pad" id="c4"></div></div></section>
+<section id="test-day" class="side"><div class="say"><h2>Test day at each station</h2><p>Your packet already tests the broad jump in weeks 1, 4 and 8. We'd add exit velo, throwing velo and clean grounders.</p><p class="do">Type 61 for Dani.</p></div><div class="card pane" id="c4"></div></section>
 
-<section id="growth" class="step"><div class="wrap">
-<h2>See who's growing and what each athlete needs next</h2><p style="margin:12px 0 0;max-width:40em">Every number is compared with the athlete's own week 1, never with other kids. Only your staff sees this screen.</p>
-<p class="win" style="margin-bottom:18px"><b>Adds value:</b> coaches know where to spend the next session.</p>
-<div class="panel pad"><div class="pick"><select id="grp" aria-label="Group"><option value="0">Group 1</option><option value="1">Group 2</option><option value="2">Group 3</option></select><div class="seg" id="dw"><button data-dw="4" id="d4">Week 4</button><button data-dw="8" id="d8">Week 8</button></div></div>
-<div class="figs" id="figs"></div><table class="d g"><thead><tr><th>Athlete</th><th>Exit velo</th><th>Throw velo</th><th>Clean of 10</th><th>Broad jump</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="cap"><i class="key"></i>Suggested focus: the area that has moved least since week 1. Coaches can change it. Tap a name for the parent email.</p></div></div></section>
+<section id="growth"><div class="say"><h2>See who's improving and who needs help</h2><p>Each athlete is measured against their own week 1, never against other kids. Only your staff sees this.</p></div>
+<div class="pick"><select id="grp" aria-label="Group"><option value="0">Group 1</option><option value="1">Group 2</option><option value="2">Group 3</option></select><div id="dw"><button data-dw="4" id="d4">Week 4</button><button data-dw="8" id="d8">Week 8</button></div></div>
+<table class="d"><thead><tr><th>Athlete</th><th>Exit velo</th><th>Throw velo</th><th>Clean of 10</th><th>Broad jump</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="cap"><i class="key"></i>Suggested focus, where the athlete has moved least. Coaches can change it. Tap a name for the parent email.</p>
+<p class="avg">Average change, all 30 athletes</p><div class="figs" id="figs"></div></section>
 
-<section id="parent-email" class="step"><div class="wrap two"><div class="say">
-<h2>The parent email fills itself in</h2><p>Families see their own athlete's growth in all four areas, plus the one thing to work on at home.</p><p>Nothing goes out until it's approved.</p>
-<p class="try">Try it: change Dani's focus or note and watch the email update.</p><p class="win"><b>Adds value:</b> families see real progress, and nobody has to write the emails.</p></div>
-<div><div class="pick"><select id="who" aria-label="Athlete"></select><select id="ewk" aria-label="Which email"><option value="4">Week 4 email</option><option value="8">Week 8 email</option></select></div>
-<div class="edit" id="edit"><div><label class="lab" for="focus">Work on next</label><select id="focus"></select></div><div><label class="lab" for="note">Coach's note</label><select id="note"></select></div></div>
-<div id="subj"></div><div class="panel" id="mail"></div><button class="go" id="ok"></button><p class="cap">This demo doesn't send anything.</p></div></div></section>
+<section id="parent-email" class="side"><div class="say"><h2>The email parents get</h2><p>It has a short video, the numbers and one thing to work on. It fills in from the test results and goes out when you approve it.</p><p class="do">Tap the video. Then try the week 8 email.</p></div>
+<div class="pane"><div class="pick"><select id="who" aria-label="Athlete"></select><select id="ewk" aria-label="Which email"><option value="4">Week 4 email</option><option value="8">Week 8 email</option></select></div>
+<div class="pick" id="edit"><select id="focus" aria-label="Work on next"></select><select id="note" aria-label="Coach's note"></select></div>
+<div class="inbox"><div id="subj"></div><div id="mail"></div></div><button class="go" id="ok"></button><p class="cap">The video is a real cage swing from our own work, not one of the made-up athletes. This demo doesn't send anything.</p></div></section>
 
-<section id="connections" class="step"><div class="wrap two"><div class="say">
-<h2>The training connects to the field</h2><p>With all three stations in one place, you can show families why the jumping matters.</p>
-<p><b>Hitting:</b> in a study of 51 youth players averaging 11.5 years old, a longer broad jump went with a higher exit velo, even after accounting for height. <a href="https://digitalcommons.wku.edu/ijesab/vol16/iss2/30" style="color:var(--blue)">See the study</a></p>
-<p><b>Throwing:</b> youth research has linked broad jump with pitching performance too. <a href="https://www.frontiersin.org/articles/10.3389/fspor.2022.822454/full" style="color:var(--blue)">See the paper that cites it</a></p>
-<p>A link isn't a promise. Age and size matter as well, so we track each athlete against their own start.</p></div>
-<div class="panel pad"><div class="seg" id="py"><button data-y="1" id="y1">Throwing velo</button><button data-y="0" id="y0">Exit velo</button></div><svg id="plot" role="img" aria-label="Sample chart of broad jump against velocity for 30 made-up athletes"></svg><p class="cap">What your chart could look like. These are made-up numbers, not evidence.</p></div></div></section>
+<section id="connections" class="side"><div class="say"><h2>How the jump ties to hitting and throwing</h2><p>Research links them, and with all three stations in one place you can show parents how their own kid is doing.</p></div>
+<div class="pane"><div id="link"></div><p class="cap">Dani's three test days. Made-up numbers.</p>
+<div class="facts" style="grid-template-columns:1fr"><div><h3>Hitting</h3>In 51 youth players averaging 11.5 years old, longer broad jumps went with higher exit velo, even allowing for height. <a href="https://digitalcommons.wku.edu/ijesab/vol16/iss2/30">Read the study</a></div><div><h3>Throwing</h3>Youth research has linked broad jump with pitching too. <a href="https://www.frontiersin.org/articles/10.3389/fspor.2022.822454/full">Read the paper that cites it</a></div><div><h3>The fine print</h3>A longer jump doesn't guarantee more velo. Age and size matter too.</div></div></div></section>
 
-<section id="video" class="step"><div class="wrap">
-<h2>Then show the progress on video</h2><p style="margin-top:12px;max-width:40em">Coaches film a swing, a throw and a jump on a phone in weeks 1 and 8. We turn them into before and after videos and reels.</p><p class="win"><b>Adds value:</b> families get something to keep, and you get something to promote the next program.</p>
-<div class="vids"><div><h3>Week 1 vs. week 8</h3><div class="scene"><svg class="js" viewBox="0 0 640 400" role="img" aria-label="Drawing comparing a 4 foot 10 jump in week 1 with a 5 foot 5 jump in week 8"></svg></div>
-<p class="cap">Drawing only. Yours would use real clips, and only with a parent's OK.</p></div>
-<div><h3>Highlight reels</h3><video src="../homerun.mp4" poster="../homerun.jpg" controls playsinline preload="none" aria-label="Sample highlight reel of a home run"></video><p class="cap">A sample from Baseball Reel IQ, our reel service. Ball flight numbers are estimates.</p></div></div></div></section>
+<section id="video"><div class="say"><h2>Videos that show progress and give one drill</h2><p>Coaches film each athlete in the cage on test days, with a parent's OK. We add the tip, the drill and the numbers.</p></div>
+<div class="two"><div><h3>Week 4: tip and drill</h3><button class="vid" data-v="tip" aria-label="Play swing tip and drill video"><video src="tip-preview.mp4" poster="tip.jpg" autoplay muted loop playsinline tabindex="-1"></video><span class="pl"></span></button></div><div><h3>Week 8: progress</h3><button class="vid" data-v="progress" aria-label="Play progress video"><video src="progress-preview.mp4" poster="progress.jpg" autoplay muted loop playsinline tabindex="-1"></video><span class="pl"></span></button></div></div>
+<p class="cap">Sample cage swing from Baseball Reel IQ, our video service. The tip and drill come from Jamie Hemingway. The numbers are made up.</p></section>
 
-<section id="finish" class="step"><div class="wrap">
-<h2>You run the training. We do the rest.</h2>
-<div class="split"><div class="you"><h3>What we need from coaches</h3><ul><li>Tap attendance</li><li>Type test numbers three times</li><li>Film in weeks 1 and 8</li></ul></div>
-<div class="us"><h3>What your program gets</h3><ul><li><b>Time back:</b> no paper logs, spreadsheets or emails to write</li><li><b>One system:</b> hitting, fielding and throwing, and training together</li><li><b>Clear growth:</b> every athlete's progress and next step</li><li><b>Videos to share:</b> before and afters, plus highlight reels</li><li><b>A stronger pitch for next season:</b> results you can show, with a parent's OK</li></ul></div></div>
-<p style="max-width:38em;margin-bottom:20px">We'd start with check-in, test days and parent emails, then add video once coaches are comfortable. <b>Which part would help you most?</b></p>
-<a class="big" href="mailto:info@carolinalefthander.com?subject=Diamond%20Athletics%20demo">Tell us what you think</a>
-<p class="cap">info@carolinalefthander.com</p><p style="margin-top:18px"><button id="again">Start the demo over</button></p></div></section>
-</main>
-<nav hidden><div class="wrap"><button id="back">Back</button><div class="mid"><span id="pos"></span><div class="bar"><i></i></div></div><button id="next">Next</button></div></nav>
+<section id="finish"><div class="say"><h2>What you get out of it</h2></div>
+<div class="strip"><b>480 paper logs you skip</b>One page per athlete per session, for 30 athletes over 16 sessions.</div>
+<div class="ask"><div><h3>From your coaches</h3><ul><li>Tap attendance</li><li>Type test numbers in weeks 1, 4 and 8</li><li>Film each athlete on test days</li></ul></div><div class="us"><h3>For your program</h3><ul><li>Time back for coaching</li><li>Every athlete's growth and next step</li><li>Parent emails with video</li><li>One drill to do at home</li></ul></div></div>
+<div class="end"><p>We'd start with check-in, test days and parent emails. Which part would help you most?</p><a class="big" href="mailto:info@carolinalefthander.com?subject=Diamond%20Athletics%20demo">Tell Mark</a><p style="margin:14px 0 0">info@carolinalefthander.com</p><button id="again">Start over</button></div></section>
+
+<nav hidden><button id="back">Back</button><div class="inn" role="img"></div><button id="next">Next</button></nav>
+<dialog id="player" aria-label="Video"><video controls playsinline></video><button id="close">Close</button></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const steps=['welcome','your-program','families','check-in','test-day','growth','parent-email','connections','video','finish'];
+const steps=['welcome','stations','families','check-in','test-day','growth','parent-email','connections','video','finish'];
 // Made-up athletes. Numbers are [exit velo mph, throwing velo mph, clean grounders of 10, broad jump inches].
 const names=['Avery M.','Brooks T.','Carter L.','Dani R.','Eli P.','Harper S.','Jordan B.','Mason K.','Quinn A.','Reese W.','Alex D.','Bailey N.','Cam H.','Drew F.','Emery J.','Finn O.','Hayden C.','Kai V.','Logan G.','Parker E.','Blake Y.','Casey U.','Devin Q.','Ellis R.','Gray T.','Taylor L.','Kendall P.','Micah S.','Riley Z.','Sawyer K.'];
 const ages=[10,12,9,13,11,9,12,14,10,11,9,13,10,12,14,10,11,13,12,10,14,11,9,12,10,13,9,11,12,14];
 const by={9:[48,43,5,50],10:[51,47,5,55],11:[55,50,6,60],12:[59,54,6,64],13:[62,57,6,69],14:[67,62,7,75]};
 const h=(i,k,m)=>(i*7+k*11+i*i*3+k*k*5)%m;
-const typ=[2,2,1,3];
+const typ=[1,1,1,2];
 const kids=names.map((n,i)=>{const b=by[ages[i]].map((v,k)=>v+h(i,k,3)-1),
- w4=b.map((v,k)=>k==2?Math.min(10,v+h(i,k,3)):v+h(i,k+1,k==3?4:3)),w8=w4.map((v,k)=>k==2?Math.min(10,v+h(i,k+2,2)+(h(i,k,3)?0:1)):v+((i+k)%3?1:0)+(k==3?i%2:0));
+ w4=b.map((v,k)=>k==2?Math.min(10,v+(i%4?1:0)):v+(k==3?h(i,k+1,3):(i*5+k)%4>1?1:0)),w8=w4.map((v,k)=>k==2?Math.min(10,v+h(i,k+2,2)+(h(i,k,3)?0:1)):v+((i+k)%3?1:0));
  return{n,g:Math.floor(i/10),age:ages[i],b,w4,w8,a:12+h(i,1,3)}});
-Object.assign(kids[3],{b:[62,57,6,70],w4:[64,59,7,73],w8:[65,60,9,75],a:14});
+Object.assign(kids[3],{b:[61,56,6,70],w4:[61,57,7,71],w8:[63,58,8,72],a:14});
 const M=[['Exit velo','mph','Hitting'],['Throwing velo','mph','Throwing'],['Clean grounders','of 10','Fielding'],['Broad jump','','Training']];
-const drills=['Tee swings: 3 rounds of 8 with a balanced finish','Step and throw to a target: 20 easy throws','Wall ball grounders: 3 rounds of 10, two hands','Ankle rocks and glute bridges: 10 of each'];
+const drills=['Step and pull your hands back together. No bat, go slow, keep your head back. Then do it off a tee.','Step and throw to a target: 20 easy throws','Wall ball grounders: 3 rounds of 10, two hands','Ankle rocks and glute bridges: 10 of each'];
 const notes=['Great effort at every station.','Really listening and making adjustments.','A leader in the group.'];
 const stations=[['Hitting',[0]],['Fielding and throwing',[1,2]],['Training',[3]]];
 const fresh=()=>({grp:0,st:0,wk:4,kid:3,y:1,here:kids.map((k,i)=>i==4?'Out':i==7||i==9?'':'Here'),foc:{},note:{},ok:{'4-0':1,'4-1':1},
@@ -180,51 +139,46 @@ const auto=(i,w)=>{let best=0,lo=1e9;M.forEach((_,m)=>{const x=(val(i,w,m)-kids[
 const focus=(i,w)=>S.foc[w+'-'+i]??auto(i,w);
 
 function counts(){const d=S.here.slice(S.grp*10,S.grp*10+10);$('n3').textContent=`${d.filter(x=>x=='Here'||x=='Sore').length} of 10 here`}
-const groups=p=>`<div class="seg" style="margin-bottom:12px">${[0,1,2].map(g=>`<button id="${p}g${g}" data-g="${g}" aria-pressed="${S.grp==g}">Group ${g+1}</button>`).join('')}</div>`;
+const groups=p=>`<div class="tabs">${[0,1,2].map(g=>`<button id="${p}g${g}" data-g="${g}" aria-pressed="${S.grp==g}">Group ${g+1}</button>`).join('')}</div>`;
 const inGrp=()=>kids.map((k,i)=>i).filter(i=>kids[i].g==S.grp);
-function check(){$('c3').innerHTML=`${groups('c')}<h3>Week 3 check-in</h3><p class="sub" id="n3" style="margin-bottom:10px"></p>`+inGrp().map(i=>`<div class="kid"><div class="top"><div class="who"><b>${kids[i].n}</b><span class="st">${{Here:'Age '+kids[i].age,Sore:'Go easy today',Out:'Not here'}[S.here[i]]||'Tap one'}</span></div><div class="seg" role="group" aria-label="${kids[i].n} attendance">${['Here','Sore','Out'].map(x=>`<button id="h${i}${x}" data-i="${i}" data-here="${x}" aria-pressed="${S.here[i]==x}">${x}</button>`).join('')}</div></div></div>`).join('');counts()}
-const gain=(i,m)=>{const n=val(i,4,m);if(n==null)return S.v[4][i][m]===''?`${m==2?'':'Week 1: '}${fmt(m,kids[i].b[m])}`:'Check the number';const d=n-kids[i].b[m];return stations[S.st][1].length>1?`${d?sign(d)+(m<2?' mph':' clean'):m<2?'Same mph':'same clean'}`:d?`${sign(d)}${m<2?' mph':' in'} since week 1`:'Same as week 1'};
-function test(){const ms=stations[S.st][1];$('c4').innerHTML=`${groups('t')}<div class="seg" style="margin-bottom:14px">${stations.map(([n],x)=>`<button id="st${x}" data-st="${x}" aria-pressed="${S.st==x}" style="font-size:15px;line-height:1.15">${n}</button>`).join('')}</div><h3>Week 4 test: ${ms.map(m=>M[m][0].toLowerCase()).join(' and ')}</h3><p class="sub" style="margin-bottom:10px">${['Best of three swings off a tee.','Best of three throws, then 10 grounders.','Best of three jumps. Only balanced landings count.'][S.st]}</p>`+inGrp().map(i=>`<div class="kid t"><div class="top"><div class="who"><b>${kids[i].n}</b><span class="st" id="q${i}"></span></div>${ms.map(m=>{const v=S.v[4][i][m];return m==3?`<div class="num"><input id="v${i}f" data-i="${i}" data-m="3f" inputmode="numeric" maxlength="2" aria-label="${kids[i].n} feet" value="${v===''?'':Math.floor(v/12)}">ft<input id="v${i}n" data-i="${i}" data-m="3n" inputmode="numeric" maxlength="2" aria-label="${kids[i].n} inches" value="${v===''?'':v%12}">in</div>`:`<div class="num"><input id="v${i}-${m}" data-i="${i}" data-m="${m}" inputmode="numeric" maxlength="3" aria-label="${kids[i].n} ${M[m][0]}" value="${esc(v)}">${M[m][1]}</div>`}).join('')}</div></div>`).join('');inGrp().forEach(line)}
+function check(){$('c3').innerHTML=`<div class="cardtop"><h3>Lineup card</h3><span>Week 3, <b id="n3"></b></span></div>${groups('c')}`+inGrp().map((i,x)=>`<div class="line"><i>${x+1}</i><b>${kids[i].n}</b><div class="tri3" role="group" aria-label="${kids[i].n} attendance">${['Here','Sore','Out'].map(y=>`<button id="h${i}${y}" data-i="${i}" data-here="${y}" aria-pressed="${S.here[i]==y}">${y}</button>`).join('')}</div></div>`).join('');counts()}
+const gain=(i,m)=>{const n=val(i,4,m);if(n==null)return S.v[4][i][m]===''?`was ${short(m,kids[i].b[m])}`:'Check the number';return `was ${short(m,kids[i].b[m])}`};
+function test(){const ms=stations[S.st][1];$('c4').innerHTML=`<div class="cardtop"><h3>Test day</h3><span>Week 4</span></div>${groups('t')}<div class="tabs sub2">${stations.map(([n],x)=>`<button id="st${x}" data-st="${x}" aria-pressed="${S.st==x}">${['Hitting','Glove and arm','Training'][x]}</button>`).join('')}</div><p class="how">${['Exit velo, best of three off a tee','Throwing velo, then clean grounders out of 10','Broad jump, best of three balanced landings'][S.st]}</p>`+inGrp().map((i,x)=>`<div class="line"><i>${x+1}</i><b>${kids[i].n}<small id="q${i}"></small></b>${ms.map(m=>{const v=S.v[4][i][m];return m==3?`<div class="num"><input id="v${i}f" data-i="${i}" data-m="3f" inputmode="numeric" maxlength="2" aria-label="${kids[i].n} feet" value="${v===''?'':Math.floor(v/12)}">ft<input id="v${i}n" data-i="${i}" data-m="3n" inputmode="numeric" maxlength="2" aria-label="${kids[i].n} inches" value="${v===''?'':v%12}">in</div>`:`<div class="num"><input id="v${i}-${m}" data-i="${i}" data-m="${m}" inputmode="numeric" maxlength="3" aria-label="${kids[i].n} ${M[m][0]}" value="${esc(v)}">${m==2?'/10':'mph'}</div>`}).join('')}</div>`).join('');inGrp().forEach(line)}
 function line(i){const ms=stations[S.st][1];$('q'+i).textContent=ms.map(m=>gain(i,m)).join(', ')}
 
 // Tables and inline styles, so the same layout can be used in a real email.
-const F='font-family:Arial,Helvetica,sans-serif;color:#14263f;';
-const chg=(m,d)=>d==0?'Same':`${sign(d)}${m<2?' mph':m==3?' in':''}`;
-function mail(i,w){const k=kids[i],nm=first(i);
- if(!full(i,w))return`<div style="${F}padding:40px 24px;text-align:center;font-size:17px;line-height:26px">${nm}'s email is waiting on these week ${w} numbers: ${M.filter((_,m)=>val(i,w,m)==null).map(x=>x[0].toLowerCase()).join(', ')}.</div>`;
- const v=M.map((_,m)=>val(i,w,m)),d=v.map((x,m)=>x-k.b[m]),up=d.filter(x=>x>0).length,f=focus(i,w);
- const row=(_,m)=>`<tr><td style="${F}padding:11px 0;border-top:1px solid #d3dbe5"><div style="font-size:15px;color:#4a5a70">${M[m][0]}</div><div style="font-size:22px;line-height:28px;font-weight:bold">${fmt(m,v[m])}</div></td><td align="right" style="${F}padding:11px 0;border-top:1px solid #d3dbe5"><div style="font-size:20px;line-height:26px;font-weight:bold;color:#1f5d8f">${chg(m,d[m])}</div><div style="font-size:14px;color:#4a5a70">was ${short(m,k.b[m])}</div></td></tr>`;
- const ln=(t,x)=>`<tr><td style="${F}padding:16px 24px 0"><div style="font-size:15px;color:#4a5a70">${t}</div><div style="font-size:18px;line-height:26px;font-weight:bold">${x}</div></td></tr>`;
- return`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff"><tr><td bgcolor="#14263f" style="padding:16px 24px;border-bottom:4px solid #e0a52e;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;color:#ffffff">Diamond Athletics</td></tr>
-<tr><td style="${F}padding:26px 24px 14px"><div style="font-size:28px;line-height:33px;font-weight:bold">${nm}'s ${w==4?'Halfway Update':'Final Results'}</div><div style="font-size:18px;line-height:26px;padding-top:6px">${up==4?'Growth in all 4 areas since week 1':up?`Growth in ${up} of 4 areas since week 1`:'Holding steady since week 1'}</div></td></tr>
-<tr><td style="padding:0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${M.map(row).join('')}</table></td></tr>
-<tr><td style="padding:8px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#ffe6ad" style="${F}padding:16px 18px"><div style="font-size:15px">Work on next: ${M[f][2].toLowerCase()}</div><div style="font-size:18px;line-height:26px;font-weight:bold">${drills[f]}</div></td></tr></table></td></tr>
-${ln('From the coach',notes[S.note[w+'-'+i]??i%3])}${ln('Sessions attended',w==4?`${Math.min(8,Math.round(k.a/2))} of 8`:`${k.a} of 16`)}
-${w==8?`<tr><td style="padding:22px 24px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="#14263f" style="padding:26px 16px;font-family:Arial,Helvetica,sans-serif;color:#ffffff;font-size:20px;line-height:28px;font-weight:bold">Watch Week 1 vs. Week 8<div style="font-size:14px;line-height:20px;font-weight:normal;color:#cbd6e4;padding-top:4px">The before and after video goes here, if a parent said yes to filming.</div></td></tr></table></td></tr>`:''}
-<tr><td style="${F}padding:22px 24px 26px;font-size:15px;line-height:23px;color:#4a5a70">${w==4?'The final test is in week 8. ':''}Questions? Just reply to this email.<br>Progress reports by Carolina Lefthander.</td></tr></table>`}
+const A="font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;",F='font-family:Arial,Helvetica,sans-serif;';
+function score(i,w,rows){const k=kids[i],c=(x,o='')=>`<td align="center" style="${A}font-size:24px;line-height:30px;padding:9px 2px;border-top:1px solid #2c3d57;color:#f3efe6;${o}">${x}</td>`,hd=x=>`<td align="center" style="${F}font-size:13px;padding:0 2px 7px;color:#b2cedf">${x}</td>`;
+ return`<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td></td>${hd('Wk 1')}${hd('Wk 4')}${hd('Wk 8')}${hd('Change')}</tr>${rows.map(m=>{const a=val(i,4,m),b=w==8?val(i,8,m):null,d=(w==8?b:a)-k.b[m];return`<tr><td style="${F}font-size:15px;line-height:19px;font-weight:bold;padding:9px 6px 9px 0;border-top:1px solid #2c3d57;color:#f3efe6">${M[m][0]}</td>${c(short(m,k.b[m]))}${c(a==null?'':short(m,a))}${c(b==null?'':short(m,b))}${c(d?sign(d)+(m==3?'"':''):'0','color:#e98455')}</tr>`}).join('')}</table>`}
+const clip=(v,t,c)=>`<tr><td style="padding:0"><button class="vid" data-v="${v}" aria-label="Play video: ${t}"><video src="${v}-preview.mp4" poster="${v}.jpg" autoplay muted loop playsinline tabindex="-1"></video><span class="pl"></span></button></td></tr><tr><td style="padding:12px 22px 0;${F}font-size:15px;line-height:21px;color:#0b1422"><b>${t}</b><br>${c}</td></tr>`;
+function mail(i,w){const nm=first(i);
+ if(!full(i,w))return`<div style="${F}padding:44px 24px;font-size:17px;line-height:26px;color:#0b1422">${nm}'s email is waiting on: ${M.filter((_,m)=>val(i,w,m)==null).map(x=>x[0].toLowerCase()).join(', ')}.</div>`;
+ const f=focus(i,w),up=M.filter((_,m)=>val(i,w,m)>kids[i].b[m]).length;
+ return`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff"><tr><td bgcolor="#0b1422" style="padding:18px 22px;${A}font-size:20px;line-height:24px;color:#f3efe6;text-transform:uppercase">Diamond Athletics</td></tr>
+${w==4?clip('tip',f?`${M[f][2]} tip for ${nm}`:`${nm}'s swing tip and drill`,f?`This sample is a swing. ${nm}'s would show ${['','throwing','fielding','the jump'][f]}.`:'Tap to watch it full size.'):clip('progress',`${nm}'s 8 weeks`,i==3?'Tap to watch it full size.':`This sample shows Dani's numbers. ${nm}'s would show their own.`)}
+<tr><td style="padding:22px 22px 18px;${A}font-size:40px;line-height:43px;color:#0b1422;text-transform:uppercase">${w==4?`${nm} at the halfway mark`:`${nm}'s final results`}</td></tr>
+<tr><td bgcolor="#102036" style="padding:18px 18px 10px">${score(i,w,[0,1,2,3])}</td></tr>
+<tr><td style="padding:22px 22px 0;${F}font-size:17px;line-height:25px;color:#0b1422">${notes[S.note[w+'-'+i]??i%3]} ${nm} made ${w==4?`${Math.min(8,Math.round(kids[i].a/2))} of 8`:`${kids[i].a} of 16`} sessions${up?` and is up in ${up==4?'all four tests':up+' of 4 tests'}`:''}.</td></tr>
+<tr><td style="padding:18px 22px 0;${F}font-size:17px;line-height:25px;color:#0b1422"><b>${w==4?'Work on at home':'Keep working on'}: ${M[f][2].toLowerCase()}</b><br>${drills[f]}</td></tr>
+<tr><td style="padding:22px;${F}font-size:14px;line-height:21px;color:#4b5563">Questions? Just reply.<br>Progress reports by Carolina Lefthander.</td></tr></table>`}
+let shown='';
 function email(){const i=S.kid,w=S.wk,f=full(i,w),k=w+'-'+i;
- $('who').value=i;$('ewk').value=w;$('mail').innerHTML=mail(i,w);$('subj').textContent=`Subject: ${first(i)}'s ${w==4?'halfway update':'final results'} from Diamond Athletics`;
+ $('who').value=i;$('ewk').value=w;const html=mail(i,w);if(html!=shown){$('mail').innerHTML=shown=html}$('subj').textContent=`Subject: ${first(i)}'s ${w==4?'halfway update':'final results'} from Diamond Athletics`;
  $('edit').hidden=!f;$('edit').style.display=f?'':'none';
  $('focus').innerHTML=M.map((m,x)=>`<option value="${x}">${m[2]}${f&&x==auto(i,w)?' (suggested)':''}</option>`).join('');$('note').innerHTML=notes.map((n,x)=>`<option value="${x}">${n}</option>`).join('');
  if(f){$('focus').value=focus(i,w);$('note').value=S.note[k]??i%3}
- $('ok').disabled=!f;$('ok').textContent=!f?'Waiting on test numbers':S.ok[k]?'Approved. Tap to undo.':`Approve ${first(i)}'s email`}
+ $('ok').disabled=!f;$('ok').textContent=!f?'Waiting on test numbers':S.ok[k]?'Approved':`Approve ${first(i)}'s email`}
 function dash(){const w=S.wk;for(const x of[4,8])$('d'+x).setAttribute('aria-pressed',w==x);$('grp').value=S.grp;
  const avg=m=>{const a=kids.map((k,i)=>val(i,w,m)==null?null:val(i,w,m)-k.b[m]).filter(x=>x!=null);return '+'+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)};
- $('figs').innerHTML=[[kids.filter((k,i)=>full(i,w)).length+' of 30','fully tested'],[avg(0)+' mph','average exit velo gain'],[avg(1)+' mph','average throwing gain'],[avg(3)+' in','average jump gain']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ $('figs').innerHTML=[[avg(0),'mph exit velo'],[avg(1),'mph throwing'],[avg(2),'clean grounders'],[avg(3),'inches of jump']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
  $('rows').innerHTML=inGrp().map(i=>{const f=full(i,w)?focus(i,w):-1;return`<tr><td><button data-mail="${i}" id="e${i}"><b>${kids[i].n}</b></button></td>${M.map((_,m)=>{const v=val(i,w,m);return`<td${f==m?' class="f"':''}>${v==null?'<small>Not yet</small>':`${short(m,v)}<small>${sign(v-kids[i].b[m])}</small>`}</td>`}).join('')}</tr>`}).join('')}
-function plot(){const W=$('plot').clientWidth,H=330;if(!W)return;$('plot').setAttribute('viewBox',`0 0 ${W} ${H}`);for(const y of[0,1])$('y'+y).setAttribute('aria-pressed',S.y==y);
- const m=S.y,lo=m?30:36,hi=m?75:84,X=v=>46+(v-40)/(88-40)*(W-62),Y=v=>H-46-(v-lo)/(hi-lo)*(H-84);let o='';
- for(const f of[4,5,6,7])o+=`<path d="M${X(f*12)} 38V${H-46}" stroke="#e3e9f1"/><text x="${X(f*12)}" y="${H-26}" text-anchor="middle">${f} ft</text>`;
- for(let v=40;v<=hi;v+=10)o+=`<path d="M46 ${Y(v)}H${W-16}" stroke="#e3e9f1"/><text x="38" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
- o+=`<text x="0" y="22">${M[m][0]}, mph</text><text x="${W-16}" y="${H-5}" text-anchor="end">Broad jump</text>`;
- [...kids.keys()].sort((a,b)=>(a==3)-(b==3)).forEach(i=>{const k=kids[i];o+=`<circle cx="${X(k.w8[3])}" cy="${Y(k.w8[m])}" r="7" fill="${i==3?'#e0a52e':'#1f5d8f'}" fill-opacity="${i==3?1:.75}" stroke="#fff" stroke-width="1.5"/>`});
- o+=`<text x="${X(kids[3].w8[3])}" y="${Y(kids[3].w8[m])+24}" text-anchor="start" style="fill:#14263f;font-weight:600">Dani</text>`;$('plot').innerHTML=o}
+const plot=()=>{$('link').innerHTML=score(3,8,[3,0,1])};
 function draw(){const id=document.activeElement?.id;check();test();email();dash();plot();if(id&&$(id))$(id).focus({preventScroll:true})}
 
 let at=0;
 function show(){const x=steps.indexOf(location.hash.slice(1));at=x<0?0:x;steps.forEach((s,i)=>$(s).classList.toggle('on',i==at));
- document.querySelector('nav').hidden=!at;$('pos').textContent=`${at} of ${steps.length-1}`;document.querySelector('.bar i').style.width=at/(steps.length-1)*100+'%';
- $('next').style.visibility=at==steps.length-1?'hidden':'';document.querySelector('video').pause();draw();scrollTo(0,0);T0=performance.now()}
+ document.querySelector('nav').hidden=!at;document.querySelector('.inn').setAttribute('aria-label',`Step ${at} of ${steps.length-1}`);document.querySelectorAll('.inn i').forEach((e,i)=>e.className=i<at?'on':'');
+ $('next').style.visibility=at==steps.length-1?'hidden':'';draw();scrollTo(0,0)}
 const go=n=>location.hash=steps[n];
 $('begin').onclick=()=>go(1);$('back').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
 $('again').onclick=()=>{S=fresh();go(0)};
@@ -233,7 +187,6 @@ $('focus').onchange=x=>{S.foc[S.wk+'-'+S.kid]=+x.target.value;S.ok[S.wk+'-'+S.ki
 $('ok').onclick=()=>{const k=S.wk+'-'+S.kid;S.ok[k]=S.ok[k]?0:1;draw()};
 $('grp').onchange=x=>{S.grp=+x.target.value;draw()};
 $('dw').onclick=x=>{const w=x.target.dataset.dw;if(w){S.wk=+w;draw()}};
-$('py').onclick=x=>{const y=x.target.dataset.y;if(y){S.y=+y;plot()}};
 $('rows').onclick=x=>{const b=x.target.closest('button');if(b){S.kid=+b.dataset.mail;go(steps.indexOf('parent-email'))}};
 for(const p of['c3','c4'])$(p).addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.g)S.grp=+d.g;else if(d.st)S.st=+d.st;else if(d.here)S.here[d.i]=d.here;draw()});
@@ -241,30 +194,11 @@ $('c4').addEventListener('input',x=>{const {i,m}=x.target.dataset;if(i==null)ret
  if(m[0]=='3'&&m[1]){const f=$(`v${i}f`).value.trim(),n=$(`v${i}n`).value.trim();S.v[4][i][3]=f===''?'':/^\d+$/.test(f)&&/^\d*$/.test(n)&&+n<12?''+(+f*12+ +n):'x'}
  else S.v[4][i][m]=x.target.value.trim();
  line(+i);email();dash()});
-const rs=new ResizeObserver(plot);rs.observe($('plot'));
-
-// Broad jump drawing, to scale: both athletes leave the line together, week 1 in grey and week 8 in gold.
-// Pose angles in degrees from straight down, forward positive: torso (from up), upper arm, forearm, thigh, shin.
-const P=[[0,[4,170,175,2,-2]],[.18,[42,-60,-45,52,-34]],[.3,[28,150,160,-14,-34]],[.46,[12,165,165,30,-50]],[.66,[34,80,70,72,24]],[.76,[44,60,60,74,-22]],[.9,[20,70,80,40,-24]],[1,[4,20,30,3,-3]]];
-const L={t:58,u:28,f:26,h:44,s:44},rad=Math.PI/180;
-const pose=q=>{let i=1;while(i<P.length-1&&q>P[i][0])i++;const [a,A]=P[i-1],[b,B]=P[i];let u=Math.max(0,Math.min(1,(q-a)/(b-a)));u=u*u*(3-2*u);return A.map((x,k)=>x+(B[k]-x)*u)};
-const leg=p=>[L.h*Math.sin(p[3]*rad)+L.s*Math.sin(p[4]*rad),L.h*Math.cos(p[3]*rad)+L.s*Math.cos(p[4]*rad)];
-const UP=.3,DN=.76;
-function man(q,x0,dist,G,col){const p=pose(q),g=leg(p);let hx,hy;
- if(q<=UP){hx=x0-g[0];hy=G-g[1]}else if(q>=DN){hx=x0+dist-g[0];hy=G-g[1]}
- else{const u=(q-UP)/(DN-UP),a=leg(pose(UP)),b=leg(pose(DN));hx=(x0-a[0])*(1-u)+(x0+dist-b[0])*u;hy=G-(a[1]*(1-u)+b[1]*u)-150*u*(1-u)}
- const d=(x,y,l,a)=>[x+l*Math.sin(a*rad),y+l*Math.cos(a*rad)],sh=[hx+L.t*Math.sin(p[0]*rad),hy-L.t*Math.cos(p[0]*rad)],el=d(...sh,L.u,p[1]),ha=d(...el,L.f,p[2]),kn=d(hx,hy,L.h,p[3]),an=d(...kn,L.s,p[4]),hd=[sh[0]+19*Math.sin(p[0]*rad),sh[1]-21*Math.cos(p[0]*rad)];
- const ft=q>UP&&q<DN?-20:0,to=[an[0]+15*Math.cos(ft*rad),an[1]+15*Math.sin(ft*rad)],s=(w,...z)=>`<polyline points="${z.map(v=>v.map(n=>n.toFixed(1)).join()).join(' ')}" stroke-width="${w}"/>`;
- return`<g stroke="${col}" fill="none" stroke-linecap="round" stroke-linejoin="round">${s(20,[hx,hy],sh)}${s(13,[hx,hy],kn,an)}${s(8,an,to)}${s(9,sh,el,ha)}<circle cx="${hd[0]}" cy="${hd[1]}" r="13" fill="${col}" stroke="none"/></g>`}
-function scene(svg,q){const H=svg.viewBox.baseVal.height,G=H-58,x0=100,k=5.4,mark=(n,t,c,y)=>q<DN?'':`<path d="M${x0+n*k} ${G}v${y}" stroke="${c}" stroke-width="3"/><text x="${x0+n*k}" y="${G+y+18}" fill="${c}" text-anchor="${n>60?'start':'end'}" font-size="19" font-weight="800">${t}</text>`;
- let r='';for(let f=0;f<=7;f++)r+=`<path d="M${x0+f*12*k} ${G}v8" stroke="#6f86a3" stroke-width="2"/>`;
- svg.innerHTML=`<rect y="${G}" width="640" height="${H-G}" fill="#0c1a2e"/><path d="M0 ${G}H640" stroke="#6f86a3" stroke-width="2"/><path d="M${x0+12} ${G-4}v12" stroke="#fff" stroke-width="5"/>${r}${man(q,x0,58*k,G,'#8399b5')}${man(q,x0,65*k,G,'#e0a52e')}${mark(58,"Week 1: 4 ft 10 in",'#b9c8da',14)}${mark(65,"Week 8: 5 ft 5 in",'#e0a52e',14)}`}
-let T0=performance.now();const still=matchMedia('(prefers-reduced-motion:reduce)').matches,js=[...document.querySelectorAll('.js')];
-const beat=t=>{const x=(t%5200)/2600;return x<.12?0:Math.min((x-.12)/.88*.82,.82)};
-window.demo={scene,beat,js};
-const tick=now=>{if(!window.demo.hold)for(const s of js)if(s.getClientRects().length)scene(s,beat(now-T0));requestAnimationFrame(tick)};
-js.forEach(s=>scene(s,.82));if(!still)requestAnimationFrame(tick);
-
+const SRC={tip:'tip.mp4',progress:'progress.mp4'},dlg=$('player'),pv=dlg.querySelector('video');
+document.addEventListener('click',x=>{const b=x.target.closest('.vid');if(!b)return;pv.src=SRC[b.dataset.v];dlg.showModal();pv.play().catch(()=>{})});
+$('close').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.load()});dlg.onclick=x=>{if(x.target==dlg)dlg.close()};
+{let t='<rect width="400" height="58" fill="#d4683a"/>';for(let i=0;i<=50;i++)t+=`<path d="M${i*8} 58v-${i%12==0?36:i%6==0?24:14}" stroke="#0b1422" stroke-width="${i%12==0?3:1.5}"/>`;$('tape').innerHTML=t+[4,5,6,7].map((f,i)=>`<text x="${i*96+6}" y="24" font-family="Anton,Impact,sans-serif" font-size="22" fill="#0b1422">${f} FT</text>`).join('')}
+document.querySelector('.inn').innerHTML=steps.slice(1).map((_,i)=>`<i>${i+1}</i>`).join('');
 $('who').innerHTML=[0,1,2].map(g=>`<optgroup label="Group ${g+1}">${kids.map((k,i)=>k.g==g?`<option value="${i}">${k.n}</option>`:'').join('')}</optgroup>`).join('');
 addEventListener('hashchange',show);show();
 }
