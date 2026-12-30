@@ -138,6 +138,19 @@ function setupFamilies() {
     'Step and pull your hands back at the same time, with no bat.\nGo slow. Feel the stretch and keep your head back.\nTake it to the tee. Same move, now with a ball.', 'Swing tip and drill', video.id]]);
 }
 
+// Run from the editor to check saving and a player page for real. It removes everything it added.
+function selfTest() {
+  SpreadsheetApp.getUi(); // stops this from running from the web page
+  const res = tab_('Results'), log = tab_('Change log'), a = res.getLastRow(), b = log.getLastRow();
+  const id = 'A04', out = save_('Self test', [{ id: 1, kind: 'test', kid: id, week: 8, field: 'exit', value: 63 }]);
+  const saved = rows_('Results').find(r => r[0] === id && r[3] === 8), grew = tab_('Growth').getRange(6, 4, 1, 2).getValues()[0];
+  if (res.getLastRow() > a) res.deleteRows(a + 1, res.getLastRow() - a);
+  if (log.getLastRow() > b) log.deleteRows(b + 1, log.getLastRow() - b);
+  const f = rows_('Families').find(r => r[0] === id), req = { key: f[2], pin: String(f[3]), action: 'open' }, page = family_(req);
+  const video = family_(Object.assign(req, { action: 'video', week: 4 }));
+  console.log(JSON.stringify({ out, saved: saved && saved[4], grew, page, videoSize: (video.data || '').length, start: (video.data || '').slice(0, 12) }));
+}
+
 // ---------- One-time setup with made-up athletes ----------
 const SAMPLE = [['Avery M.', 10], ['Brooks T.', 12], ['Carter L.', 9], ['Dani R.', 13], ['Eli P.', 11], ['Harper S.', 9], ['Jordan B.', 12], ['Mason K.', 14], ['Quinn A.', 10], ['Reese W.', 11], ['Alex D.', 9], ['Bailey N.', 13], ['Cam H.', 10], ['Drew F.', 12], ['Emery J.', 14], ['Finn O.', 10], ['Hayden C.', 11], ['Kai V.', 13], ['Logan G.', 12], ['Parker E.', 10], ['Blake Y.', 14], ['Casey U.', 11], ['Devin Q.', 9], ['Ellis R.', 12], ['Gray T.', 10], ['Taylor L.', 13], ['Kendall P.', 9], ['Micah S.', 11], ['Riley Z.', 12], ['Sawyer K.', 14]];
 const BY_AGE = { 9: [48, 43, 5, 50], 10: [51, 47, 5, 55], 11: [55, 50, 6, 60], 12: [59, 54, 6, 64], 13: [62, 57, 6, 69], 14: [67, 62, 7, 75] };

@@ -38,7 +38,7 @@ let code=store.get('code'),D=store.get('data'),Q=store.get('queue')||[],ui=store
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
 const show=(f,v)=>v==null?'':f=='jump'?`${Math.floor(v/12)}'${v%12}"`:v;
 const cur=(id,w)=>D.results[id+'|'+w]||{};
-function bar(){const b=$('bar');b.hidden=!D||!code;b.className=Q.length&&(note||!navigator.onLine)?'wait':'';b.textContent=Q.length?(note||(navigator.onLine?'Saving...':`No signal. ${Q.length} waiting on this phone.`)):note||'Saved to the Google Sheet'}
+function bar(){const b=$('bar');b.hidden=!D||!code;b.className=note||Q.length&&!navigator.onLine?'wait':'';b.textContent=Q.length?(note||(navigator.onLine?'Saving...':`No signal. ${Q.length} waiting on this phone.`)):note||'Saved to the Google Sheet'}
 function add(it){const same=x=>x.kind==it.kind&&x.kid==it.kid&&x.week==it.week&&x.field==it.field&&x.date==it.date;Q=Q.filter(x=>!same(x));Q.push({...it,id:++n});store.set('queue',Q);store.set('data',D);note='';bar();clearTimeout(timer);timer=setTimeout(send,700)}
 async function send(){if(busy||!Q.length||!code)return;busy=1;const batch=Q.slice(0,300);let next=0;
  try{const r=await call({code,action:'save',items:batch});
@@ -65,11 +65,13 @@ function draw(){$('in').hidden=true;$('app').hidden=false;$('who').textContent=D
 $('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.k){ui[d.k]=isNaN(d.v)?d.v:+d.v;draw()}
  else if(d.s){if(D.today!=day()){D.today=day();D.here={}}D.here[d.kid]=d.s;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));add({kind:'here',kid:d.kid,date:D.today,value:d.s})}});
-// A number is sent once the coach leaves the box, so "6" on the way to "61" never lands in the sheet.
-$('list').addEventListener('change',e=>{const {kid,f}=e.target.dataset;if(!f)return;const w=ui.week,els=[...document.querySelectorAll(`[data-kid="${kid}"][data-f="${f}"]`)],raw=els.map(x=>x.value.trim());
- let v;if(raw.every(x=>x===''))v=null;else if(f=='jump'){if(raw[0]===''||raw[1]===''){if(e.target===els[0])return;v=NaN}else v=raw.every(x=>/^\d+$/.test(x))&&+raw[1]<12?+raw[0]*12+ +raw[1]:NaN}else v=/^\d+$/.test(raw[0])?+raw[0]:NaN;
- const ok=v===null||v>=F[f][1]&&v<=F[f][2],k=D.roster.find(x=>x.id==kid);els.forEach(x=>ok?delete x.dataset.bad:x.dataset.bad=1);
- if(ok&&(cur(kid,w)[f]??null)!==v){(D.results[kid+'|'+w]??={})[f]=v;add({kind:'test',kid,week:w,field:f,value:v})}sub(k)});
+// A number is sent when the coach leaves the box or stops typing for a moment, and until then the bar says it isn't saved.
+let pause;const typing=e=>{clearTimeout(pause);if(!e.target.dataset.f)return;note='Not saved yet. Keep typing or press Enter.';bar();const t=e.target;pause=setTimeout(()=>commit(t,true),1500)};
+$('list').addEventListener('input',typing);$('list').addEventListener('change',e=>{clearTimeout(pause);commit(e.target)});
+const commit=(target,early)=>{if(!target.isConnected)return;const {kid,f}=target.dataset;if(!f)return;const w=ui.week,els=[...document.querySelectorAll(`[data-kid="${kid}"][data-f="${f}"]`)],raw=els.map(x=>x.value.trim());
+ let v;if(raw.every(x=>x===''))v=null;else if(f=='jump'){if(raw[0]===''||raw[1]===''){if(early||target===els[0])return;v=NaN}else v=raw.every(x=>/^\d+$/.test(x))&&+raw[1]<12?+raw[0]*12+ +raw[1]:NaN}else v=/^\d+$/.test(raw[0])?+raw[0]:NaN;
+ const ok=v===null||v>=F[f][1]&&v<=F[f][2];if(early&&!ok)return;const k=D.roster.find(x=>x.id==kid);els.forEach(x=>ok?delete x.dataset.bad:x.dataset.bad=1);
+ if(ok&&(cur(kid,w)[f]??null)!==v){(D.results[kid+'|'+w]??={})[f]=v;add({kind:'test',kid,week:w,field:f,value:v})}else{note=ok?'':'Not saved. Please check the number.';bar()}sub(k)};
 $('list').addEventListener('keydown',e=>{if(e.key=='Enter'){const a=[...document.querySelectorAll('#list input')],x=a[a.indexOf(e.target)+1];x?x.focus():e.target.blur()}});
 document.querySelector('form').onsubmit=async e=>{e.preventDefault();code=$('code').value.trim();$('enter').disabled=true;$('msg').textContent='Opening...';
  try{await open();$('code').blur();draw();send()}catch(x){code=null;$('msg').textContent={code:"That code didn't match. Try again.",wait:'Too many wrong codes. Wait 10 minutes and try again.'}[x.error]||"Couldn't connect. Check your signal and try again."}$('enter').disabled=false};
