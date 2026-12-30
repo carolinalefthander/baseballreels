@@ -152,6 +152,7 @@ nav.more::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:
 .lk{margin:0;padding:16px 22px 18px;background:var(--panel)}.lk h4{font:400 28px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:#06e9d2;margin:0 0 8px;text-wrap:balance}.lk p{font-size:16px;line-height:1.4;margin:0}.lk blockquote{margin:12px 0;padding:4px 0 4px 16px;border-left:6px solid #06e9d2;font-size:20px;line-height:1.35;font-weight:700}.lk .src{font-size:14px;color:#c3d6ec}.lk a{color:inherit;text-underline-offset:3px}
 .phome p.cad{background:var(--night);color:var(--clay);font-size:17px;line-height:1.3;font-weight:700;padding:9px 13px;margin:12px 0 0}.pl2 i{display:block;font-style:normal;font-weight:700;margin-top:3px}.phome p.cadn{font-size:14px;font-weight:400;margin:10px 0 4px;color:#4d5a70}
 @media(max-width:899px){.phome p.cad{font-size:15px;padding:7px 11px;margin-top:8px}.pl2 b{font-size:17px}.phome li{font-size:15px;line-height:1.35;padding:7px 0}.phome p.cadn{margin:6px 0 0}}
+.tie{padding:20px 5vw;font-size:16px;line-height:1.45;color:#c4ccd6}@media(min-width:900px){.tie{padding:20px 32px}}
 </style></head>
 <body>
 <section id="welcome"><header><div class="lg"><img src="logo.png" alt="Carolina Lefthander LLC"><img src="reel-iq.png" alt="Baseball Reel IQ"><img src="data-iq.png" alt="Baseball Data IQ"></div><span>For Diamond Athletics</span></header>
@@ -179,8 +180,8 @@ nav.more::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:
 <section id="player-page" class="side"><div class="say" data-p="1"><h2>Now Open the Page Like a Parent</h2><p><b>We build and update this page for every athlete, so your coaches don't have to.</b> You share it with families and talk it through with them. It shows whatever you choose to measure, and nothing new shows up until you say it's ready.</p><p class="do"><b>Try It</b><span>Tap Open to See Dani's Video, the Jump Before and After, a Swing Tip, Drills and the Parent's Choices.</span></p></div>
 <div class="pane" id="pp"></div></section>
 
-<section id="connections" class="side"><div class="say" data-p="1"><h2>How the Jump Ties to Hitting and Throwing</h2><p>Research links them, and with all three stations in one place you can show parents how their own kid is doing. Parents get these links too, on their page.</p></div>
-<div class="pane"><div id="link" data-p="1"></div><div class="say only" data-p="2"><h2>What Published Research Says</h2></div><div class="facts two2" data-p="2"><div><h3>Hitting</h3>In a study of 51 youth players, longer broad jumps went with higher exit velo, even allowing for height. <em>Published in: International Journal of Exercise Science, Conference Proceedings, 2023</em><a href="https://digitalcommons.wku.edu/ijesab/vol16/iss2/30">Read the Study</a></div><div><h3>Throwing</h3>Youth research has linked the broad jump with pitching too. <em>Published in: Frontiers in Sports and Active Living, 2022</em><a href="https://www.frontiersin.org/articles/10.3389/fspor.2022.822454/full">Read the Paper That Cites It</a></div><p>A longer jump doesn't guarantee more velo. Age and size matter too. The numbers above are Dani's test days, and they're made up.</p></div></div></section>
+<section id="connections" class="side"><div class="say" data-p="1"><h2>How the Jump Ties to Hitting and Throwing</h2><p>Research links them, and with all three stations in one place you can show parents how their own kid is doing. The research is on every player's page.</p></div>
+<div class="pane"><div id="link" data-p="1"></div><p class="tie" data-p="1">A longer jump doesn't guarantee more velo. Age and size matter too. The numbers above are Dani's test days, and they're made up.</p></div></section>
 
 <section id="finish"><div class="say" data-p="1"><h2>This Is the Foundation</h2><p>The winter program is only the start. The same system can revolutionize custom lessons at Diamond Athletics and the Yard House. Coaches easily track growth, and parents get something tangible.</p></div>
 <div class="grow"><div data-p="1"><h3>Start: Winter Program</h3><ul><li>Attendance with One Tap</li><li>You Pick the Tests, and We Set Them Up</li><li>480 Paper Logs You Skip</li></ul></div><div data-p="1"><h3>Next: Custom Lessons</h3><ul><li>Log Every Lesson in Seconds</li><li>See Each Athlete's Growth, Lesson to Lesson</li><li>Any Coach Can Pick Up Where the Last One Left Off</li></ul></div><div data-p="2"><h3>What Parents Get</h3><ul><li>Video of Their Kid with a Coach's Tip</li><li>Real Numbers That Show Growth</li><li>A Private Page with Drills to Do at Home</li></ul></div></div>
@@ -283,7 +284,7 @@ const plot=()=>{$('link').innerHTML=score(3,8,[3,0,1])};
 function draw(){const id=document.activeElement?.id,top=['r3','r4'].map(x=>$(x)?.scrollTop||0);pickOpts();check();test();dash();tops();plot();playerPage();parts();['r3','r4'].forEach((x,n)=>$(x).scrollTop=top[n]);if(id&&$(id))$(id).focus({preventScroll:true})}
 
 // On a phone each step is split into screens (data-p), and Next and Back walk through them.
-const count={stations:2,families:3,growth:3,'player-page':8,connections:2,finish:2},phone=()=>innerWidth<900,many=s=>count[s]||1;
+const count={stations:2,families:3,growth:3,'player-page':8,finish:2},phone=()=>innerWidth<900,many=s=>count[s]||1;
 let at=0,part=1,last=false;
 function parts(){const e=$(steps[at]),ph=phone();if(steps[at]=='player-page'&&ph&&pin!=part>1){pin=part>1;playerPage()}
  e.dataset.part=part;e.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('off',ph&&!x.dataset.p.split(' ').includes(''+part)));
