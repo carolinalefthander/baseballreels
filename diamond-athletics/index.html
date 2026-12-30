@@ -69,6 +69,8 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 @media(min-width:900px){.p>div{height:clamp(258px,calc(100svh - 472px),420px)!important}}
 @media(min-width:900px) and (max-height:760px){#stations .say{padding-block:16px 12px}#stations .say h2{font-size:48px}#stations .say p{margin-top:4px;font-size:16px}#stations .p h3{font-size:28px;padding-top:8px}#stations .p{padding-bottom:8px}#stations .p span,.five{font-size:15px}.five{padding-block:12px 10px}.five>div{line-height:1.4}.five h3{font-size:24px}#stations .tri{padding:4px 0}}
+#opts h3{font-size:26px;color:var(--sky);margin:24px 0 8px}#opts>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}#opts button{text-align:left;padding:12px 14px;background:var(--panel);font-size:15px;line-height:1.35;font-weight:400;display:flex;flex-direction:column;justify-content:flex-start}#opts b{display:block;font-size:17px;margin-bottom:3px}#opts i{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--clay);color:var(--night);padding:1px 7px;vertical-align:2px}#opts [aria-pressed=true]{background:var(--sky);color:var(--night)}
+@media(min-width:900px) and (max-height:760px){#families .say{padding-block:28px 12px}#families .say h2{font-size:52px}#families .say p{margin-top:10px;font-size:16px}#opts h3{margin:14px 0 6px;font-size:22px}#opts button{padding:9px 12px;font-size:14px}}
 </style></head>
 <body>
 <section id="welcome"><header><img src="logo.png" alt="Carolina Lefthander LLC"><span>For Diamond Athletics</span></header>
@@ -79,12 +81,12 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 <div class="tri"><div class="p"><div role="img" aria-label="A batter in the cage. One mark shows where the head should be, the other where it is." style="background-image:url(hitting.jpg);"></div><h3>Hitting</h3><span>Keep the head back</span></div><div class="p"><div role="img" aria-label="An infielder runs around a grounder instead of taking a better angle." style="background-image:url(fielding.jpg);"></div><h3>Fielding and throwing</h3><span>Backhand it, don't run around it</span></div><div class="p"><div role="img" aria-label="An athlete throwing a medicine ball." style="background-image:url(training.jpg);background-position:60% 30%"></div><h3>Training</h3><span>Your 8-week program</span></div></div>
 <div class="five"><div><h3>Management</h3>Every athlete and every result in one place.</div><div><h3>Curation</h3>Coaches and parents see only what they need.</div><div><h3>Data entry</h3>Coaches tap a few buttons and we do the rest.</div><div><h3>Technology</h3>A phone page for coaches and a private page for each athlete.</div><div><h3>Video</h3>Progress clips and one drill for home. Powered by <a href="https://baseballreeliq.com" target="_blank">Baseball Reel IQ</a>.</div></div></section>
 
-<section id="families" class="side"><div class="say"><h2>A one-page handout for parents</h2><p>The nine-page packet stays with your coaches. This is all a family needs.</p></div>
-<div class="card pane"><div class="fam"><h3>Winter program</h3><dl><dt>Who</dt><dd>Ages 9 to 14</dd><dt>What</dt><dd>Hitting, fielding and throwing, and training</dd><dt>When</dt><dd>8 weeks. Your days, times and place go here.</dd><dt>Bring</dt><dd>Bat, glove, athletic shoes, water</dd><dt>Tests</dt><dd>Weeks 1, 4 and 8</dd><dt>Updates</dt><dd>An email with video after weeks 4 and 8</dd><dt>Safety</dt><dd>Technique first. If it hurts, we stop.</dd></dl></div></div></section>
+<section id="families" class="side"><div class="say"><h2>A one-page handout for parents</h2><p>The nine-page packet stays with your coaches. This is all a family needs, and you can customize all of it, including what you test.</p><div id="opts"></div></div>
+<div class="card pane"><div class="fam"><h3>Winter program</h3><dl><dt>Who</dt><dd>Ages 9 to 14</dd><dt>What</dt><dd>Hitting, fielding and throwing, and training</dd><dt>When</dt><dd>8 weeks. Your days, times and place go here.</dd><dt>Bring</dt><dd>Bat, glove, athletic shoes, water</dd><dt>Tests</dt><dd id="o0"></dd><dt>Updates</dt><dd id="o1"></dd><dt>Safety</dt><dd>Technique first. If it hurts, we stop.</dd></dl></div></div></section>
 
 <section id="check-in" class="side"><div class="say"><h2>Attendance takes one tap</h2><p>Coaches sign in on their phone with a code. On a regular day, this is all they enter.</p><p class="do">Try it with Mason and Reese.</p></div><div class="card pane" id="c3"></div></section>
 
-<section id="test-day" class="side"><div class="say"><h2>Test day at each station</h2><p>Your packet already tests the broad jump in weeks 1, 4 and 8. We'd add exit velo, throwing velo and clean grounders.</p><p class="do">Type 61 for Dani.</p></div><div class="card pane" id="c4"></div></section>
+<section id="test-day" class="side"><div class="say"><h2>Test day at each station</h2><p>Your packet already tests the broad jump in weeks 1, 4 and 8. We'd add exit velo, throwing velo and clean grounders, but you can swap in your own.</p><p class="do">Type 61 for Dani.</p></div><div class="card pane" id="c4"></div></section>
 
 <section id="growth"><div class="say"><h2>See who's improving and who needs help</h2><p>Coaches type the numbers and the growth fills in by itself. Each athlete is measured against their own week 1, never against other kids.</p></div>
 <div class="pick"><div id="dw"><button data-dw="4" id="d4">Week 4</button><button data-dw="8" id="d8">Week 8</button></div></div>
@@ -106,7 +108,7 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 
 <section id="finish"><div class="say"><h2>What you get out of it</h2></div>
 <div class="strip"><b>480 paper logs you skip</b>One page per athlete per session, for 30 athletes over 16 sessions.</div>
-<div class="ask"><div><h3>From your coaches</h3><ul><li>Tap attendance</li><li>Type test numbers in weeks 1, 4 and 8</li><li>Film each athlete on test days</li></ul></div><div class="us"><h3>For your program</h3><ul><li>Time back for coaching</li><li>Every athlete's growth and next step</li><li>Parent emails with video</li><li>A private page for every athlete</li><li>One drill to do at home</li></ul></div></div>
+<div class="ask"><div><h3>From your coaches</h3><ul><li>Tap attendance</li><li>Type the numbers on test days</li><li>Film each athlete on test days</li></ul></div><div class="us"><h3>For your program</h3><ul><li>Time back for coaching</li><li>Every athlete's growth and next step</li><li>Parent emails with video</li><li>A private page for every athlete</li><li>One drill to do at home</li></ul></div></div>
 <div class="end"><h3 style="font-size:38px;margin-bottom:12px">Try the real thing</h3><p>The coach page and the player page already work. They're set up with made-up athletes, so you can't break anything. Mark will send you a coach code and Dani's PIN.</p><p><a href="https://baseballreeliq.com/diamond-athletics/coach/" target="_blank">Open the coach page</a></p><p>Which part would help you most?</p><a class="big" href="mailto:info@carolinalefthander.com?subject=Diamond%20Athletics%20demo">Tell Mark</a><p style="margin:14px 0 0">info@carolinalefthander.com</p><button id="again">Start over</button></div></section>
 
 <nav hidden><button id="back">Back</button><div class="inn" role="img"></div><button id="next">Next</button></nav>
@@ -129,9 +131,13 @@ const M=[['Exit velo','mph','Hitting'],['Throwing velo','mph','Throwing'],['Clea
 const drills=['Step and pull your hands back together. No bat, go slow, keep your head back. Then do it off a tee.','Step and throw to a target: 20 easy throws','Wall ball grounders: 3 rounds of 10, two hands','Ankle rocks and glute bridges: 10 of each'];
 const notes=['Great effort at every station.','Really listening and making adjustments.','A leader in the group.'];
 const stations=[['Hitting',[0]],['Fielding and throwing',[1,2]],['Training',[3]]];
-const fresh=()=>({st:0,wk:4,kid:3,y:1,here:kids.map((k,i)=>i==4?'Out':i==7||i==9?'':'Here'),foc:{},note:{},ok:{'4-0':1,'4-1':1},
+const fresh=()=>({opt:[0,0],st:0,wk:4,kid:3,y:1,here:kids.map((k,i)=>i==4?'Out':i==7||i==9?'':'Here'),foc:{},note:{},ok:{'4-0':1,'4-1':1},
  v:{4:kids.map((k,i)=>i==7||i==9?['','','','']:k.w4.map((x,m)=>i==3&&m==0?'':''+x)),8:kids.map(k=>k.w8.map(String))}});
 let S=fresh();
+// What Diamond Athletics can choose for the handout. The first choice is the one we recommend.
+const opts=[['When you test',[['Weeks 1, 4 and 8','Three tests show growth along the way.'],['Weeks 1 and 8','A test at the start and one at the end works too.']]],['How parents get updates',[['Private web page','Each family gets their own page, protected by a password.'],['Email with video','The video, the numbers and a drill, sent to their inbox.']]]];
+function pickOpts(){const[t,u]=S.opt,wk=t?'week 8':'weeks 4 and 8';$('opts').innerHTML=opts.map(([q,a],n)=>`<h3>${q}</h3><div role="group" aria-label="${q}">${a.map(([b,s],x)=>`<button id="p${n}${x}" data-n="${n}" data-x="${x}" aria-pressed="${S.opt[n]==x}"><b>${b}${x?'':' <i>Recommended</i>'}</b>${s}</button>`).join('')}</div>`).join('');
+ $('o0').textContent=opts[0][1][t][0];$('o1').textContent=u?`An email with video after ${wk}`:`Your own private web page, updated after ${wk}`}
 const lim=[[20,110],[20,100],[0,10],[24,130]];
 const val=(i,w,m)=>{const x=S.v[w][i][m];const n=+x;return x!==''&&Number.isInteger(n)&&n>=lim[m][0]&&n<=lim[m][1]?n:null};
 const full=(i,w)=>M.every((_,m)=>val(i,w,m)!=null);
@@ -184,7 +190,7 @@ function dash(){const w=S.wk;for(const x of[4,8])$('d'+x).setAttribute('aria-pre
  $('figs').innerHTML=[[avg(0),'mph exit velo'],[avg(1),'mph throwing'],[avg(2),'clean grounders'],[avg(3),'inches of jump']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
  $('rows').innerHTML=all.map(i=>{const f=full(i,w)?focus(i,w):-1;return`<tr><td><button data-mail="${i}" id="e${i}"><b>${kids[i].n}</b></button></td>${M.map((_,m)=>{const v=val(i,w,m);return`<td${f==m?' class="f"':''}>${v==null?'<small>Not yet</small>':`${short(m,v)}<small>${sign(v-kids[i].b[m])}</small>`}</td>`}).join('')}</tr>`}).join('')}
 const plot=()=>{$('link').innerHTML=score(3,8,[3,0,1])};
-function draw(){const id=document.activeElement?.id,top=['r3','r4'].map(x=>$(x)?.scrollTop||0);check();test();email();dash();plot();playerPage();['r3','r4'].forEach((x,n)=>$(x).scrollTop=top[n]);if(id&&$(id))$(id).focus({preventScroll:true})}
+function draw(){const id=document.activeElement?.id,top=['r3','r4'].map(x=>$(x)?.scrollTop||0);pickOpts();check();test();email();dash();plot();playerPage();['r3','r4'].forEach((x,n)=>$(x).scrollTop=top[n]);if(id&&$(id))$(id).focus({preventScroll:true})}
 
 let at=0;
 function show(){const x=steps.indexOf(location.hash.slice(1));at=x<0?0:x;steps.forEach((s,i)=>$(s).classList.toggle('on',i==at));
@@ -198,6 +204,7 @@ $('focus').onchange=x=>{S.foc[S.wk+'-'+S.kid]=+x.target.value;S.ok[S.wk+'-'+S.ki
 $('ok').onclick=()=>{const k=S.wk+'-'+S.kid;S.ok[k]=S.ok[k]?0:1;draw()};
 $('dw').onclick=x=>{const w=x.target.dataset.dw;if(w){S.wk=+w;draw()}};
 $('rows').onclick=x=>{const b=x.target.closest('button');if(b){S.kid=+b.dataset.mail;go(steps.indexOf('parent-email'))}};
+$('opts').onclick=x=>{const b=x.target.closest('button');if(b){S.opt[b.dataset.n]=+b.dataset.x;draw()}};
 for(const p of['c3','c4'])$(p).addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.st)S.st=+d.st;else if(d.here)S.here[d.i]=d.here;draw()});
 $('c4').addEventListener('input',x=>{const {i,m}=x.target.dataset;if(i==null)return;S.ok['4-'+i]=0;
