@@ -165,7 +165,7 @@ nav.more::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:
 <section id="welcome"><header><div class="lg"><img src="logo.png" alt="Carolina Lefthander LLC"><img src="reel-iq.png" alt="Baseball Reel IQ"><img src="data-iq.png" alt="Baseball Data IQ"></div><span>For Diamond Athletics</span></header>
 <div class="t"><h1>A New Way to Run Custom Lessons, Camps and Programs</h1><p class="st">Starting with Your Winter Program</p>
 <div class="why"><div><h3>Easy for Coaches</h3><p>You tell us what to measure. They enter it with a few taps on a phone.</p></div><div><h3>Saves Time</h3><p>No reading messy handwriting later to type it all in. Numbers go in once, and we handle the technology.</p></div><div><h3>More Professional</h3><p>Every family gets a private page with video, real numbers and drills.</p></div></div>
-<div class="tour"><button class="big" id="begin">Take the Tour</button><small>It takes about three minutes. The athletes and numbers are made up, and nothing gets saved.</small></div></div></section>
+<div class="tour"><button class="big" id="begin">Take the Tour</button><small>It takes about three minutes. The athletes and numbers are made up, and nothing you type gets saved. We do count visits and taps.</small></div></div></section>
 
 <section id="stations"><div class="say" data-p="1"><h2>Hitting, Fielding and Training in One Place</h2><p>You decide how to split up the athletes. We keep all three parts tied together.</p></div>
 <div class="tri" data-p="1"><div class="p"><div role="img" aria-label="A batter in the cage. Lines show the head at the start and at foot down." style="background-image:url(hitting.jpg);background-position:center"></div><h3>Hitting</h3><span>Keep the Head Back</span></div><div class="p"><div role="img" aria-label="An infielder reaches down for a grounder on the run." style="background-image:url(fielding.jpg);background-position:center"></div><h3>Fielding and Throwing</h3><span>Backhand It, Don't Run Around It</span></div><div class="p"><div role="img" aria-label="An athlete throwing a medicine ball." style="background-image:url(training.jpg);background-position:60% 30%"></div><h3>Training</h3><span>Your 8-Week Program</span></div></div>
@@ -409,4 +409,4 @@ const cue=()=>document.querySelector('nav').classList.toggle('more',phone()&&at>
 addEventListener('scroll',cue,{passive:true});addEventListener('resize',()=>{parts();fit()});document.fonts?.ready.then(fit);
 addEventListener('hashchange',show);show();
 }
-</script></body></html>
+</script><script src="visits.js" defer></script></body></html>
