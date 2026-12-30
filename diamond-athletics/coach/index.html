@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Diamond Athletics coach page</title><link rel="icon" href="/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0b1422;--panel:#102036;--chalk:#f3efe6;--sky:#b2cedf;--clay:#d4683a;--line:#c9c3b4}
+:root{--night:#0b1730;--panel:#13274c;--chalk:#f4f8fc;--sky:#c3d6ec;--clay:#06e9d2;--line:#c5cfdd}
 *{box-sizing:border-box;margin:0;min-width:0}[hidden]{display:none!important}
 body{background:var(--chalk);color:var(--night);font:17px/1.4 Inter,Arial,sans-serif;color-scheme:light}
 h1,h2{font:400 34px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
@@ -16,10 +16,10 @@ header{background:var(--night);color:var(--chalk);padding:16px 18px;display:flex
 .tabs{display:flex;border-bottom:2px solid var(--night)}.tabs button{flex:1;padding:0 6px}.tabs button+button{border-left:2px solid var(--night)}
 .tabs [aria-pressed=true]{background:var(--night);color:var(--chalk)}.sub [aria-pressed=true]{background:var(--sky);color:var(--night)}
 .how{padding:12px 18px;font-size:15px;font-weight:600}
-.row{display:flex;align-items:center;gap:10px;padding:6px 18px;border-top:1px solid var(--line);min-height:62px}.row>b{flex:1;font-size:18px;line-height:1.2}.row small{display:block;font-size:14px;font-weight:400;color:#5d5748}.row small.bad{color:#a33208;font-weight:700}
-.st{display:flex;margin-right:-18px;align-self:stretch}.st button{padding:0 12px;border-left:1px solid var(--line)}.st [aria-pressed=true]{background:var(--night);color:var(--chalk)}.st [data-s=Sore][aria-pressed=true]{background:var(--clay);color:var(--night)}
+.row{display:flex;align-items:center;gap:10px;padding:6px 18px;border-top:1px solid var(--line);min-height:62px}.row>b{flex:1;font-size:18px;line-height:1.2}.row small{display:block;font-size:14px;font-weight:400;color:#4d5a70}.row small.bad{color:#a33208;font-weight:700}
+.st{display:flex;margin-right:-18px;align-self:stretch}.st button{padding:0 12px;border-left:1px solid var(--line)}.st [aria-pressed=true]{background:var(--night);color:var(--chalk)}.st [data-s=Sore][aria-pressed=true]{background:#ffb938;color:var(--night)}
 .n{display:flex;align-items:center;gap:5px;font-size:14px}.n input{width:56px;height:50px;text-align:center;background:#fff;border-bottom:3px solid var(--night);font:400 25px/1 Anton,Impact,sans-serif}
-#bar{position:fixed;inset:auto 0 0;background:var(--night);color:var(--chalk);padding:15px 18px calc(15px + env(safe-area-inset-bottom,0px));font-weight:600;text-align:center}#bar.wait{background:var(--clay);color:var(--night)}
+#bar{position:fixed;inset:auto 0 0;background:var(--night);color:var(--chalk);padding:15px 18px calc(15px + env(safe-area-inset-bottom,0px));font-weight:600;text-align:center}#bar.wait{background:#ffb938;color:var(--night)}
 </style></head><body>
 <div id="in"><form><h1>Coach sign in</h1><p>Diamond Athletics winter program</p><label for="code">Your 6-digit code</label><input id="code" inputmode="numeric" autocomplete="off" maxlength="6"><button class="go" id="enter">Open</button><p class="msg" id="msg" role="alert"></p></form></div>
 <main id="app" hidden><header><div><h2>Diamond Athletics</h2><span id="who"></span></div><button id="out">Sign out</button></header>
@@ -54,8 +54,8 @@ const tabs=(id,key,list)=>$(id).innerHTML=list.map(([v,t])=>`<button data-k="${k
 function sub(k){const e=$('s'+k.id);if(!e)return;const bad=[...document.querySelectorAll(`[data-kid="${k.id}"][data-bad]`)].length;
  if(bad){e.className='bad';e.textContent='Check the number';return}e.className='';
  const a=cur(k.id,1),b=cur(k.id,ui.week);e.textContent=ST[ui.st][1].map(f=>{if(ui.week==1||a[f]==null)return ui.week==1?'':'No week 1 number';const d=b[f]==null?'':b[f]-a[f];return `Week 1: ${show(f,a[f])}`+(d===''?'':d>0?`, up ${d}${f=='jump'?' in':''}`:d<0?`, down ${-d}${f=='jump'?' in':''}`:', same')}).filter(Boolean).join('. ')}
-function draw(){$('in').hidden=true;$('app').hidden=false;$('who').textContent=D.coach;const test=ui.mode=='test',kids=D.roster.filter(k=>k.group==ui.g),gs=[...new Set(D.roster.map(k=>k.group))].sort();
- tabs('mode','mode',[['here','Attendance'],['test','Test day']]);tabs('week','week',[[1,'Week 1'],[4,'Week 4'],[8,'Week 8']]);tabs('grp','g',gs.map(g=>[g,'Group '+g]));tabs('st','st',ST.map((s,i)=>[i,s[0]]));$('week').hidden=$('st').hidden=!test;
+function draw(){$('in').hidden=true;$('app').hidden=false;$('who').textContent=D.coach;const test=ui.mode=='test',gs=[...new Set(D.roster.map(k=>k.group))].sort((a,b)=>a-b),kids=D.roster.filter(k=>gs.length<2||k.group==ui.g);
+ tabs('mode','mode',[['here','Attendance'],['test','Test day']]);tabs('week','week',[[1,'Week 1'],[4,'Week 4'],[8,'Week 8']]);tabs('grp','g',gs.map(g=>[g,'Group '+g]));$('grp').hidden=gs.length<2;tabs('st','st',ST.map((s,i)=>[i,s[0]]));$('week').hidden=$('st').hidden=!test;
  $('how').textContent=test?ST[ui.st][2]:'Today, '+new Date(D.today+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  $('list').innerHTML=kids.map(k=>{const v=cur(k.id,ui.week),nm=esc(k.name);
   if(!test)return`<div class="row"><b>${nm}</b><div class="st" role="group" aria-label="${nm}">${['Here','Sore','Out'].map(s=>`<button data-kid="${k.id}" data-s="${s}" aria-pressed="${D.here[k.id]==s}">${s}</button>`).join('')}</div></div>`;
