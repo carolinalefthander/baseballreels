@@ -54,8 +54,8 @@ const tabs=(id,key,list)=>$(id).innerHTML=list.map(([v,t])=>`<button data-k="${k
 function sub(k){const e=$('s'+k.id);if(!e)return;const bad=[...document.querySelectorAll(`[data-kid="${k.id}"][data-bad]`)].length;
  if(bad){e.className='bad';e.textContent='Check the number';return}e.className='';
  const a=cur(k.id,1),b=cur(k.id,ui.week);e.textContent=ST[ui.st][1].map(f=>{if(ui.week==1||a[f]==null)return ui.week==1?'':'No week 1 number';const d=b[f]==null?'':b[f]-a[f];return `Week 1: ${show(f,a[f])}`+(d===''?'':d>0?`, up ${d}${f=='jump'?' in':''}`:d<0?`, down ${-d}${f=='jump'?' in':''}`:', same')}).filter(Boolean).join('. ')}
-function draw(){$('in').hidden=true;$('app').hidden=false;$('who').textContent=D.coach;const test=ui.mode=='test',kids=D.roster.filter(k=>k.group==ui.g),gs=[...new Set(D.roster.map(k=>k.group))].sort();
- tabs('mode','mode',[['here','Attendance'],['test','Test day']]);tabs('week','week',[[1,'Week 1'],[4,'Week 4'],[8,'Week 8']]);tabs('grp','g',gs.map(g=>[g,'Group '+g]));tabs('st','st',ST.map((s,i)=>[i,s[0]]));$('week').hidden=$('st').hidden=!test;
+function draw(){$('in').hidden=true;$('app').hidden=false;$('who').textContent=D.coach;const test=ui.mode=='test',gs=[...new Set(D.roster.map(k=>k.group))].sort((a,b)=>a-b),kids=D.roster.filter(k=>gs.length<2||k.group==ui.g);
+ tabs('mode','mode',[['here','Attendance'],['test','Test day']]);tabs('week','week',[[1,'Week 1'],[4,'Week 4'],[8,'Week 8']]);tabs('grp','g',gs.map(g=>[g,'Group '+g]));$('grp').hidden=gs.length<2;tabs('st','st',ST.map((s,i)=>[i,s[0]]));$('week').hidden=$('st').hidden=!test;
  $('how').textContent=test?ST[ui.st][2]:'Today, '+new Date(D.today+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  $('list').innerHTML=kids.map(k=>{const v=cur(k.id,ui.week),nm=esc(k.name);
   if(!test)return`<div class="row"><b>${nm}</b><div class="st" role="group" aria-label="${nm}">${['Here','Sore','Out'].map(s=>`<button data-kid="${k.id}" data-s="${s}" aria-pressed="${D.here[k.id]==s}">${s}</button>`).join('')}</div></div>`;

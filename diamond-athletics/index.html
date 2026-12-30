@@ -25,13 +25,11 @@ button{cursor:pointer;font-weight:600}
 #welcome .t{padding:0 5vw 6vh}h1{font-size:clamp(58px,11.4vw,168px);line-height:.98}
 #welcome p{font-size:19px;margin:16px 0 24px;max-width:34em}#welcome small{display:block;margin-top:16px;font-size:14px;color:#c4ccd6}
 .tri{display:grid;gap:6px;background:var(--chalk);padding:6px 0}
-.p{position:relative;height:270px;background:var(--panel) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 5vw}
-.p h3{font-size:38px;position:relative}.p span{position:relative}.p.f::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,20,34,0) 30%,#0b1422 92%)}
-.p.s{background:var(--sky);color:var(--night)}.p.s svg{position:absolute;left:0;top:0;width:100%;height:120px}
+.p{background:var(--night);padding:0 0 16px}.p>div{aspect-ratio:1080/780;background:center top/cover}.p h3{font-size:34px;padding:16px 5vw 2px}.p span{display:block;padding:0 5vw}
 .strip{background:var(--clay);color:var(--night);padding:24px 5vw;display:flex;flex-wrap:wrap;gap:4px 26px;align-items:baseline;font-size:18px;font-weight:600}.strip b{font:400 clamp(38px,5vw,64px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
-.five{padding:34px 5vw 40px;display:grid;gap:18px 40px}.five h3{font-size:28px;color:var(--sky)}
+.five{padding:34px 5vw 40px;display:grid;gap:18px 40px}.five a{color:inherit;text-underline-offset:3px}.five h3{font-size:28px;color:var(--sky)}
 .card{background:var(--chalk);color:var(--night);color-scheme:light}
-.cardtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 5vw 12px}.cardtop h3{font-size:34px}
+.roll{max-height:max(360px,64svh);overflow:auto;overscroll-behavior:auto;scrollbar-width:thin}.d th{position:sticky;top:0;background:var(--night);z-index:1}.cardtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 5vw 12px}.cardtop h3{font-size:34px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--night)}.tabs button+button{border-left:2px solid var(--night)}.tabs [aria-pressed=true]{background:var(--night);color:var(--chalk)}.sub2{border-top:0}.sub2 [aria-pressed=true]{background:var(--sky);color:var(--night)}
 .how{padding:12px 5vw;font-size:15px;font-weight:600}
 .line{display:flex;align-items:center;gap:10px;padding:0 5vw;border-bottom:1px solid #c9c3b4;min-height:56px}.line>i{font:400 22px/1 Anton,Impact,sans-serif;width:26px;color:#8b8474}.line>b{flex:1;font-size:18px;line-height:1.2}.line small{display:block;font-size:14px;font-weight:400;color:#5d5748}
@@ -39,7 +37,7 @@ button{cursor:pointer;font-weight:600}
 .num{display:flex;align-items:center;gap:5px;font-size:14px}.num input{width:52px;height:46px;text-align:center;border-bottom:3px solid var(--night);background:#fff;font:400 24px/1 Anton,Impact,sans-serif}
 .fam{padding:26px 5vw 34px}.fam h3{font-size:clamp(40px,5vw,60px);margin-bottom:16px}.fam dl{display:grid;grid-template-columns:auto 1fr;border-top:3px solid var(--night)}.fam dt,.fam dd{padding:12px 0;border-bottom:1px solid #c9c3b4}.fam dt{font-weight:700;padding-right:22px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-block:1px solid var(--rule)}.pick select,.pick button,.pick label{background:var(--panel);padding:0 14px;width:100%;min-height:52px}.pick option{background:var(--panel)}.pick [aria-pressed=true]{background:var(--sky);color:var(--night)}
-#dw{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+#dw{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1px}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}.figs div{background:var(--night);padding:16px 5vw;font-size:15px;color:#c4ccd6}.figs b{display:block;font:400 44px/1.1 Anton,Impact,sans-serif;color:var(--chalk)}
 .avg{padding:16px 5vw 10px;font-weight:600}
 table.d{width:100%;border-collapse:collapse}.d th{font-size:13px;line-height:1.2;color:var(--sky);font-weight:600;padding:12px 3px}.d td{border-top:1px solid var(--rule);text-align:center;padding:6px 2px;font:400 23px/1.1 Anton,Impact,sans-serif}.d td small{display:block;font:600 13px/1.3 Inter,Arial,sans-serif;color:#c4ccd6}.d tr>:first-child{text-align:left;padding-left:5vw}.d tr>:last-child{padding-right:3vw}
@@ -64,31 +62,33 @@ nav{position:fixed;inset:auto 0 0;background:var(--night);border-top:2px solid v
 nav button{min-height:58px;padding:0 20px;font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase}#next{background:var(--clay);color:var(--night)}
 .inn{flex:1;display:flex;justify-content:center;align-items:center;gap:1px}.inn i{font:400 16px/28px Anton,Impact,sans-serif;width:20px;text-align:center;color:#7c8aa0}.inn .on{background:var(--chalk);color:var(--night)}
 dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);margin:auto}dialog::backdrop{background:rgba(5,9,16,.88)}dialog video{max-height:82svh;margin:auto}dialog button{width:100%;min-height:52px}
-@media(min-width:900px){.tri{grid-template-columns:repeat(3,1fr)}.p{height:400px;padding:26px 2.4vw}.p:first-child{padding-left:5vw}.p h3{font-size:46px}.p.s svg{height:190px}.five{grid-template-columns:repeat(5,1fr)}
+@media(min-width:900px){.tri{grid-template-columns:repeat(3,1fr)}.p>div{aspect-ratio:auto;height:clamp(150px,calc(100svh - 440px),420px)}.p h3{padding-inline:2.4vw}.p span{padding-inline:2.4vw}.p:first-child>:not(div){padding-left:5vw}#stations .say{padding-block:30px 18px}#stations .say p{max-width:none;margin-top:10px}#stations .say h2{font-size:clamp(48px,4.6vw,76px)}.five{padding-block:24px 28px;grid-template-columns:repeat(5,1fr)}
 #welcome.on{background:linear-gradient(180deg,rgba(11,20,34,.55),rgba(11,20,34,0) 26%,rgba(11,20,34,0) 40%,#0b1422 82%),url(night.jpg) 50% 0/100% auto no-repeat}
 .side.on{display:grid;grid-template-columns:1fr minmax(0,620px);align-items:start;min-height:100svh}.side .say{position:sticky;top:0}.side .say h2{font-size:clamp(48px,5.6vw,92px)}.side .cardtop,.side .line,.side .how,.side .fam,.side #subj,.side #link{padding-inline:32px}
 .side .pane{min-height:100svh}.figs{grid-template-columns:repeat(4,1fr)}.facts{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.two .vid{max-width:620px}.two h3{padding-inline:32px}.two>div:first-child h3{padding-left:5vw}.ask{grid-template-columns:2fr 3fr}.inn i{width:34px;font-size:20px;line-height:34px}nav button{padding:0 5vw}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media(min-width:900px){.p>div{height:clamp(258px,calc(100svh - 472px),420px)!important}}
+@media(min-width:900px) and (max-height:760px){#stations .say{padding-block:16px 12px}#stations .say h2{font-size:48px}#stations .say p{margin-top:4px;font-size:16px}#stations .p h3{font-size:28px;padding-top:8px}#stations .p{padding-bottom:8px}#stations .p span,.five{font-size:15px}.five{padding-block:12px 10px}.five>div{line-height:1.4}.five h3{font-size:24px}#stations .tri{padding:4px 0}}
 </style></head>
 <body>
 <section id="welcome"><header><img src="logo.png" alt="Carolina Lefthander LLC"><span>For Diamond Athletics</span></header>
 <div class="t"><h1>Your program. We handle the rest.</h1><p>One system for hitting, fielding, throwing and training. Less work for your coaches and clear progress for your families.</p>
 <button class="big" id="begin">Take the tour</button><small>Three minutes. The program's athletes and numbers are made up.</small></div></section>
 
-<section id="stations"><div class="say"><h2>Hitting, fielding and training in one place</h2><p>Your coaches run it their way. We keep all three parts tied together.</p></div>
-<div class="tri"><div class="p f" style="background-image:url(day.jpg);background-position:64% 50%"><h3>Hitting</h3><span>10 athletes max</span></div><div class="p f" style="background-image:url(field.jpg)"><h3>Fielding and throwing</h3><span>10 athletes max</span></div><div class="p s"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMin slice" id="tape" aria-hidden="true"></svg><h3>Training</h3><span>Your 8-week program, 10 athletes max</span></div></div>
-<div class="five"><div><h3>Management</h3>All three groups and every result in one place.</div><div><h3>Curation</h3>Coaches and parents see only what they need.</div><div><h3>Data entry</h3>Coaches tap a few buttons and we do the rest.</div><div><h3>Technology</h3>A phone page for coaches, a Google Sheet that does the math and a private page for each athlete.</div><div><h3>Video</h3>Clips that show progress and one drill to do at home.</div></div></section>
+<section id="stations"><div class="say"><h2>Hitting, fielding and training in one place</h2><p>You decide how to split up the athletes. We keep all three parts tied together.</p></div>
+<div class="tri"><div class="p"><div role="img" aria-label="A batter in the cage. One mark shows where the head should be, the other where it is." style="background-image:url(hitting.jpg);"></div><h3>Hitting</h3><span>Keep the head back</span></div><div class="p"><div role="img" aria-label="An infielder runs around a grounder instead of taking a better angle." style="background-image:url(fielding.jpg);"></div><h3>Fielding and throwing</h3><span>Backhand it, don't run around it</span></div><div class="p"><div role="img" aria-label="An athlete throwing a medicine ball." style="background-image:url(training.jpg);background-position:60% 30%"></div><h3>Training</h3><span>Your 8-week program</span></div></div>
+<div class="five"><div><h3>Management</h3>Every athlete and every result in one place.</div><div><h3>Curation</h3>Coaches and parents see only what they need.</div><div><h3>Data entry</h3>Coaches tap a few buttons and we do the rest.</div><div><h3>Technology</h3>A phone page for coaches and a private page for each athlete.</div><div><h3>Video</h3>Progress clips and one drill for home. Powered by <a href="https://baseballreeliq.com" target="_blank">Baseball Reel IQ</a>.</div></div></section>
 
 <section id="families" class="side"><div class="say"><h2>A one-page handout for parents</h2><p>The nine-page packet stays with your coaches. This is all a family needs.</p></div>
-<div class="card pane"><div class="fam"><h3>Winter program</h3><dl><dt>Who</dt><dd>Ages 9 to 14</dd><dt>What</dt><dd>Hitting, fielding and throwing, and training</dd><dt>Groups</dt><dd>10 athletes or fewer</dd><dt>When</dt><dd>8 weeks. Your days, times and place go here.</dd><dt>Bring</dt><dd>Bat, glove, athletic shoes, water</dd><dt>Tests</dt><dd>Weeks 1, 4 and 8</dd><dt>Updates</dt><dd>An email with video after weeks 4 and 8</dd><dt>Safety</dt><dd>Technique first. If it hurts, we stop.</dd></dl></div></div></section>
+<div class="card pane"><div class="fam"><h3>Winter program</h3><dl><dt>Who</dt><dd>Ages 9 to 14</dd><dt>What</dt><dd>Hitting, fielding and throwing, and training</dd><dt>When</dt><dd>8 weeks. Your days, times and place go here.</dd><dt>Bring</dt><dd>Bat, glove, athletic shoes, water</dd><dt>Tests</dt><dd>Weeks 1, 4 and 8</dd><dt>Updates</dt><dd>An email with video after weeks 4 and 8</dd><dt>Safety</dt><dd>Technique first. If it hurts, we stop.</dd></dl></div></div></section>
 
 <section id="check-in" class="side"><div class="say"><h2>Attendance takes one tap</h2><p>Coaches sign in on their phone with a code. On a regular day, this is all they enter.</p><p class="do">Try it with Mason and Reese.</p></div><div class="card pane" id="c3"></div></section>
 
 <section id="test-day" class="side"><div class="say"><h2>Test day at each station</h2><p>Your packet already tests the broad jump in weeks 1, 4 and 8. We'd add exit velo, throwing velo and clean grounders.</p><p class="do">Type 61 for Dani.</p></div><div class="card pane" id="c4"></div></section>
 
-<section id="growth"><div class="say"><h2>See who's improving and who needs help</h2><p>Every number a coach types lands in a private Google Sheet, and the growth fills in by itself. Each athlete is measured against their own week 1, never against other kids.</p></div>
-<div class="pick"><select id="grp" aria-label="Group"><option value="0">Group 1</option><option value="1">Group 2</option><option value="2">Group 3</option></select><div id="dw"><button data-dw="4" id="d4">Week 4</button><button data-dw="8" id="d8">Week 8</button></div></div>
-<table class="d"><thead><tr><th>Athlete</th><th>Exit velo</th><th>Throw velo</th><th>Clean of 10</th><th>Broad jump</th></tr></thead><tbody id="rows"></tbody></table>
+<section id="growth"><div class="say"><h2>See who's improving and who needs help</h2><p>Coaches type the numbers and the growth fills in by itself. Each athlete is measured against their own week 1, never against other kids.</p></div>
+<div class="pick"><div id="dw"><button data-dw="4" id="d4">Week 4</button><button data-dw="8" id="d8">Week 8</button></div></div>
+<div class="roll" id="r5" tabindex="0" role="region" aria-label="Every athlete"><table class="d"><thead><tr><th>Athlete</th><th>Exit velo</th><th>Throw velo</th><th>Clean of 10</th><th>Broad jump</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="cap"><i class="key"></i>Suggested focus, where the athlete has moved least. Coaches can change it. Tap a name for the parent email.</p>
 <p class="avg">Average change, all 30 athletes</p><div class="figs" id="figs"></div></section>
 
@@ -107,7 +107,7 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 <section id="finish"><div class="say"><h2>What you get out of it</h2></div>
 <div class="strip"><b>480 paper logs you skip</b>One page per athlete per session, for 30 athletes over 16 sessions.</div>
 <div class="ask"><div><h3>From your coaches</h3><ul><li>Tap attendance</li><li>Type test numbers in weeks 1, 4 and 8</li><li>Film each athlete on test days</li></ul></div><div class="us"><h3>For your program</h3><ul><li>Time back for coaching</li><li>Every athlete's growth and next step</li><li>Parent emails with video</li><li>A private page for every athlete</li><li>One drill to do at home</li></ul></div></div>
-<div class="end"><h3 style="font-size:38px;margin-bottom:12px">Try the real thing</h3><p>The coach page, the Google Sheet and the player page already work. They're set up with made-up athletes, so you can't break anything. Mark will send you a coach code and Dani's PIN.</p><p><a href="https://baseballreeliq.com/diamond-athletics/coach/" target="_blank">Open the coach page</a></p><p>Which part would help you most?</p><a class="big" href="mailto:info@carolinalefthander.com?subject=Diamond%20Athletics%20demo">Tell Mark</a><p style="margin:14px 0 0">info@carolinalefthander.com</p><button id="again">Start over</button></div></section>
+<div class="end"><h3 style="font-size:38px;margin-bottom:12px">Try the real thing</h3><p>The coach page and the player page already work. They're set up with made-up athletes, so you can't break anything. Mark will send you a coach code and Dani's PIN.</p><p><a href="https://baseballreeliq.com/diamond-athletics/coach/" target="_blank">Open the coach page</a></p><p>Which part would help you most?</p><a class="big" href="mailto:info@carolinalefthander.com?subject=Diamond%20Athletics%20demo">Tell Mark</a><p style="margin:14px 0 0">info@carolinalefthander.com</p><button id="again">Start over</button></div></section>
 
 <nav hidden><button id="back">Back</button><div class="inn" role="img"></div><button id="next">Next</button></nav>
 <dialog id="player" aria-label="Video"><video controls playsinline></video><button id="close">Close</button></dialog>
@@ -123,13 +123,13 @@ const h=(i,k,m)=>(i*7+k*11+i*i*3+k*k*5)%m;
 const typ=[1,1,1,2];
 const kids=names.map((n,i)=>{const b=by[ages[i]].map((v,k)=>v+h(i,k,3)-1),
  w4=b.map((v,k)=>k==2?Math.min(10,v+(i%4?1:0)):v+(k==3?h(i,k+1,3):(i*5+k)%4>1?1:0)),w8=w4.map((v,k)=>k==2?Math.min(10,v+h(i,k+2,2)+(h(i,k,3)?0:1)):v+((i+k)%3?1:0));
- return{n,g:Math.floor(i/10),age:ages[i],b,w4,w8,a:12+h(i,1,3)}});
+ return{n,age:ages[i],b,w4,w8,a:12+h(i,1,3)}});
 Object.assign(kids[3],{b:[61,56,6,70],w4:[61,57,7,71],w8:[63,58,8,72],a:14});
 const M=[['Exit velo','mph','Hitting'],['Throwing velo','mph','Throwing'],['Clean grounders','of 10','Fielding'],['Broad jump','','Training']];
 const drills=['Step and pull your hands back together. No bat, go slow, keep your head back. Then do it off a tee.','Step and throw to a target: 20 easy throws','Wall ball grounders: 3 rounds of 10, two hands','Ankle rocks and glute bridges: 10 of each'];
 const notes=['Great effort at every station.','Really listening and making adjustments.','A leader in the group.'];
 const stations=[['Hitting',[0]],['Fielding and throwing',[1,2]],['Training',[3]]];
-const fresh=()=>({grp:0,st:0,wk:4,kid:3,y:1,here:kids.map((k,i)=>i==4?'Out':i==7||i==9?'':'Here'),foc:{},note:{},ok:{'4-0':1,'4-1':1},
+const fresh=()=>({st:0,wk:4,kid:3,y:1,here:kids.map((k,i)=>i==4?'Out':i==7||i==9?'':'Here'),foc:{},note:{},ok:{'4-0':1,'4-1':1},
  v:{4:kids.map((k,i)=>i==7||i==9?['','','','']:k.w4.map((x,m)=>i==3&&m==0?'':''+x)),8:kids.map(k=>k.w8.map(String))}});
 let S=fresh();
 const lim=[[20,110],[20,100],[0,10],[24,130]];
@@ -140,12 +140,11 @@ const sign=n=>n>0?'+'+n:n<0?'\u2212'+-n:'same',first=i=>kids[i].n.split(' ')[0];
 const auto=(i,w)=>{let best=0,lo=1e9;M.forEach((_,m)=>{const x=(val(i,w,m)-kids[i].b[m])/typ[m];if(x<lo){lo=x;best=m}});return best};
 const focus=(i,w)=>S.foc[w+'-'+i]??auto(i,w);
 
-function counts(){const d=S.here.slice(S.grp*10,S.grp*10+10);$('n3').textContent=`${d.filter(x=>x=='Here'||x=='Sore').length} of 10 here`}
-const groups=p=>`<div class="tabs">${[0,1,2].map(g=>`<button id="${p}g${g}" data-g="${g}" aria-pressed="${S.grp==g}">Group ${g+1}</button>`).join('')}</div>`;
-const inGrp=()=>kids.map((k,i)=>i).filter(i=>kids[i].g==S.grp);
-function check(){$('c3').innerHTML=`<div class="cardtop"><h3>Lineup card</h3><span>Week 3, <b id="n3"></b></span></div>${groups('c')}`+inGrp().map((i,x)=>`<div class="line"><i>${x+1}</i><b>${kids[i].n}</b><div class="tri3" role="group" aria-label="${kids[i].n} attendance">${['Here','Sore','Out'].map(y=>`<button id="h${i}${y}" data-i="${i}" data-here="${y}" aria-pressed="${S.here[i]==y}">${y}</button>`).join('')}</div></div>`).join('');counts()}
+function counts(){const d=S.here;$('n3').textContent=`${d.filter(x=>x=='Here'||x=='Sore').length} of ${kids.length} here`}
+const all=kids.map((_,i)=>i);
+function check(){$('c3').innerHTML=`<div class="cardtop"><h3>Lineup card</h3><b id="n3"></b></div><div class="roll" id="r3" tabindex="0" role="region" aria-label="Every athlete">`+all.map((i,x)=>`<div class="line"><i>${x+1}</i><b>${kids[i].n}</b><div class="tri3" role="group" aria-label="${kids[i].n} attendance">${['Here','Sore','Out'].map(y=>`<button id="h${i}${y}" data-i="${i}" data-here="${y}" aria-pressed="${S.here[i]==y}">${y}</button>`).join('')}</div></div>`).join('')+'</div>';counts()}
 const gain=(i,m)=>{const n=val(i,4,m);if(n==null)return S.v[4][i][m]===''?`was ${short(m,kids[i].b[m])}`:'Check the number';return `was ${short(m,kids[i].b[m])}`};
-function test(){const ms=stations[S.st][1];$('c4').innerHTML=`<div class="cardtop"><h3>Test day</h3><span>Week 4</span></div>${groups('t')}<div class="tabs sub2">${stations.map(([n],x)=>`<button id="st${x}" data-st="${x}" aria-pressed="${S.st==x}">${['Hitting','Glove and arm','Training'][x]}</button>`).join('')}</div><p class="how">${['Exit velo, best of three off a tee','Throwing velo, then clean grounders out of 10','Broad jump, best of three balanced landings'][S.st]}</p>`+inGrp().map((i,x)=>`<div class="line"><i>${x+1}</i><b>${kids[i].n}<small id="q${i}"></small></b>${ms.map(m=>{const v=S.v[4][i][m];return m==3?`<div class="num"><input id="v${i}f" data-i="${i}" data-m="3f" inputmode="numeric" maxlength="2" aria-label="${kids[i].n} feet" value="${v===''?'':Math.floor(v/12)}">ft<input id="v${i}n" data-i="${i}" data-m="3n" inputmode="numeric" maxlength="2" aria-label="${kids[i].n} inches" value="${v===''?'':v%12}">in</div>`:`<div class="num"><input id="v${i}-${m}" data-i="${i}" data-m="${m}" inputmode="numeric" maxlength="3" aria-label="${kids[i].n} ${M[m][0]}" value="${esc(v)}">${m==2?'/10':'mph'}</div>`}).join('')}</div>`).join('');inGrp().forEach(line)}
+function test(){const ms=stations[S.st][1];$('c4').innerHTML=`<div class="cardtop"><h3>Test day</h3><span>Week 4</span></div><div class="tabs sub2">${stations.map(([n],x)=>`<button id="st${x}" data-st="${x}" aria-pressed="${S.st==x}">${['Hitting','Glove and arm','Training'][x]}</button>`).join('')}</div><p class="how">${['Exit velo, best of three off a tee','Throwing velo, then clean grounders out of 10','Broad jump, best of three balanced landings'][S.st]}</p><div class="roll" id="r4" tabindex="0" role="region" aria-label="Every athlete">`+all.map((i,x)=>`<div class="line"><i>${x+1}</i><b>${kids[i].n}<small id="q${i}"></small></b>${ms.map(m=>{const v=S.v[4][i][m];return m==3?`<div class="num"><input id="v${i}f" data-i="${i}" data-m="3f" inputmode="numeric" maxlength="2" aria-label="${kids[i].n} feet" value="${v===''?'':Math.floor(v/12)}">ft<input id="v${i}n" data-i="${i}" data-m="3n" inputmode="numeric" maxlength="2" aria-label="${kids[i].n} inches" value="${v===''?'':v%12}">in</div>`:`<div class="num"><input id="v${i}-${m}" data-i="${i}" data-m="${m}" inputmode="numeric" maxlength="3" aria-label="${kids[i].n} ${M[m][0]}" value="${esc(v)}">${m==2?'/10':'mph'}</div>`}).join('')}</div>`).join('')+'</div>';all.forEach(line)}
 function line(i){const ms=stations[S.st][1];$('q'+i).textContent=ms.map(m=>gain(i,m)).join(', ')}
 
 // Tables and inline styles, so the same layout can be used in a real email.
@@ -180,12 +179,12 @@ function email(){const i=S.kid,w=S.wk,f=full(i,w),k=w+'-'+i;
  $('focus').innerHTML=M.map((m,x)=>`<option value="${x}">${m[2]}${f&&x==auto(i,w)?' (suggested)':''}</option>`).join('');$('note').innerHTML=notes.map((n,x)=>`<option value="${x}">${n}</option>`).join('');
  if(f){$('focus').value=focus(i,w);$('note').value=S.note[k]??i%3}
  $('ok').disabled=!f;$('ok').textContent=!f?'Waiting on test numbers':S.ok[k]?'Approved':`Approve ${first(i)}'s email`}
-function dash(){const w=S.wk;for(const x of[4,8])$('d'+x).setAttribute('aria-pressed',w==x);$('grp').value=S.grp;
+function dash(){const w=S.wk;for(const x of[4,8])$('d'+x).setAttribute('aria-pressed',w==x);
  const avg=m=>{const a=kids.map((k,i)=>val(i,w,m)==null?null:val(i,w,m)-k.b[m]).filter(x=>x!=null);return '+'+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)};
  $('figs').innerHTML=[[avg(0),'mph exit velo'],[avg(1),'mph throwing'],[avg(2),'clean grounders'],[avg(3),'inches of jump']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
- $('rows').innerHTML=inGrp().map(i=>{const f=full(i,w)?focus(i,w):-1;return`<tr><td><button data-mail="${i}" id="e${i}"><b>${kids[i].n}</b></button></td>${M.map((_,m)=>{const v=val(i,w,m);return`<td${f==m?' class="f"':''}>${v==null?'<small>Not yet</small>':`${short(m,v)}<small>${sign(v-kids[i].b[m])}</small>`}</td>`}).join('')}</tr>`}).join('')}
+ $('rows').innerHTML=all.map(i=>{const f=full(i,w)?focus(i,w):-1;return`<tr><td><button data-mail="${i}" id="e${i}"><b>${kids[i].n}</b></button></td>${M.map((_,m)=>{const v=val(i,w,m);return`<td${f==m?' class="f"':''}>${v==null?'<small>Not yet</small>':`${short(m,v)}<small>${sign(v-kids[i].b[m])}</small>`}</td>`}).join('')}</tr>`}).join('')}
 const plot=()=>{$('link').innerHTML=score(3,8,[3,0,1])};
-function draw(){const id=document.activeElement?.id;check();test();email();dash();plot();playerPage();if(id&&$(id))$(id).focus({preventScroll:true})}
+function draw(){const id=document.activeElement?.id,top=['r3','r4'].map(x=>$(x)?.scrollTop||0);check();test();email();dash();plot();playerPage();['r3','r4'].forEach((x,n)=>$(x).scrollTop=top[n]);if(id&&$(id))$(id).focus({preventScroll:true})}
 
 let at=0;
 function show(){const x=steps.indexOf(location.hash.slice(1));at=x<0?0:x;steps.forEach((s,i)=>$(s).classList.toggle('on',i==at));
@@ -194,14 +193,13 @@ function show(){const x=steps.indexOf(location.hash.slice(1));at=x<0?0:x;steps.f
 const go=n=>location.hash=steps[n];
 $('begin').onclick=()=>go(1);$('back').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
 $('again').onclick=()=>{S=fresh();pin=false;go(0)};
-$('who').onchange=x=>{S.kid=+x.target.value;S.grp=kids[S.kid].g;draw()};$('ewk').onchange=x=>{S.wk=+x.target.value;draw()};
+$('who').onchange=x=>{S.kid=+x.target.value;draw()};$('ewk').onchange=x=>{S.wk=+x.target.value;draw()};
 $('focus').onchange=x=>{S.foc[S.wk+'-'+S.kid]=+x.target.value;S.ok[S.wk+'-'+S.kid]=0;draw()};$('note').onchange=x=>{S.note[S.wk+'-'+S.kid]=+x.target.value;S.ok[S.wk+'-'+S.kid]=0;draw()};
 $('ok').onclick=()=>{const k=S.wk+'-'+S.kid;S.ok[k]=S.ok[k]?0:1;draw()};
-$('grp').onchange=x=>{S.grp=+x.target.value;draw()};
 $('dw').onclick=x=>{const w=x.target.dataset.dw;if(w){S.wk=+w;draw()}};
 $('rows').onclick=x=>{const b=x.target.closest('button');if(b){S.kid=+b.dataset.mail;go(steps.indexOf('parent-email'))}};
 for(const p of['c3','c4'])$(p).addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.g)S.grp=+d.g;else if(d.st)S.st=+d.st;else if(d.here)S.here[d.i]=d.here;draw()});
+ if(d.st)S.st=+d.st;else if(d.here)S.here[d.i]=d.here;draw()});
 $('c4').addEventListener('input',x=>{const {i,m}=x.target.dataset;if(i==null)return;S.ok['4-'+i]=0;
  if(m[0]=='3'&&m[1]){const f=$(`v${i}f`).value.trim(),n=$(`v${i}n`).value.trim();S.v[4][i][3]=f===''?'':/^\d+$/.test(f)&&/^\d*$/.test(n)&&+n<12?''+(+f*12+ +n):'x'}
  else S.v[4][i][m]=x.target.value.trim();
@@ -209,9 +207,8 @@ $('c4').addEventListener('input',x=>{const {i,m}=x.target.dataset;if(i==null)ret
 const SRC={tip:'tip.mp4',progress:'progress.mp4'},dlg=$('player'),pv=dlg.querySelector('video');
 document.addEventListener('click',x=>{const b=x.target.closest('.vid');if(!b)return;pv.src=SRC[b.dataset.v];dlg.showModal();pv.play().catch(()=>{})});
 $('close').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.load()});dlg.onclick=x=>{if(x.target==dlg)dlg.close()};
-{let t='<rect width="400" height="58" fill="#d4683a"/>';for(let i=0;i<=50;i++)t+=`<path d="M${i*8} 58v-${i%12==0?36:i%6==0?24:14}" stroke="#0b1422" stroke-width="${i%12==0?3:1.5}"/>`;$('tape').innerHTML=t+[4,5,6,7].map((f,i)=>`<text x="${i*96+6}" y="24" font-family="Anton,Impact,sans-serif" font-size="22" fill="#0b1422">${f} FT</text>`).join('')}
 document.querySelector('.inn').innerHTML=steps.slice(1).map((_,i)=>`<i>${i+1}</i>`).join('');
-$('who').innerHTML=[0,1,2].map(g=>`<optgroup label="Group ${g+1}">${kids.map((k,i)=>k.g==g?`<option value="${i}">${k.n}</option>`:'').join('')}</optgroup>`).join('');
+$('who').innerHTML=kids.map((k,i)=>`<option value="${i}">${k.n}</option>`).join('');
 addEventListener('hashchange',show);show();
 }
 </script></body></html>
