@@ -1,5 +1,5 @@
 // Diamond Athletics coach data entry. Lives inside its own Google Sheet on info@.
-// Separate from the order form script. It can only touch the sheet it lives in.
+// Separate from the order form script. It can only touch the sheet it lives in and the video files it saved itself.
 const WEEKS = [1, 4, 8];
 const TESTS = { exit: [5, 20, 110], throwing: [6, 20, 100], grounders: [7, 0, 10], jump: [8, 24, 130] }; // column in Results, lowest, highest
 const STATUS = ['Here', 'Sore', 'Out'];
@@ -8,11 +8,14 @@ const HEAD = {
   Attendance: ['Date', 'Athlete ID', 'Athlete', 'Group', 'Status', 'Last coach', 'Last update'],
   Roster: ['Athlete ID', 'Athlete', 'Group', 'Age'],
   Coaches: ['Coach', 'Code', 'Active (yes or no)'],
+  Families: ['Athlete ID', 'Athlete', 'Private key', 'PIN', 'Active (yes or no)'],
+  Updates: ['Athlete ID', 'Athlete', 'Week', 'Show to family (yes or no)', 'Coach note', 'Work on', 'Drill (one step per line)', 'Video title', 'Video file ID'],
   'Change log': ['When', 'Coach', 'Athlete', 'What', 'Old', 'New'],
 };
 
-function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Page').setTitle('Diamond Athletics coach page')
+function doGet(e) {
+  const family = e && e.parameter && e.parameter.page === 'player';
+  return HtmlService.createHtmlOutputFromFile(family ? 'Player' : 'Page').setTitle(family ? 'Diamond Athletics player page' : 'Diamond Athletics coach page')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 function doPost(e) {
@@ -23,6 +26,7 @@ function doPost(e) {
 
 // The page calls this. Every call needs a coach's code. Names ending in _ can't be reached from the web, so keep it on every helper.
 function api(req) {
+  if (req && req.key !== undefined) return family_(req);
   const coach = coachFor_(req && req.code);
   if (coach.error) return coach;
   if (req.action === 'open') return Object.assign({ coach: coach.name }, everything_());
@@ -94,6 +98,46 @@ function save_(coach, items) {
   } finally { lock.releaseLock(); }
 }
 
+// ---------- Player pages ----------
+// A family needs both the private key in their link and their PIN. They only ever see their own athlete,
+// and only the weeks marked yes in the Updates tab.
+function family_(req) {
+  const key = String(req.key), pin = String(req.pin || '').trim();
+  const row = /^[a-f0-9]{32}$/.test(key) && rows_('Families').find(r => r[2] === key && /^y/i.test(String(r[4])));
+  if (!row) return { error: 'pin' };
+  const cache = CacheService.getScriptCache(), slot = 'pin' + key, misses = Number(cache.get(slot) || 0);
+  if (misses >= 8) return { error: 'wait' };
+  if (!/^\d{6}$/.test(pin) || String(row[3]).padStart(6, '0') !== pin) { cache.put(slot, String(misses + 1), 900); return { error: 'pin' }; }
+  const id = String(row[0]), updates = rows_('Updates').filter(u => String(u[0]) === id && /^y/i.test(String(u[3])));
+  if (req.action === 'video') {
+    const u = updates.find(x => Number(x[2]) === req.week);
+    if (!u || !u[8]) return { error: 'bad' };
+    const f = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(u[8]) + '?alt=media', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });
+    return { data: Utilities.base64Encode(f.getContent()) };
+  }
+  if (req.action !== 'open') return { error: 'bad' };
+  const ok = updates.map(u => Number(u[2])), results = {};
+  rows_('Results').forEach(r => { if (String(r[0]) === id && (r[3] === 1 || ok.includes(r[3]))) results[r[3]] = { exit: num_(r[4]), throwing: num_(r[5]), grounders: num_(r[6]), jump: num_(r[7]) }; });
+  return { name: String(row[1]).split(' ')[0], results, updates: updates.map(u => ({ week: Number(u[2]), note: String(u[4]), focus: String(u[5]), drill: String(u[6]).split('\n').filter(Boolean), video: u[8] ? String(u[7]) : '' })).sort((a, b) => b.week - a.week) };
+}
+
+// Run once. Adds the player page tabs, a key and PIN for each athlete, and Dani's sample update.
+function setupFamilies() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  if (book.getSheetByName('Families')) throw new Error('Already set up. Nothing was changed.');
+  const video = Drive.Files.create({ name: 'Sample swing tip and drill.mp4', mimeType: 'video/mp4' },
+    UrlFetchApp.fetch('https://raw.githubusercontent.com/carolinalefthander/baseballreels/5b8dca85d657414fd2bae43ece62cdd997680723/diamond-athletics/tip.mp4').getBlob().setContentType('video/mp4'));
+  ['Families', 'Updates'].forEach(n => {
+    const s = book.insertSheet(n, book.getSheets().length);
+    s.getRange(1, 1, 1, HEAD[n].length).setValues([HEAD[n]]); style_(s, 1, HEAD[n].length);
+  });
+  const kids = rows_('Roster').filter(r => r[0] !== '');
+  tab_('Families').getRange('D:D').setNumberFormat('000000');
+  tab_('Families').getRange(2, 1, kids.length, 5).setValues(kids.map(k => [k[0], k[1], Utilities.getUuid().replace(/-/g, ''), 100000 + Math.floor(Math.random() * 900000), 'yes']));
+  tab_('Updates').getRange(2, 1, 1, 9).setValues([['A04', 'Dani R.', 4, 'yes', 'Great effort at every station. Really listening and making adjustments.', 'Keep your head back when you step',
+    'Step and pull your hands back at the same time, with no bat.\nGo slow. Feel the stretch and keep your head back.\nTake it to the tee. Same move, now with a ball.', 'Swing tip and drill', video.id]]);
+}
+
 // ---------- One-time setup with made-up athletes ----------
 const SAMPLE = [['Avery M.', 10], ['Brooks T.', 12], ['Carter L.', 9], ['Dani R.', 13], ['Eli P.', 11], ['Harper S.', 9], ['Jordan B.', 12], ['Mason K.', 14], ['Quinn A.', 10], ['Reese W.', 11], ['Alex D.', 9], ['Bailey N.', 13], ['Cam H.', 10], ['Drew F.', 12], ['Emery J.', 14], ['Finn O.', 10], ['Hayden C.', 11], ['Kai V.', 13], ['Logan G.', 12], ['Parker E.', 10], ['Blake Y.', 14], ['Casey U.', 11], ['Devin Q.', 9], ['Ellis R.', 12], ['Gray T.', 10], ['Taylor L.', 13], ['Kendall P.', 9], ['Micah S.', 11], ['Riley Z.', 12], ['Sawyer K.', 14]];
 const BY_AGE = { 9: [48, 43, 5, 50], 10: [51, 47, 5, 55], 11: [55, 50, 6, 60], 12: [59, 54, 6, 64], 13: [62, 57, 6, 69], 14: [67, 62, 7, 75] };
@@ -103,7 +147,7 @@ function setup() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
   if (book.getSheetByName('Roster')) throw new Error('Already set up. Nothing was changed.');
   const growth = book.getSheets()[0].setName('Growth');
-  Object.keys(HEAD).forEach(n => {
+  Object.keys(HEAD).filter(n => n !== 'Families' && n !== 'Updates').forEach(n => {
     const s = book.insertSheet(n, book.getSheets().length);
     s.getRange(1, 1, 1, HEAD[n].length).setValues([HEAD[n]]); style_(s, 1, HEAD[n].length);
   });
