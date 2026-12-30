@@ -21,50 +21,50 @@ function doPost(e) {
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// The page calls this. Every call needs a coach's code.
+// The page calls this. Every call needs a coach's code. Names ending in _ can't be reached from the web, so keep it on every helper.
 function api(req) {
-  const coach = coachFor(req && req.code);
+  const coach = coachFor_(req && req.code);
   if (coach.error) return coach;
-  if (req.action === 'open') return Object.assign({ coach: coach.name }, everything());
-  if (req.action === 'save') return save(coach.name, req.items);
+  if (req.action === 'open') return Object.assign({ coach: coach.name }, everything_());
+  if (req.action === 'save') return save_(coach.name, req.items);
   return { error: 'bad' };
 }
 
-function coachFor(code) {
+function coachFor_(code) {
   const cache = CacheService.getScriptCache(), misses = Number(cache.get('misses') || 0);
   if (misses >= 30) return { error: 'wait' };
   code = String(code || '').trim();
-  const row = /^\d{6}$/.test(code) && rows('Coaches').find(r => String(r[1]).padStart(6, '0') === code && /^y/i.test(String(r[2])));
+  const row = /^\d{6}$/.test(code) && rows_('Coaches').find(r => String(r[1]).padStart(6, '0') === code && /^y/i.test(String(r[2])));
   if (!row) { cache.put('misses', String(misses + 1), 600); return { error: 'code' }; }
   return { name: String(row[0]) };
 }
 
-const tab = n => SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n);
-function rows(n) {
-  const s = tab(n), last = s.getLastRow();
+const tab_ = n => SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n);
+function rows_(n) {
+  const s = tab_(n), last = s.getLastRow();
   return last < 2 ? [] : s.getRange(2, 1, last - 1, HEAD[n].length).getValues();
 }
-const today = () => Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd');
-const day = d => d instanceof Date ? Utilities.formatDate(d, 'America/New_York', 'yyyy-MM-dd') : String(d);
-const num = v => v === '' || v == null ? null : Number(v);
+const today_ = () => Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd');
+const day_ = d => d instanceof Date ? Utilities.formatDate(d, 'America/New_York', 'yyyy-MM-dd') : String(d);
+const num_ = v => v === '' || v == null ? null : Number(v);
 
-function everything() {
-  const results = {}, here = {}, now = today();
-  rows('Results').forEach(r => { results[r[0] + '|' + r[3]] = { exit: num(r[4]), throwing: num(r[5]), grounders: num(r[6]), jump: num(r[7]) }; });
-  rows('Attendance').forEach(r => { if (day(r[0]) === now) here[r[1]] = r[4]; });
-  return { today: now, roster: rows('Roster').filter(r => r[0] !== '').map(r => ({ id: String(r[0]), name: String(r[1]), group: Number(r[2]) })), results, here };
+function everything_() {
+  const results = {}, here = {}, now = today_();
+  rows_('Results').forEach(r => { results[r[0] + '|' + r[3]] = { exit: num_(r[4]), throwing: num_(r[5]), grounders: num_(r[6]), jump: num_(r[7]) }; });
+  rows_('Attendance').forEach(r => { if (day_(r[0]) === now) here[r[1]] = r[4]; });
+  return { today: now, roster: rows_('Roster').filter(r => r[0] !== '').map(r => ({ id: String(r[0]), name: String(r[1]), group: Number(r[2]) })), results, here };
 }
 
 // Saving the same entry twice changes nothing, so a phone can safely send again after bad signal.
-function save(coach, items) {
+function save_(coach, items) {
   if (!Array.isArray(items) || items.length > 400) return { error: 'bad' };
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return { error: 'busy' };
   try {
-    const kids = {}; rows('Roster').forEach(r => { kids[String(r[0])] = r; });
+    const kids = {}; rows_('Roster').forEach(r => { kids[String(r[0])] = r; });
     const spots = { Results: {}, Attendance: {} };
-    rows('Results').forEach((r, i) => { spots.Results[r[0] + '|' + r[3]] = i + 2; });
-    rows('Attendance').forEach((r, i) => { spots.Attendance[day(r[0]) + '|' + r[1]] = i + 2; });
+    rows_('Results').forEach((r, i) => { spots.Results[r[0] + '|' + r[3]] = i + 2; });
+    rows_('Attendance').forEach((r, i) => { spots.Attendance[day_(r[0]) + '|' + r[1]] = i + 2; });
     const done = [], refused = [], log = [];
     items.forEach(it => {
       const kid = it && kids[String(it.kid)], when = new Date();
@@ -78,7 +78,7 @@ function save(coach, items) {
         sheet = 'Attendance'; key = it.date + '|' + kid[0]; fresh = [it.date, kid[0], kid[1], kid[2], '', '', ''];
         col = 5; value = it.value; what = 'Attendance ' + it.date;
       } else { refused.push(it && it.id); return; }
-      const s = tab(sheet), width = HEAD[sheet].length;
+      const s = tab_(sheet), width = HEAD[sheet].length;
       let at = spots[sheet][key];
       if (!at) { s.appendRow(fresh); at = spots[sheet][key] = s.getLastRow(); }
       const cell = s.getRange(at, col), old = cell.getValue();
@@ -88,7 +88,7 @@ function save(coach, items) {
       }
       done.push(it.id);
     });
-    if (log.length) { const s = tab('Change log'); s.getRange(s.getLastRow() + 1, 1, log.length, 6).setValues(log); }
+    if (log.length) { const s = tab_('Change log'); s.getRange(s.getLastRow() + 1, 1, log.length, 6).setValues(log); }
     SpreadsheetApp.flush();
     return { done, refused };
   } finally { lock.releaseLock(); }
@@ -105,17 +105,17 @@ function setup() {
   const growth = book.getSheets()[0].setName('Growth');
   Object.keys(HEAD).forEach(n => {
     const s = book.insertSheet(n, book.getSheets().length);
-    s.getRange(1, 1, 1, HEAD[n].length).setValues([HEAD[n]]); style(s, 1, HEAD[n].length);
+    s.getRange(1, 1, 1, HEAD[n].length).setValues([HEAD[n]]); style_(s, 1, HEAD[n].length);
   });
-  tab('Coaches').getRange('B:B').setNumberFormat('000000');
-  tab('Attendance').getRange('A:A').setNumberFormat('@');
-  tab('Roster').getRange(2, 1, 30, 4).setValues(SAMPLE.map(([n, a], i) => ['A' + String(i + 1).padStart(2, '0'), n, Math.floor(i / 10) + 1, a]));
+  tab_('Coaches').getRange('B:B').setNumberFormat('000000');
+  tab_('Attendance').getRange('A:A').setNumberFormat('@');
+  tab_('Roster').getRange(2, 1, 30, 4).setValues(SAMPLE.map(([n, a], i) => ['A' + String(i + 1).padStart(2, '0'), n, Math.floor(i / 10) + 1, a]));
   const code = () => 100000 + Math.floor(Math.random() * 900000);
-  tab('Coaches').getRange(2, 1, 3, 3).setValues([['Coach 1', code(), 'yes'], ['Coach 2', code(), 'yes'], ['Coach 3', code(), 'yes']]);
-  sampleResults();
+  tab_('Coaches').getRange(2, 1, 3, 3).setValues([['Coach 1', code(), 'yes'], ['Coach 2', code(), 'yes'], ['Coach 3', code(), 'yes']]);
+  sampleResults_();
   const g = [['', 'Exit velo (mph)', '', '', '', 'Throwing velo (mph)', '', '', '', 'Clean grounders (of 10)', '', '', '', 'Broad jump (inches)', '', '', ''],
     ['Athlete'].concat(...[0, 1, 2, 3].map(() => ['Week 1', 'Week 4', 'Week 8', 'Change']))];
-  growth.getRange(1, 1, 2, 17).setValues(g); style(growth, 2, 17);
+  growth.getRange(1, 1, 2, 17).setValues(g); style_(growth, 2, 17);
   const L = n => String.fromCharCode(64 + n), f = [];
   for (let r = 3; r <= 42; r++) {
     const line = ['=IF(Roster!B' + (r - 1) + '="","",Roster!B' + (r - 1) + ')'];
@@ -132,7 +132,7 @@ function setup() {
   growth.setFrozenColumns(1); growth.setColumnWidths(2, 16, 62); growth.getRange('B1:Q42').setHorizontalAlignment('center');
   [2, 6, 10, 14].forEach(c => growth.getRange(1, c, 1, 4).merge());
 }
-function sampleResults() {
+function sampleResults_() {
   const out = [], when = new Date(), h = (i, k, m) => (i * 7 + k * 11 + i * i * 3 + k * k * 5) % m;
   SAMPLE.forEach(([n, age], i) => {
     const id = 'A' + String(i + 1).padStart(2, '0'), grp = Math.floor(i / 10) + 1;
@@ -141,16 +141,18 @@ function sampleResults() {
     out.push([id, n, grp, 1, ...b, 'Sample', when]);
     if (i !== 3) out.push([id, n, grp, 4, ...w4, 'Sample', when]); // Dani's week 4 is left empty to type in live
   });
-  tab('Results').getRange(2, 1, out.length, 10).setValues(out);
+  tab_('Results').getRange(2, 1, out.length, 10).setValues(out);
 }
 // Puts the made-up numbers back after a demo. It refuses if the roster isn't the made-up one.
 function resetDemo() {
-  const r = rows('Roster');
+  const ui = SpreadsheetApp.getUi(); // only works from the sheet's own menu, never from the web page
+  if (ui.alert('Put the sample numbers back?', 'This clears the results, attendance and change log.', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  const r = rows_('Roster');
   if (r.length !== 30 || r.some((x, i) => x[1] !== SAMPLE[i][0])) throw new Error('This roster is not the sample one. Nothing was changed.');
-  ['Results', 'Attendance', 'Change log'].forEach(n => { const s = tab(n), l = s.getLastRow(); if (l > 1) s.getRange(2, 1, l - 1, HEAD[n].length).clearContent(); });
-  sampleResults();
+  ['Results', 'Attendance', 'Change log'].forEach(n => { const s = tab_(n), l = s.getLastRow(); if (l > 1) s.getRange(2, 1, l - 1, HEAD[n].length).clearContent(); });
+  sampleResults_();
 }
-function style(s, n, w) {
+function style_(s, n, w) {
   s.getRange(1, 1, n, w).setBackground('#0b1422').setFontColor('#f3efe6').setFontWeight('bold').setWrap(true); s.setFrozenRows(n);
 }
 function onOpen() { SpreadsheetApp.getUi().createMenu('Demo').addItem('Put the sample numbers back', 'resetDemo').addToUi(); }
