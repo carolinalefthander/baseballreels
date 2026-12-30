@@ -42,8 +42,7 @@ button{cursor:pointer;font-weight:600}
 .avg{padding:16px 5vw 10px;font-weight:600}
 table.d{width:100%;border-collapse:collapse}.d th{font-size:13px;line-height:1.2;color:var(--sky);font-weight:600;padding:12px 3px}.d td{border-top:1px solid var(--rule);text-align:center;padding:6px 2px;font:400 23px/1.1 Anton,Impact,sans-serif}.d td small{display:block;font:600 13px/1.3 Inter,Arial,sans-serif;color:#c4ccd6}.d tr>:first-child{text-align:left;padding-left:5vw}.d tr>:last-child{padding-right:3vw}
 .d button{font:600 16px/1.2 Inter,Arial,sans-serif;text-align:left;text-decoration:underline;text-underline-offset:4px;padding:0;white-space:nowrap}
-.d .f{background:#ffb938;color:var(--night)}.d .f small{color:var(--night)}
-.cap{padding:14px 5vw;font-size:14px;color:#c4ccd6}.key{display:inline-block;width:14px;height:14px;background:#ffb938;vertical-align:-2px;margin-right:7px}
+.cap{padding:14px 5vw;font-size:14px;color:#c4ccd6}
 .inbox{background:#d9dee4;color:var(--night);padding:0 0 1px}#subj{padding:16px 5vw;font-size:15px;font-weight:600}
 #mail{max-width:560px;margin:0 auto 24px;background:#fff}
 .vid{display:block;position:relative;width:100%;padding:0}.vid video{width:100%;pointer-events:none}
@@ -80,7 +79,6 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 @media(min-width:900px) and (max-height:760px){.side .say,#parent-email .say{padding-block:28px 14px}.side .say h2,#parent-email .say h2{font-size:clamp(40px,4vw,56px)}.side .say p,#parent-email .say p{margin-top:12px;font-size:17px}}
 @media(min-width:900px) and (max-height:580px){.side .say,#parent-email .say{padding-block:16px 8px}.side .say h2,#parent-email .say h2{font-size:38px}.side .say p,#parent-email .say p{margin-top:8px;font-size:15px}#families .say p{font-size:14px}#opts h3{font-size:19px;margin:9px 0 4px}#opts button{padding:6px 10px;font-size:13px;line-height:1.25}#opts b{font-size:15px;margin-bottom:0}#stations .p>div{height:172px!important}}
 @media(min-width:900px) and (max-width:1120px) and (max-height:760px){#stations .p>div{height:225px!important}}
-#more{position:fixed;z-index:2;bottom:72px;left:50%;transform:translateX(-50%);background:var(--chalk);color:var(--night);font-weight:700;font-size:15px;padding:9px 18px;min-height:40px;border:2px solid var(--night)}#more::after{content:"";display:inline-block;width:8px;height:8px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 2px 4px 10px}#more[hidden]{display:none}
 .facts.two2{grid-template-columns:1fr;gap:20px;padding:24px 5vw}.two2 p{font-size:15px;color:#c4ccd6}@media(min-width:900px){.facts.two2{grid-template-columns:1fr 1fr;padding:24px 32px;font-size:16px;line-height:1.45}.two2 p{grid-column:1/-1}.two2 h3{font-size:28px}}
 @media(min-width:900px) and (max-height:760px){.side #link{padding-block:18px 10px}.facts.two2{padding-block:16px;gap:14px 24px;font-size:15px}.two2 h3{font-size:24px;margin-bottom:2px}.two2 p{font-size:14px}}
 @media(min-width:900px) and (max-height:760px){#growth .say,#finish .say{padding-block:28px 16px}#growth .say h2,#finish .say h2{font-size:52px}#growth .say p{max-width:none;margin-top:10px;font-size:17px}}
@@ -91,6 +89,16 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 @media(min-width:900px){#finish .say p{max-width:none;font-size:18px}.grow{grid-template-columns:repeat(3,1fr)}.grow>div{padding:22px 2.6vw}.grow>div:first-child{padding-left:5vw}.end.two3{grid-template-columns:1fr 1fr;gap:6vw}}
 @media(min-width:900px) and (max-height:760px){#finish .say{padding-block:18px 12px}#finish .say h2{font-size:54px}#finish .say p{font-size:16px;margin-top:6px}.grow>div{padding-block:14px 8px}.grow h3{font-size:25px;margin-bottom:6px}.grow li{font-size:15px;padding:6px 0}.end.two3{padding-block:14px}.end.two3 h3{font-size:24px;margin-bottom:4px}.end.two3 p{font-size:15px;margin-bottom:8px;line-height:1.4}.end.two3 .big{font-size:18px;padding:11px 20px 9px}.end.two3 a{font-size:15px}.end.two3 button{min-height:0}#finish{padding-bottom:60px}}
 .lg{display:flex;align-items:center;gap:30px}@media(max-width:899px){#welcome header{flex-direction:column;align-items:flex-start;gap:12px}#welcome header .lg{gap:11px}#welcome header img{height:clamp(33px,10.2vw,54px)}#welcome header span{text-align:left}}
+.d td small.up,.d td small.same,.d td small.down,.keys b{display:inline-block;color:var(--night);font-weight:700;padding:1px 0;width:52px;text-align:center}.d td small.up,.d td small.same,.d td small.down{display:block;margin:3px auto 0}.up{background:#3ddc84}.same{background:#ffd23f}.down{background:#ff7a5c}.keys{display:flex;gap:8px;font-size:14px}.keys b{width:auto;padding:3px 12px}
+.sheetbg{background:var(--sky);color:var(--night);padding:20px 5vw 34px}.lbl{font-weight:700;font-size:17px;margin-bottom:12px}.sheetbg .fam{border-top:12px solid var(--night);box-shadow:0 10px 30px rgba(11,23,48,.28)}.fam small{font-weight:700;font-size:15px}
+@media(min-width:900px){.sheetbg{padding:22px 34px}.sheetbg .fam{padding:20px 28px 26px}
+.side .roll{max-height:calc(100svh - 134px)}#c4 .roll{max-height:calc(100svh - 232px)}
+#pp{height:calc(100svh - 60px);overflow:auto;scrollbar-width:thin}
+#growth.on{display:flex;flex-direction:column;height:100svh;padding-bottom:62px;overflow:hidden}#growth .say{padding-block:26px 16px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 30px}#growth .say h2{grid-column:1/-1;font-size:clamp(44px,4.6vw,76px)}#growth .say p{margin:0;max-width:none}
+.gr{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr}.gr>div{min-height:0;display:flex;flex-direction:column}.gr>div:last-child{background:var(--chalk);color:var(--night);overflow:auto;scrollbar-width:thin}.gr .roll{flex:1;max-height:none}.gr .avg{padding:14px 26px 8px}.gr .figs{background:#c5cfdd;border-block:1px solid #c5cfdd}.gr .figs div{background:var(--chalk);color:#4d5a70;padding:8px 6px 10px 14px;font-size:14px;line-height:1.3}.gr .figs div:first-child{padding-left:26px}.gr .figs b{color:var(--night);font-size:32px}.gr .share{padding:18px 26px}.gr .share h3{font-size:30px;margin-bottom:4px}.gr .share p{font-size:15px;line-height:1.4;margin-bottom:12px}.gr #tops{gap:10px 20px}.gr #tops b{font-size:15px;display:block;line-height:1.25}.gr #tops li{font-size:14px;padding:6px 0}.gr #tops i{font-size:21px;white-space:nowrap}
+#parent-email .inbox,#web{height:calc(100svh - 150px);overflow:auto;scrollbar-width:thin}}
+@media(min-width:900px) and (max-width:1079px){#parent-email .inbox,#web{height:calc(100svh - 130px)}}
+@media(min-width:1080px){#parent-email .say{grid-row:1/2}#parent-email>.cap{grid-column:1/2;grid-row:2/3;padding:0 20px 10px 5vw}.both{grid-row:1/3;grid-column:2;padding-top:24px}#parent-email.on{height:100svh;overflow:hidden;grid-template-rows:auto 1fr}}
 </style></head>
 <body>
 <section id="welcome"><header><div class="lg"><img src="logo.png" alt="Carolina Lefthander LLC"><img src="reel-iq.png" alt="Baseball Reel IQ"><img src="data-iq.png" alt="Baseball Data IQ"></div><span>For Diamond Athletics</span></header>
@@ -98,22 +106,21 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 <button class="big" id="begin">Take the tour</button><small>In three minutes you'll try the coach's page, see the growth and open a player's private page like a parent would. The athletes and numbers are made up, and nothing gets saved.</small></div></section>
 
 <section id="stations"><div class="say"><h2>Hitting, fielding and training in one place</h2><p>You decide how to split up the athletes. We keep all three parts tied together.</p></div>
-<div class="tri"><div class="p"><div role="img" aria-label="A batter in the cage. One mark shows where the head should be, the other where it is." style="background-image:url(hitting.jpg);"></div><h3>Hitting</h3><span>Keep the head back</span></div><div class="p"><div role="img" aria-label="An infielder runs around a grounder instead of taking a better angle." style="background-image:url(fielding.jpg);"></div><h3>Fielding and throwing</h3><span>Backhand it, don't run around it</span></div><div class="p"><div role="img" aria-label="An athlete throwing a medicine ball." style="background-image:url(training.jpg);background-position:60% 30%"></div><h3>Training</h3><span>Your 8-week program</span></div></div>
+<div class="tri"><div class="p"><div role="img" aria-label="A batter in the cage. Lines show the head at the start and at foot down." style="background-image:url(hitting.jpg);background-position:center"></div><h3>Hitting</h3><span>Keep the head back</span></div><div class="p"><div role="img" aria-label="An infielder reaches down for a grounder on the run." style="background-image:url(fielding.jpg);background-position:center"></div><h3>Fielding and throwing</h3><span>Backhand it, don't run around it</span></div><div class="p"><div role="img" aria-label="An athlete throwing a medicine ball." style="background-image:url(training.jpg);background-position:60% 30%"></div><h3>Training</h3><span>Your 8-week program</span></div></div>
 <div class="five"><div><h3>Management</h3>Every athlete and every result in one place.</div><div><h3>Curation</h3>Coaches and parents see only what they need.</div><div><h3>Data entry</h3>Coaches tap a few buttons and we do the rest.</div><div><h3>Technology</h3>A phone page for coaches and a private page for each athlete.</div><div><h3>Video</h3>Progress clips and one drill for home. Powered by <a href="https://baseballreeliq.com" target="_blank">Baseball Reel IQ</a>.</div></div></section>
 
-<section id="families" class="side"><div class="say"><h2>A one-page handout for parents</h2><p>The nine-page packet stays with your coaches. This is all a family needs, and you can customize all of it, including what you test.</p><div id="opts"></div></div>
-<div class="card pane"><div class="fam"><h3>Winter program</h3><dl><dt>Who</dt><dd>Ages 9 to 14</dd><dt>What</dt><dd>Hitting, fielding and throwing, and training</dd><dt>When</dt><dd>8 weeks. Your days, times and place go here.</dd><dt>Bring</dt><dd>Bat, glove, athletic shoes, water</dd><dt>Tests</dt><dd id="o0"></dd><dt>Updates</dt><dd id="o1"></dd><dt>Safety</dt><dd>Technique first. If it hurts, we stop.</dd></dl></div></div></section>
+<section id="families" class="side"><div class="say"><h2>What parents get before week 1</h2><p>Your nine-page packet stays with your coaches. Families get this one page. Pick your options here and watch the handout change.</p><div id="opts"></div></div>
+<div class="pane sheetbg"><p class="lbl">Sent to every family before the program starts</p><div class="card fam"><small>Diamond Athletics</small><h3>Winter program</h3><dl><dt>Who</dt><dd>Ages 9 to 14</dd><dt>What</dt><dd>Hitting, fielding and throwing, and training</dd><dt>When</dt><dd>8 weeks. Your days, times and place go here.</dd><dt>Bring</dt><dd>Bat, glove, athletic shoes, water</dd><dt>Tests</dt><dd id="o0"></dd><dt>Updates</dt><dd id="o1"></dd><dt>Safety</dt><dd>Technique first. If it hurts, we stop.</dd></dl></div></div></section>
 
 <section id="check-in" class="side"><div class="say"><h2>Attendance takes one tap</h2><p>Coaches sign in on their phone with a code. On a regular day, this is all they enter.</p><p class="do">Try it: tap Here, Sore or Out next to any name.</p></div><div class="card pane" id="c3"></div></section>
 
 <section id="test-day" class="side"><div class="say"><h2>Test day at each station</h2><p>Your packet already tests the broad jump in weeks 1, 4 and 8. We could add exit velo, throwing velo, and/or anything else you want to measure.</p><p class="do">Try it: type 61 in the empty box next to Dani.</p></div><div class="card pane" id="c4"></div></section>
 
-<section id="growth"><div class="say"><h2>See who's improving and who needs help</h2><p>Coaches type the numbers and the growth fills in by itself. Each athlete is measured against their own week 1. Parents who want to know how their kid compares can opt in.</p></div>
-<div class="pick"><div id="dw"><button data-dw="4" id="d4">Week 4</button><button data-dw="8" id="d8">Week 8</button></div></div>
+<section id="growth"><div class="say"><h2>See who's improving and who needs help</h2><p>Coaches type the numbers and the growth fills in by itself. Each athlete is measured against their own week 1.</p><p class="keys"><b class="up">Up</b><b class="same">Same</b><b class="down">Down, needs a look</b></p></div>
+<div class="gr"><div><div class="pick"><div id="dw"><button data-dw="4" id="d4">Week 4</button><button data-dw="8" id="d8">Week 8</button></div></div>
 <div class="roll" id="r5" tabindex="0" role="region" aria-label="Every athlete"><table class="d"><thead><tr><th>Athlete</th><th>Exit velo</th><th>Throw velo</th><th>Clean of 10</th><th>Broad jump</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="cap"><i class="key"></i>Suggested focus, where the athlete has moved least. Coaches can change it.</p>
-<p class="avg">Average change, all 30 athletes</p><div class="figs" id="figs"></div>
-<div class="share"><h3>Worth sharing</h3><p>Big numbers and big jumps are great for social media. We only share results that make a kid look good, and only when the parent has opted in.</p><div id="tops"></div></div></section>
+</div><div><p class="avg">Average change, all 30 athletes</p><div class="figs" id="figs"></div>
+<div class="share"><h3>Worth sharing</h3><p>Big numbers and big jumps are great for social media. We only share results that make a kid look good, and only when the parent has opted in.</p><div id="tops"></div></div></div></div></section>
 
 <section id="parent-email"><div class="say"><h2>An email, a web page or both</h2><p>Here's what a parent would get when the program ends: the video, the numbers, drills to keep going and good things to read. You pick the email, the private web page or both. Nothing goes out until you approve it.</p><p class="do">Next, you'll open the web page yourself, PIN and all.</p></div>
 <div class="both"><div><h3>The email</h3><div class="inbox"><div id="subj">Subject: Dani's final update from Diamond Athletics</div><div id="mail"></div></div></div><div><h3>The web page</h3><div id="web"></div></div></div>
@@ -129,7 +136,6 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 <div class="grow"><div><h3>Start: winter program</h3><ul><li>Attendance with one tap</li><li>Test numbers typed on a phone</li><li>480 paper logs you skip</li></ul></div><div><h3>Next: custom lessons</h3><ul><li>Log every lesson in seconds</li><li>See each athlete's growth, lesson to lesson</li><li>Any coach can pick up where the last one left off</li></ul></div><div><h3>What parents get</h3><ul><li>Video of their kid with a coach's tip</li><li>Real numbers that show growth</li><li>A private page with drills to do at home</li></ul></div></div>
 <div class="end two3"><div><h3>Try the real thing</h3><p>The coach page and the player page already work, with made-up athletes. You can't break anything. Mark will send you a coach code and Dani's PIN.</p><a href="https://baseballreeliq.com/diamond-athletics/coach/" target="_blank">Open the coach page</a></div><div><h3>Which part would help most?</h3><p><a class="big" href="mailto:info@carolinalefthander.com?subject=Diamond%20Athletics%20demo">Tell Mark</a></p><p>info@carolinalefthander.com</p><button id="again">Start over</button></div></div></section>
 
-<button id="more" hidden>More below</button>
 <nav hidden><button id="back">Back</button><div class="inn" role="img"></div><button id="next">Next</button></nav>
 <dialog id="player" aria-label="Video"><video controls playsinline></video><button id="close">Close</button></dialog>
 <script>
@@ -140,17 +146,19 @@ const steps=['welcome','stations','families','check-in','test-day','growth','par
 const names=['Avery M.','Brooks T.','Carter L.','Dani R.','Eli P.','Harper S.','Jordan B.','Mason K.','Quinn A.','Reese W.','Alex D.','Bailey N.','Cam H.','Drew F.','Emery J.','Finn O.','Hayden C.','Kai V.','Logan G.','Parker E.','Blake Y.','Casey U.','Devin Q.','Ellis R.','Gray T.','Taylor L.','Kendall P.','Micah S.','Riley Z.','Sawyer K.'];
 const ages=[10,12,9,13,11,9,12,14,10,11,9,13,10,12,14,10,11,13,12,10,14,11,9,12,10,13,9,11,12,14];
 const by={9:[48,43,5,50],10:[51,47,5,55],11:[55,50,6,60],12:[59,54,6,64],13:[62,57,6,69],14:[67,62,7,75]};
+// Change since week 1 for each test: mostly up, some flat, a few down.
+const g4=[[1,0,2,-1,1,2,0,3,1,-2],[1,2,0,1,-1,2,1,0,3,1],[1,2,0,-1,1,0,2,1,3,-1],[2,1,0,3,-1,1,4,2,0,1]],g8=[[2,1,3,-1,2,4,0,3,2,1],[2,3,1,2,-1,3,1,0,4,2],[2,3,1,0,2,-1,3,2,4,1],[4,2,1,5,-2,3,6,4,0,2]];
+const mix=(i,k)=>{let x=Math.imul(i*31+k*7+1156,2654435761);x^=x>>>15;x=Math.imul(x,2246822519);x^=x>>>13;return(x>>>0)%10};
 const h=(i,k,m)=>(i*7+k*11+i*i*3+k*k*5)%m;
-const typ=[1,1,1,2];
 const kids=names.map((n,i)=>{const b=by[ages[i]].map((v,k)=>v+h(i,k,3)-1),
- w4=b.map((v,k)=>k==2?Math.min(10,v+(i%4?1:0)):v+(k==3?h(i,k+1,3):(i*5+k)%4>1?1:0)),w8=w4.map((v,k)=>k==2?Math.min(10,v+h(i,k+2,2)+(h(i,k,3)?0:1)):v+((i+k)%3?1:0));
+ w4=b.map((v,k)=>Math.min(k==2?10:999,v+g4[k][mix(i,k)])),w8=b.map((v,k)=>Math.min(k==2?10:999,v+g8[k][mix(i,k)]));
  return{n,age:ages[i],b,w4,w8,a:12+h(i,1,3)}});
 Object.assign(kids[3],{b:[61,56,6,70],w4:[61,57,7,71],w8:[63,58,8,72],a:14});
 const M=[['Exit velo','mph','Hitting'],['Throwing velo','mph','Throwing'],['Clean grounders','of 10','Fielding'],['Broad jump','','Training']];
 const drills=['Step and pull your hands back together. No bat, go slow, keep your head back. Then do it off a tee.','Step and throw to a target: 20 easy throws','Wall ball grounders: 3 rounds of 10, two hands','Ankle rocks and glute bridges: 10 of each'];
 const notes=['Great effort at every station.','Really listening and making adjustments.','A leader in the group.'];
 const stations=[['Hitting',[0]],['Fielding and throwing',[1,2]],['Training',[3]]];
-const fresh=()=>({opt:[0,0],cmp:false,soc:false,st:0,wk:4,kid:3,y:1,here:kids.map((k,i)=>i==4?'Out':i==7||i==9?'':'Here'),foc:{},note:{},ok:{'4-0':1,'4-1':1},
+const fresh=()=>({opt:[0,0],cmp:false,soc:false,st:0,wk:4,kid:3,y:1,here:kids.map((k,i)=>i==4?'Out':i==7||i==9?'':'Here'),note:{},ok:{'4-0':1,'4-1':1},
  v:{4:kids.map((k,i)=>i==7||i==9?['','','','']:k.w4.map((x,m)=>i==3&&m==0?'':''+x)),8:kids.map(k=>k.w8.map(String))}});
 let S=fresh();
 // What Diamond Athletics can choose for the handout. The first choice is the one we recommend.
@@ -159,12 +167,8 @@ function pickOpts(){const[t,u]=S.opt,wk=t?'week 8':'weeks 4 and 8';$('opts').inn
  $('o0').textContent=opts[0][1][t][0];$('o1').textContent=[`Your own private web page, updated after ${wk}`,`An email with video after ${wk}`,`Your own private web page and an email with video after ${wk}`][u]}
 const lim=[[20,110],[20,100],[0,10],[24,130]];
 const val=(i,w,m)=>{const x=S.v[w][i][m];const n=+x;return x!==''&&Number.isInteger(n)&&n>=lim[m][0]&&n<=lim[m][1]?n:null};
-const full=(i,w)=>M.every((_,m)=>val(i,w,m)!=null);
 const fmt=(m,n)=>m==3?`${Math.floor(n/12)} ft ${n%12} in`:m==2?`${n} of 10`:`${n} mph`,short=(m,n)=>m==3?`${Math.floor(n/12)}'${n%12}"`:n;
 const sign=n=>n>0?'+'+n:n<0?'\u2212'+-n:'same',first=i=>kids[i].n.split(' ')[0];
-const auto=(i,w)=>{let best=0,lo=1e9;M.forEach((_,m)=>{const x=(val(i,w,m)-kids[i].b[m])/typ[m];if(x<lo){lo=x;best=m}});return best};
-const focus=(i,w)=>S.foc[w+'-'+i]??auto(i,w);
-
 function counts(){const d=S.here;$('n3').textContent=`${d.filter(x=>x=='Here'||x=='Sore').length} of ${kids.length} here`}
 const all=kids.map((_,i)=>i);
 function check(){$('c3').innerHTML=`<div class="cardtop"><h3>Lineup card</h3><b id="n3"></b></div><div class="roll" id="r3" tabindex="0" role="region" aria-label="Every athlete">`+all.map((i,x)=>`<div class="line"><i>${x+1}</i><b>${kids[i].n}</b><div class="tri3" role="group" aria-label="${kids[i].n} attendance">${['Here','Sore','Out'].map(y=>`<button id="h${i}${y}" data-i="${i}" data-here="${y}" aria-pressed="${S.here[i]==y}">${y}</button>`).join('')}</div></div>`).join('')+'</div>';counts()}
@@ -211,7 +215,7 @@ $('mail').innerHTML=mail();$('mail').addEventListener('click',x=>{if(x.target.cl
 function dash(){const w=S.wk;for(const x of[4,8])$('d'+x).setAttribute('aria-pressed',w==x);
  const avg=m=>{const a=kids.map((k,i)=>val(i,w,m)==null?null:val(i,w,m)-k.b[m]).filter(x=>x!=null);return '+'+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)};
  $('figs').innerHTML=[[avg(0),'mph exit velo'],[avg(1),'mph throwing'],[avg(2),'clean grounders'],[avg(3),'inches of jump']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
- $('rows').innerHTML=all.map(i=>{const f=full(i,w)?focus(i,w):-1;return`<tr><td><b class="nm">${kids[i].n}</b></td>${M.map((_,m)=>{const v=val(i,w,m);return`<td${f==m?' class="f"':''}>${v==null?'<small>Not yet</small>':`${short(m,v)}<small>${sign(v-kids[i].b[m])}</small>`}</td>`}).join('')}</tr>`}).join('')}
+ $('rows').innerHTML=all.map(i=>{return`<tr><td><b class="nm">${kids[i].n}</b></td>${M.map((_,m)=>{const v=val(i,w,m);const d=v-kids[i].b[m];return`<td>${v==null?'<small>Not yet</small>':`${short(m,v)}<small class="${d>0?'up':d<0?'down':'same'}">${sign(d)}</small>`}</td>`}).join('')}</tr>`}).join('')}
 // Made-up opt-ins for sharing. Dani's follows the choice on the player page.
 const shares=i=>i==3?S.soc:i%4!=1;
 function tops(){const w=S.wk,top=(m,gain)=>all.filter(i=>shares(i)&&val(i,w,m)!=null).map(i=>[i,val(i,w,m)-(gain?kids[i].b[m]:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -222,12 +226,12 @@ function draw(){const id=document.activeElement?.id,top=['r3','r4'].map(x=>$(x)?
 let at=0;
 function show(){const x=steps.indexOf(location.hash.slice(1));at=x<0?0:x;steps.forEach((s,i)=>$(s).classList.toggle('on',i==at));
  document.querySelector('nav').hidden=!at;document.querySelector('.inn').setAttribute('aria-label',`Step ${at} of ${steps.length-1}`);document.querySelectorAll('.inn i').forEach((e,i)=>e.className=i<at?'on':'');
- $('next').style.visibility=at==steps.length-1?'hidden':'';draw();scrollTo(0,0)}
+ $('next').style.visibility=at==steps.length-1?'hidden':'';draw();scrollTo(0,0);fit()}
 const go=n=>location.hash=steps[n];
 $('begin').onclick=()=>go(1);$('back').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
 $('again').onclick=()=>{S=fresh();pin=false;go(0)};
 $('dw').onclick=x=>{const w=x.target.dataset.dw;if(w){S.wk=+w;draw()}};
-$('opts').onclick=x=>{const b=x.target.closest('button');if(b){S.opt[b.dataset.n]=+b.dataset.x;draw()}};
+$('opts').onclick=x=>{const b=x.target.closest('button');if(b){S.opt[b.dataset.n]=+b.dataset.x;draw();fit()}};
 for(const p of['c3','c4'])$(p).addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.st)S.st=+d.st;else if(d.here)S.here[d.i]=d.here;draw()});
 $('c4').addEventListener('input',x=>{const {i,m}=x.target.dataset;if(i==null)return;
@@ -238,10 +242,9 @@ const SRC={tip:'tip.mp4',progress:'progress.mp4'},dlg=$('player'),pv=dlg.querySe
 document.addEventListener('click',x=>{const b=x.target.closest('.vid');if(!b)return;pv.src=SRC[b.dataset.v];dlg.showModal();pv.play().catch(()=>{})});
 $('close').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.load()});dlg.onclick=x=>{if(x.target==dlg)dlg.close()};
 document.querySelector('.inn').innerHTML=steps.slice(1).map((_,i)=>`<i>${i+1}</i>`).join('');
-// Shows a marker while there is more to scroll to on a step.
-const more=()=>{$('more').hidden=!at||innerHeight+scrollY>=document.documentElement.scrollHeight-28};
-$('more').onclick=()=>scrollBy({top:innerHeight*.7,behavior:'smooth'});
-addEventListener('scroll',more,{passive:true});addEventListener('resize',more);new ResizeObserver(more).observe(document.body);
+// On a computer, shrink a step a little when the window is short, so it fits without scrolling.
+const fit=()=>{const e=$(steps[at]);e.style.zoom='';if(innerWidth<900||!e.matches('#stations,#families,#connections,#finish'))return;const nav=document.querySelector('nav').offsetHeight,low=()=>Math.max(...[...e.querySelectorAll('.say,.five,.fam,.facts,.end')].map(x=>x.getBoundingClientRect().top+scrollY+Math.max(x.scrollHeight*z,x.getBoundingClientRect().height)));let z=1;while(z>.62&&low()>innerHeight-nav+1){z-=.03;e.style.zoom=z}};
+addEventListener('resize',fit);document.fonts?.ready.then(fit);
 addEventListener('hashchange',show);show();
 }
 </script></body></html>
