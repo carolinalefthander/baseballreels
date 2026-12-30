@@ -80,6 +80,10 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 @media(min-width:900px) and (max-height:760px){.side .say,#parent-email .say{padding-block:28px 14px}.side .say h2,#parent-email .say h2{font-size:clamp(40px,4vw,56px)}.side .say p,#parent-email .say p{margin-top:12px;font-size:17px}}
 @media(min-width:900px) and (max-height:580px){.side .say,#parent-email .say{padding-block:16px 8px}.side .say h2,#parent-email .say h2{font-size:38px}.side .say p,#parent-email .say p{margin-top:8px;font-size:15px}#families .say p{font-size:14px}#opts h3{font-size:19px;margin:9px 0 4px}#opts button{padding:6px 10px;font-size:13px;line-height:1.25}#opts b{font-size:15px;margin-bottom:0}#stations .p>div{height:172px!important}}
 @media(min-width:900px) and (max-width:1120px) and (max-height:760px){#stations .p>div{height:225px!important}}
+#more{position:fixed;z-index:2;bottom:72px;left:50%;transform:translateX(-50%);background:var(--chalk);color:var(--night);font-weight:700;font-size:15px;padding:9px 18px;min-height:40px;border:2px solid var(--night)}#more::after{content:"";display:inline-block;width:8px;height:8px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 2px 4px 10px}#more[hidden]{display:none}
+.facts.two2{grid-template-columns:1fr;gap:20px;padding:24px 5vw}.two2 p{font-size:15px;color:#c4ccd6}@media(min-width:900px){.facts.two2{grid-template-columns:1fr 1fr;padding:24px 32px;font-size:16px;line-height:1.45}.two2 p{grid-column:1/-1}.two2 h3{font-size:28px}}
+@media(min-width:900px) and (max-height:760px){.side #link{padding-block:18px 10px}.facts.two2{padding-block:16px;gap:14px 24px;font-size:15px}.two2 h3{font-size:24px;margin-bottom:2px}.two2 p{font-size:14px}}
+@media(min-width:900px) and (max-height:760px){#growth .say,#finish .say{padding-block:28px 16px}#growth .say h2,#finish .say h2{font-size:52px}#growth .say p{max-width:none;margin-top:10px;font-size:17px}}
 </style></head>
 <body>
 <section id="welcome"><header><img src="logo.png" alt="Carolina Lefthander LLC"><span>For Diamond Athletics</span></header>
@@ -112,14 +116,14 @@ dialog{border:0;padding:0;background:#000;color:#fff;max-width:min(96vw,900px);m
 <div class="pane" id="pp"></div></section>
 
 <section id="connections" class="side"><div class="say"><h2>How the jump ties to hitting and throwing</h2><p>Research links them, and with all three stations in one place you can show parents how their own kid is doing.</p></div>
-<div class="pane"><div id="link"></div><p class="cap">Dani's three test days. Made-up numbers.</p>
-<div class="facts" style="grid-template-columns:1fr"><div><h3>Hitting</h3>In 51 youth players averaging 11.5 years old, longer broad jumps went with higher exit velo, even allowing for height. <a href="https://digitalcommons.wku.edu/ijesab/vol16/iss2/30">Read the study</a></div><div><h3>Throwing</h3>Youth research has linked broad jump with pitching too. <a href="https://www.frontiersin.org/articles/10.3389/fspor.2022.822454/full">Read the paper that cites it</a></div><div><h3>The fine print</h3>A longer jump doesn't guarantee more velo. Age and size matter too.</div></div></div></section>
+<div class="pane"><div id="link"></div><div class="facts two2"><div><h3>Hitting</h3>In a study of 51 youth players, longer broad jumps went with higher exit velo, even allowing for height. <a href="https://digitalcommons.wku.edu/ijesab/vol16/iss2/30">Read the study</a></div><div><h3>Throwing</h3>Youth research has linked the broad jump with pitching too. <a href="https://www.frontiersin.org/articles/10.3389/fspor.2022.822454/full">Read the paper that cites it</a></div><p>A longer jump doesn't guarantee more velo. Age and size matter too. The numbers above are Dani's three test days, and they're made up.</p></div></div></section>
 
 <section id="finish"><div class="say"><h2>What you get out of it</h2></div>
 <div class="strip"><b>480 paper logs you skip</b>One page per athlete per session, for 30 athletes over 16 sessions.</div>
 <div class="ask"><div><h3>From your coaches</h3><ul><li>Tap attendance</li><li>Type the numbers on test days</li><li>Film each athlete on test days</li></ul></div><div class="us"><h3>For your program</h3><ul><li>Time back for coaching</li><li>Every athlete's growth and next step</li><li>Parent emails with video</li><li>A private page for every athlete</li><li>One drill to do at home</li></ul></div></div>
 <div class="end"><h3 style="font-size:38px;margin-bottom:12px">Try the real thing</h3><p>The coach page and the player page already work. They're set up with made-up athletes, so you can't break anything. Mark will send you a coach code and Dani's PIN.</p><p><a href="https://baseballreeliq.com/diamond-athletics/coach/" target="_blank">Open the coach page</a></p><p>Which part would help you most?</p><a class="big" href="mailto:info@carolinalefthander.com?subject=Diamond%20Athletics%20demo">Tell Mark</a><p style="margin:14px 0 0">info@carolinalefthander.com</p><button id="again">Start over</button></div></section>
 
+<button id="more" hidden>More below</button>
 <nav hidden><button id="back">Back</button><div class="inn" role="img"></div><button id="next">Next</button></nav>
 <dialog id="player" aria-label="Video"><video controls playsinline></video><button id="close">Close</button></dialog>
 <script>
@@ -220,6 +224,10 @@ const SRC={tip:'tip.mp4',progress:'progress.mp4'},dlg=$('player'),pv=dlg.querySe
 document.addEventListener('click',x=>{const b=x.target.closest('.vid');if(!b)return;pv.src=SRC[b.dataset.v];dlg.showModal();pv.play().catch(()=>{})});
 $('close').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.load()});dlg.onclick=x=>{if(x.target==dlg)dlg.close()};
 document.querySelector('.inn').innerHTML=steps.slice(1).map((_,i)=>`<i>${i+1}</i>`).join('');
+// Shows a marker while there is more to scroll to on a step.
+const more=()=>{$('more').hidden=!at||innerHeight+scrollY>=document.documentElement.scrollHeight-28};
+$('more').onclick=()=>scrollBy({top:innerHeight*.7,behavior:'smooth'});
+addEventListener('scroll',more,{passive:true});addEventListener('resize',more);new ResizeObserver(more).observe(document.body);
 addEventListener('hashchange',show);show();
 }
 </script></body></html>
