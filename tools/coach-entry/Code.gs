@@ -1,0 +1,156 @@
+// Diamond Athletics coach data entry. Lives inside its own Google Sheet on info@.
+// Separate from the order form script. It can only touch the sheet it lives in.
+const WEEKS = [1, 4, 8];
+const TESTS = { exit: [5, 20, 110], throwing: [6, 20, 100], grounders: [7, 0, 10], jump: [8, 24, 130] }; // column in Results, lowest, highest
+const STATUS = ['Here', 'Sore', 'Out'];
+const HEAD = {
+  Results: ['Athlete ID', 'Athlete', 'Group', 'Week', 'Exit velo (mph)', 'Throwing velo (mph)', 'Clean grounders (of 10)', 'Broad jump (inches)', 'Last coach', 'Last update'],
+  Attendance: ['Date', 'Athlete ID', 'Athlete', 'Group', 'Status', 'Last coach', 'Last update'],
+  Roster: ['Athlete ID', 'Athlete', 'Group', 'Age'],
+  Coaches: ['Coach', 'Code', 'Active (yes or no)'],
+  'Change log': ['When', 'Coach', 'Athlete', 'What', 'Old', 'New'],
+};
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Page').setTitle('Diamond Athletics coach page')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+function doPost(e) {
+  let out;
+  try { out = api(JSON.parse(e.postData.contents)); } catch (x) { out = { error: 'bad' }; }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// The page calls this. Every call needs a coach's code.
+function api(req) {
+  const coach = coachFor(req && req.code);
+  if (coach.error) return coach;
+  if (req.action === 'open') return Object.assign({ coach: coach.name }, everything());
+  if (req.action === 'save') return save(coach.name, req.items);
+  return { error: 'bad' };
+}
+
+function coachFor(code) {
+  const cache = CacheService.getScriptCache(), misses = Number(cache.get('misses') || 0);
+  if (misses >= 30) return { error: 'wait' };
+  code = String(code || '').trim();
+  const row = /^\d{6}$/.test(code) && rows('Coaches').find(r => String(r[1]).padStart(6, '0') === code && /^y/i.test(String(r[2])));
+  if (!row) { cache.put('misses', String(misses + 1), 600); return { error: 'code' }; }
+  return { name: String(row[0]) };
+}
+
+const tab = n => SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n);
+function rows(n) {
+  const s = tab(n), last = s.getLastRow();
+  return last < 2 ? [] : s.getRange(2, 1, last - 1, HEAD[n].length).getValues();
+}
+const today = () => Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd');
+const day = d => d instanceof Date ? Utilities.formatDate(d, 'America/New_York', 'yyyy-MM-dd') : String(d);
+const num = v => v === '' || v == null ? null : Number(v);
+
+function everything() {
+  const results = {}, here = {}, now = today();
+  rows('Results').forEach(r => { results[r[0] + '|' + r[3]] = { exit: num(r[4]), throwing: num(r[5]), grounders: num(r[6]), jump: num(r[7]) }; });
+  rows('Attendance').forEach(r => { if (day(r[0]) === now) here[r[1]] = r[4]; });
+  return { today: now, roster: rows('Roster').filter(r => r[0] !== '').map(r => ({ id: String(r[0]), name: String(r[1]), group: Number(r[2]) })), results, here };
+}
+
+// Saving the same entry twice changes nothing, so a phone can safely send again after bad signal.
+function save(coach, items) {
+  if (!Array.isArray(items) || items.length > 400) return { error: 'bad' };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { error: 'busy' };
+  try {
+    const kids = {}; rows('Roster').forEach(r => { kids[String(r[0])] = r; });
+    const spots = { Results: {}, Attendance: {} };
+    rows('Results').forEach((r, i) => { spots.Results[r[0] + '|' + r[3]] = i + 2; });
+    rows('Attendance').forEach((r, i) => { spots.Attendance[day(r[0]) + '|' + r[1]] = i + 2; });
+    const done = [], refused = [], log = [];
+    items.forEach(it => {
+      const kid = it && kids[String(it.kid)], when = new Date();
+      let sheet, key, fresh, col, value, what;
+      if (kid && it.kind === 'test' && WEEKS.includes(it.week) && Object.prototype.hasOwnProperty.call(TESTS, it.field)) {
+        const [c, lo, hi] = TESTS[it.field];
+        if (it.value !== null && !(Number.isInteger(it.value) && it.value >= lo && it.value <= hi)) { refused.push(it.id); return; }
+        sheet = 'Results'; key = kid[0] + '|' + it.week; fresh = [kid[0], kid[1], kid[2], it.week, '', '', '', '', '', ''];
+        col = c; value = it.value === null ? '' : it.value; what = 'Week ' + it.week + ' ' + HEAD.Results[c - 1];
+      } else if (kid && it.kind === 'here' && /^\d{4}-\d\d-\d\d$/.test(it.date) && STATUS.includes(it.value)) {
+        sheet = 'Attendance'; key = it.date + '|' + kid[0]; fresh = [it.date, kid[0], kid[1], kid[2], '', '', ''];
+        col = 5; value = it.value; what = 'Attendance ' + it.date;
+      } else { refused.push(it && it.id); return; }
+      const s = tab(sheet), width = HEAD[sheet].length;
+      let at = spots[sheet][key];
+      if (!at) { s.appendRow(fresh); at = spots[sheet][key] = s.getLastRow(); }
+      const cell = s.getRange(at, col), old = cell.getValue();
+      if (old !== value) {
+        cell.setValue(value); s.getRange(at, width - 1, 1, 2).setValues([[coach, when]]);
+        log.push([when, coach, kid[1], what, old, value]);
+      }
+      done.push(it.id);
+    });
+    if (log.length) { const s = tab('Change log'); s.getRange(s.getLastRow() + 1, 1, log.length, 6).setValues(log); }
+    SpreadsheetApp.flush();
+    return { done, refused };
+  } finally { lock.releaseLock(); }
+}
+
+// ---------- One-time setup with made-up athletes ----------
+const SAMPLE = [['Avery M.', 10], ['Brooks T.', 12], ['Carter L.', 9], ['Dani R.', 13], ['Eli P.', 11], ['Harper S.', 9], ['Jordan B.', 12], ['Mason K.', 14], ['Quinn A.', 10], ['Reese W.', 11], ['Alex D.', 9], ['Bailey N.', 13], ['Cam H.', 10], ['Drew F.', 12], ['Emery J.', 14], ['Finn O.', 10], ['Hayden C.', 11], ['Kai V.', 13], ['Logan G.', 12], ['Parker E.', 10], ['Blake Y.', 14], ['Casey U.', 11], ['Devin Q.', 9], ['Ellis R.', 12], ['Gray T.', 10], ['Taylor L.', 13], ['Kendall P.', 9], ['Micah S.', 11], ['Riley Z.', 12], ['Sawyer K.', 14]];
+const BY_AGE = { 9: [48, 43, 5, 50], 10: [51, 47, 5, 55], 11: [55, 50, 6, 60], 12: [59, 54, 6, 64], 13: [62, 57, 6, 69], 14: [67, 62, 7, 75] };
+
+// Run once. It stops if the sheet is already set up, so it can't wipe real results.
+function setup() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  if (book.getSheetByName('Roster')) throw new Error('Already set up. Nothing was changed.');
+  const growth = book.getSheets()[0].setName('Growth');
+  Object.keys(HEAD).forEach(n => {
+    const s = book.insertSheet(n, book.getSheets().length);
+    s.getRange(1, 1, 1, HEAD[n].length).setValues([HEAD[n]]); style(s, 1, HEAD[n].length);
+  });
+  tab('Coaches').getRange('B:B').setNumberFormat('000000');
+  tab('Attendance').getRange('A:A').setNumberFormat('@');
+  tab('Roster').getRange(2, 1, 30, 4).setValues(SAMPLE.map(([n, a], i) => ['A' + String(i + 1).padStart(2, '0'), n, Math.floor(i / 10) + 1, a]));
+  const code = () => 100000 + Math.floor(Math.random() * 900000);
+  tab('Coaches').getRange(2, 1, 3, 3).setValues([['Coach 1', code(), 'yes'], ['Coach 2', code(), 'yes'], ['Coach 3', code(), 'yes']]);
+  sampleResults();
+  const g = [['', 'Exit velo (mph)', '', '', '', 'Throwing velo (mph)', '', '', '', 'Clean grounders (of 10)', '', '', '', 'Broad jump (inches)', '', '', ''],
+    ['Athlete'].concat(...[0, 1, 2, 3].map(() => ['Week 1', 'Week 4', 'Week 8', 'Change']))];
+  growth.getRange(1, 1, 2, 17).setValues(g); style(growth, 2, 17);
+  const L = n => String.fromCharCode(64 + n), f = [];
+  for (let r = 3; r <= 42; r++) {
+    const line = ['=IF(Roster!B' + (r - 1) + '="","",Roster!B' + (r - 1) + ')'];
+    [0, 1, 2, 3].forEach(m => {
+      const c = 2 + m * 4, src = L(5 + m);
+      WEEKS.forEach(w => line.push('=IFERROR(FILTER(Results!$' + src + '$2:$' + src + ',Results!$A$2:$A=Roster!$A' + (r - 1) + ',Results!$D$2:$D=' + w + '),"")'));
+      const a = L(c) + r, b = L(c + 1) + r, d = L(c + 2) + r;
+      line.push('=IF(' + a + '="","",IF(' + d + '<>"",' + d + '-' + a + ',IF(' + b + '<>"",' + b + '-' + a + ',"")))');
+    });
+    f.push(line);
+  }
+  growth.getRange(3, 1, 40, 17).setFormulas(f);
+  [5, 9, 13, 17].forEach(c => growth.getRange(3, c, 40, 1).setNumberFormat('+0;-0;0').setFontWeight('bold').setBackground('#f3efe6'));
+  growth.setFrozenColumns(1); growth.setColumnWidths(2, 16, 62); growth.getRange('B1:Q42').setHorizontalAlignment('center');
+  [2, 6, 10, 14].forEach(c => growth.getRange(1, c, 1, 4).merge());
+}
+function sampleResults() {
+  const out = [], when = new Date(), h = (i, k, m) => (i * 7 + k * 11 + i * i * 3 + k * k * 5) % m;
+  SAMPLE.forEach(([n, age], i) => {
+    const id = 'A' + String(i + 1).padStart(2, '0'), grp = Math.floor(i / 10) + 1;
+    const b = i === 3 ? [61, 56, 6, 70] : BY_AGE[age].map((v, k) => v + h(i, k, 3) - 1);
+    const w4 = b.map((v, k) => k === 2 ? Math.min(10, v + (i % 4 ? 1 : 0)) : v + (k === 3 ? h(i, k + 1, 3) : (i * 5 + k) % 4 > 1 ? 1 : 0));
+    out.push([id, n, grp, 1, ...b, 'Sample', when]);
+    if (i !== 3) out.push([id, n, grp, 4, ...w4, 'Sample', when]); // Dani's week 4 is left empty to type in live
+  });
+  tab('Results').getRange(2, 1, out.length, 10).setValues(out);
+}
+// Puts the made-up numbers back after a demo. It refuses if the roster isn't the made-up one.
+function resetDemo() {
+  const r = rows('Roster');
+  if (r.length !== 30 || r.some((x, i) => x[1] !== SAMPLE[i][0])) throw new Error('This roster is not the sample one. Nothing was changed.');
+  ['Results', 'Attendance', 'Change log'].forEach(n => { const s = tab(n), l = s.getLastRow(); if (l > 1) s.getRange(2, 1, l - 1, HEAD[n].length).clearContent(); });
+  sampleResults();
+}
+function style(s, n, w) {
+  s.getRange(1, 1, n, w).setBackground('#0b1422').setFontColor('#f3efe6').setFontWeight('bold').setWrap(true); s.setFrozenRows(n);
+}
+function onOpen() { SpreadsheetApp.getUi().createMenu('Demo').addItem('Put the sample numbers back', 'resetDemo').addToUi(); }
