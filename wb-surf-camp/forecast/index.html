@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sample Video Forecast</title>
+<title>Lumina Morning Report</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#144876">
-<meta property="og:title" content="Sample Video Forecast"><meta property="og:description" content="Your Morning Surf Report, on Video"><meta property="og:image" content="https://baseballreeliq.com/wb-surf-camp/forecast/poster-2.jpg">
+<meta property="og:title" content="Lumina Morning Report"><meta property="og:description" content="Your Morning Surf Report, on Video"><meta property="og:image" content="https://carolinalefthander.github.io/wbsurf/lumina-video.jpg">
 <link rel="icon" href="data:,"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -15,13 +15,15 @@ a{background:#fff;color:#144876;border-radius:8px;text-decoration:none;font:800 
 small{font-weight:400;font-size:13px;line-height:1.3;text-align:center;color:#c3d6ec}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style></head><body>
-<div class="film"><video id="v" src="report-2.mp4" poster="poster-2.jpg" preload="metadata" playsinline></video>
+<div class="film"><video id="v" poster="https://carolinalefthander.github.io/wbsurf/lumina-video.jpg" preload="metadata" playsinline></video>
 <button class="play" id="p" type="button" aria-label="Play the video with sound"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="49" fill="#144876" stroke="#fff" stroke-width="5"/><path d="M41 30v44l36-22z" fill="#fff"/></svg></button></div>
-<a href="https://carolinalefthander.github.io/wbsurf/">See Today's Forecast</a>
+<a href="/lumina-4t9k/">See Today's Forecast</a>
 <small>For recreational purposes only. Powered by Carolina Lefthander, carolinalefthander.com · We count visits to this page.</small>
 <script>
 const v=document.getElementById('v'),p=document.getElementById('p');
-p.onclick=()=>{v.muted=false;v.volume=1;v.play()};
+// Always plays the newest morning video. The file name never changes, so the date in the address stops phones showing a saved copy.
+const B='https://carolinalefthander.github.io/wbsurf/';let ready=fetch(B+'lumina-video.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j.src.startsWith(B))throw 0;v.poster=j.poster;v.src=j.src}).catch(()=>{v.src=B+'lumina-video.mp4?t='+Date.now()});
+p.onclick=async()=>{v.muted=false;v.volume=1;if(!v.src)await ready;v.play()};
 v.onplay=()=>{p.hidden=true;v.controls=true};
 v.onended=()=>{p.hidden=false;v.controls=false};
 </script><script src="/visits.js" defer></script></body></html>
