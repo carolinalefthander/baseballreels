@@ -17,7 +17,7 @@ h1,h2,h3,.x{font-weight:800;font-stretch:116%;letter-spacing:-.035em;line-height
 .tap{background:none;border:0;padding:6px 0;min-height:38px;color:var(--navy);font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;cursor:pointer}
 .brk{color:var(--ink);padding-bottom:18px}.src{font-size:17px;line-height:1.35;max-width:29em}.rate{display:flex;flex-wrap:wrap;gap:4px 34px;margin:2px 0 14px}.dots{display:flex;gap:6px;padding:5px 0 2px}.dots i{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor}.dots .on{background:currentColor}
 .cd{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:0 18px;max-width:940px}.cd>div{padding:8px 0}.cd .x{white-space:nowrap}.cd dt{font-size:16px}.cd dd{margin:0;font-size:clamp(22px,2.3vw,30px)}.cd .sec{font-size:17px}.buoy{border:solid var(--ink);border-width:4px 0 2px;margin:14px 0 6px;padding:10px 0 4px;max-width:600px}
-#week{border-top:4px solid var(--navy);padding-top:10px}.bw{font-size:clamp(17px,1.9vw,23px);color:var(--ink);margin-top:4px}
+#week,#day{border-top:4px solid var(--navy);padding-top:10px}#day{padding-bottom:12px}#say{font-size:16px;color:var(--ink);min-height:23px}#say b{font-weight:800}#ln{display:block;width:100%;margin-top:4px;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;overflow:visible;-webkit-tap-highlight-color:transparent}#ln.pt{outline:none}#ln text{font-family:Archivo,system-ui,sans-serif}#day .key{margin-top:4px}.bw{font-size:clamp(17px,1.9vw,23px);color:var(--ink);margin-top:4px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.2vw,16px);margin-top:6px}.day{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:end;align-items:stretch;text-align:center;color:var(--navy)}
 .day b{font-size:clamp(19px,2.4vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}.bar{height:calc(var(--f)*var(--u));min-height:6px;margin-top:3px}
 .day em{font-style:normal;font-size:clamp(16px,1.5vw,20px);line-height:1.25;padding:4px 0 5px;margin-top:3px}.day[aria-expanded=true] em{background:var(--navy);color:#fff}
@@ -41,7 +41,7 @@ footer{background:var(--ink);color:#fff;padding:34px 0 44px;font-size:16px}foote
 <main>
 <section class="top"><div class="w"><nav><a href="https://carolinalefthander.com"><img src="assets/logo.png" width="900" height="320" alt="Carolina Lefthander LLC"></a><b class="x">Lumina</b></nav>
 <div class="tog" role="group" aria-label="Your board"><button type="button" data-b="lb">Longboard</button><button type="button" data-b="sb">Shortboard</button></div>
-<div class="pan"><div id="surf"><p>Loading the surf.</p></div><div id="week"><h2>Next 7 Days</h2><p class="off">Loading the week.</p></div></div>
+<div class="pan"><div><div id="surf"><p>Loading the surf.</p></div><div id="day" hidden></div></div><div id="week"><h2>Next 7 Days</h2><p class="off">Loading the week.</p></div></div>
 </div></section>
 <section class="rep"><div class="w two"><div id="report"><h2>Surf Report</h2><p class="off">Loading the report.</p></div><div id="video" hidden><h3 class="x vh">Morning Video</h3><div class="play"><video playsinline preload="none"></video><button type="button" aria-label="Play this morning's video forecast"><span><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M0 0L30 17L0 34Z" fill="#144876"/></svg></span></button></div><button type="button" class="shr" id="sv"></button><p class="up" id="vm"></p></div></div></section>
 <section class="wt"><div class="w" id="water"><h2>Water And What To Wear</h2><p class="off">Loading the water.</p></div></section>
@@ -73,6 +73,26 @@ function surf(){const t=time(),n=L.now(J.nowcast,t),el=$("#surf");
  <dl class="cd"><div><dt>Wind</dt><dd class="x">${n.wind.calm?"Calm":n.wind.point+" "+n.wind.mph+" mph"}</dd>${n.wind.at?`<dd class="sec">Mercers Pier, ${n.wind.at}</dd>`:""}</div>${n.tide&&!n.late?`<div><dt>Tide</dt><dd class="x">${L.title(n.tide.state)}</dd><dd class="sec">${n.tide.next} at ${n.tide.at}</dd></div>`:""}
  ${c?`<div><dt>Top Of The Sets</dt><dd class="x">${c.peak} ft</dd><dd class="sec">Now</dd></div><div><dt>Forecast</dt><dd class="x">${c.ft} ft</dd><dd class="sec">For ${c.at}</dd></div>`:""}</dl></div>`;
  $(".tap").onclick=()=>{open=!open;surf();$(".tap").focus({preventScroll:true})}}
+let at24=null;
+function day24(){const box=$("#day"),t=time(),P=L.past(J.nowcast,t);box.hidden=!P;if(!P)return;
+ const W=box.clientWidth,K=P.filter(q=>!q.miss),C={g:"#4fb233",y:"#f7cf3d",r:"#e8544a","":"#4b7497"},ink="#231f20",L0=25,R0=25,top=30,base=136,H=198,sm=W<300,t0=P[0].t,t1=P[P.length-1].t,X=v=>L0+(v-t0)/(t1-t0)*(W-L0-R0),hr1=q=>q.name||hr(q.t);
+ const hi=K.reduce((a,q)=>q.ft>a.ft?q:a),lo=Math.min(...K.map(q=>q.ft)),span=Math.max(1.5,hi.ft-lo+.35),floor=Math.max(0,hi.ft-span),Y=f=>base-(f-floor)/(hi.ft-floor||1)*(base-top-6);
+ const runs=[];let r=[];P.forEach(q=>{if(q.miss){r.length&&runs.push(r);r=[]}else r.push(q)});r.length&&runs.push(r);
+ let clips="",fill="",line="";runs.forEach((r,i)=>{const p=r.map(q=>[X(q.t),Y(q.ft)]);if(p.length<2){if(!r[0].last)line+=`<circle cx="${p[0][0]}" cy="${p[0][1]}" r="4.5" fill="${C[r[0].hue]}" stroke="${ink}" stroke-width="1.8"/>`;return}
+  const d=L.curve(p),a=d+`L${p[p.length-1][0].toFixed(1)} ${base}L${p[0][0].toFixed(1)} ${base}Z`;fill+=`<path d="${a}" fill="#fff" opacity=".45"/>`;line+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(let j=0;j<r.length;){let k=j;while(k+1<r.length&&r[k+1].hue===r[j].hue)k++;const x0=j?(p[j-1][0]+p[j][0])/2:p[0][0]-6,x1=k<r.length-1?(p[k][0]+p[k+1][0])/2:p[k][0]+6,id=`d${i}_${j}`;clips+=`<clipPath id="${id}"><rect x="${x0.toFixed(1)}" y="0" width="${(x1-x0).toFixed(1)}" height="${H}"/></clipPath>`;fill+=`<path clip-path="url(#${id})" d="${a}" fill="${C[r[j].hue]}" opacity=".36"/>`;line+=`<path clip-path="url(#${id})" d="${d}" fill="none" stroke="${C[r[j].hue]}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;j=k+1}});
+ const pick=[],step=(t1-t0)/6;for(const i of[0,6,1,2,3,4,5]){const v=t0+step*i,q=K.filter(z=>Math.abs(z.t-v)<=step*.5&&pick.every(o=>Math.abs(o.t-z.t)>=step*.8)).sort((a,b)=>Math.abs(a.t-v)-Math.abs(b.t-v))[0];if(q)pick.push(q)}
+ const T=(x,y,z,q,w,f)=>`<text x="${x.toFixed(1)}" y="${y}" font-size="${z}" font-weight="${w}" fill="${f}" text-anchor="middle" letter-spacing="-.2">${q}</text>`;
+ const wind=pick.map(q=>{const x=X(q.t);return(q.mph<1?`<circle cx="${x.toFixed(1)}" cy="${base+19}" r="4.5" fill="${C[q.hue]}" stroke="${ink}" stroke-width="1.6"/>`:`<path transform="translate(${x.toFixed(1)} ${base+19}) rotate(${q.deg+90}) scale(.32)" d="M34 0L-29 -20L-20 0L-29 20Z" fill="${C[q.hue]}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`)+T(x,base+45,sm?10.5:12.5,q.mph<1?"Calm":q.mph+" mph",800,"#144876")+T(x,base+59,sm?10.5:12,hr1(q),600,ink)}).join("");
+ const hw=`High ${hi.ft} ft, ${hr1(hi)}`,half=hw.length*3.9,hx=Math.min(W-half-2,Math.max(half+2,X(hi.t))),e=P[P.length-1];
+ box.innerHTML=`<h2>Last 24 Hours</h2><p id="say" aria-live="polite"></p><svg id="ln" viewBox="0 0 ${W} ${H}" style="height:${H}px" tabindex="0" role="slider" aria-label="Wave height over the last 24 hours" aria-valuemin="0" aria-valuemax="${P.length-1}"><defs>${clips}</defs>${fill}${line}${T(hx,16,15,hw,800,ink)}<g id="cur"></g><circle cx="${X(e.t).toFixed(1)}" cy="${Y(e.ft).toFixed(1)}" r="7.500" fill="${C[e.hue]}" stroke="${ink}" stroke-width="2.200"/>${wind}</svg><div class="key"><span><i class="c-g"></i>Clean</span><span><i class="c-y"></i>Semi Bumpy</span><span><i class="c-r"></i>Choppy</span></div>`;
+ const S=$("#ln"),show=i=>{at24=i==null?null:P[i].t;const q=i==null?null:P[i],x=q&&X(q.t);$("#say").innerHTML=!q?"Tap Or Drag For Each Hour":q.miss?`<b>${hr(q.t)}</b>, No Reading`:`<b>${hr1(q)}: ${q.ft} ft</b>, ${q.mph<1?"Calm":q.point+" "+q.mph+" mph"}, ${L.title(q.cond)}`;
+  $("#cur").innerHTML=!q?"":`<path d="M${x.toFixed(1)} ${top-6}V${base}" stroke="${ink}" stroke-width="2" ${q.miss?'stroke-dasharray="3 4"':""}/>`+(q.miss?"":`<circle cx="${x.toFixed(1)}" cy="${Y(q.ft).toFixed(1)}" r="8" fill="#fff" stroke="${ink}" stroke-width="3"/>`);
+  S.setAttribute("aria-valuenow",i==null?P.length-1:i);S.setAttribute("aria-valuetext",$("#say").textContent)};
+ const near=ev=>{const b=S.getBoundingClientRect(),v=(ev.clientX-b.left)/b.width*W;let j=0;P.forEach((q,i)=>{if(Math.abs(X(q.t)-v)<Math.abs(X(P[j].t)-v))j=i});return j};
+ let down=false;S.onpointerdown=ev=>{down=true;S.classList.add("pt");try{S.setPointerCapture(ev.pointerId)}catch(_){}show(near(ev))};S.onpointermove=ev=>{if(down||ev.pointerType==="mouse")show(near(ev))};S.onpointerup=S.onpointercancel=()=>{down=false};
+ S.onkeydown=ev=>{S.classList.remove("pt");const c=at24==null?P.length-1:P.findIndex(q=>q.t===at24),j={ArrowLeft:c-1,ArrowRight:c+1,Home:0,End:P.length-1}[ev.key];if(j==null)return;ev.preventDefault();show(Math.max(0,Math.min(P.length-1,j)))};
+ const k=P.findIndex(q=>q.t===at24);show(k<0?null:k)}
 let said="";
 function rep(){const t=time(),n=L.now(J.nowcast,t),el=$("#report"),P=L.story(n,J.view,t,B),r={title:L.longDate(t),text:P.join("\n\n")},v=J.view||{},at=Math.max(...[n&&!n.old&&n.time,v.week&&v.week.at,v.water&&v.water.time].filter(Boolean).map(Date.parse)),key=r.title+r.text+at;vid();
  if(key===said)return;said=key;
@@ -157,11 +177,11 @@ function suits(){const S=J.suits,el=$("#wt");if(!S){el.style.height="0";$("#fine
   const say=df==null?(live?"":"No clear switch"):Math.abs(df)<1?"Right on the usual date":Math.abs(df)+(Math.abs(df)>1?" days ":" day ")+(df<0?"earlier":"later")+" than usual";
   return `<li style="--c:${Zc[lv]}"><p>${nmK[k.key]}</p><p class="x"${o==null?' style="opacity:.6"':""}>${o!=null?dt(o,y):live?"Usually "+k.typical:"-"}</p>${say?`<p class="d">${say}</p>`:""}<p>${odd}Usually ${k.typical}${k.early?`, from ${k.early} to ${k.late}`:""}</p></li>`}).join("");
  $("#fine").textContent=`Usual dates come from ${S.from} to ${S.to}, and the range covers 8 years in 10. Blank means no data. ${live&&end<N-1?"Lighter dates and colors are typical, not here yet. ":""}${live&&S.year===y?"Water through "+dt(S.asof,y)+".":""}`}
-const DRAW={nowcast(){surf();rep()},view(){surf();wk();wat();rep()},video:vid,suits};
+const DRAW={nowcast(){surf();day24();rep()},view(){surf();wk();wat();rep()},video:vid,suits};
 const get=async(k,n=3)=>{if(PRE)return PRE[k];const u=SRC[k]+"?t="+Math.floor(Date.now()/6e4);for(let i=0;;i++){try{const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw 0;return await r.json()}catch(e){if(i>=n-1)return J[k]||null;await new Promise(r=>setTimeout(r,500*3**i))}}};
 const load=ks=>Promise.all(ks.map(async k=>{J[k]=await get(k);DRAW[k]()}));
 if(PRE)document.body.insertAdjacentHTML("beforeend",`<p class="pv">${PRE.note}</p>`);
 load(Object.keys(SRC)).then(()=>document.documentElement.dataset.ready="1");
 if(!PRE)setInterval(()=>{if(!document.hidden)load(["nowcast","view","video"])},3e5);
-let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;surf();wk();suits()}});document.fonts&&document.fonts.ready.then(()=>J.suits&&suits());
+let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;surf();day24();wk();suits()}});document.fonts&&document.fonts.ready.then(()=>J.suits&&suits());
 </script></body></html>

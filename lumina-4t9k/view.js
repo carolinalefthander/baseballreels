@@ -26,6 +26,24 @@ function now(N, t) {
     lb:N.fun_factor.longboard, sb:N.fun_factor.shortboard, time:N.wave_ob_utc, at:clock(N.wave_ob_utc), age:age,
     tide:N.tide && N.tide.next ? {state:N.tide.state, next:N.tide.next.type === "H" ? "High" : "Low", at:clock(N.tide.next.t)} : null, late:age > LIMIT.surfLate, old:age > LIMIT.surfOld, rough:!!N.degraded};
 }
+function past(N, t) {
+  var n = now(N, t); if (!n || !N.trend) return null;
+  var end = +new Date(N.wave_ob_utc), late = +new Date(N.issued_utc) % H, seen = {}, out = [];
+  N.trend.forEach(function (r) { if (r && r.ft != null && r.kt != null && r.dir_deg != null) seen[+new Date(r.t)] = r; });
+  var keys = Object.keys(seen).map(Number).filter(function (k) { return k <= end - H / 3 && k > end - 25.5 * H; }).sort(function (a, b) { return a - b; }); if (keys.length < 2) return null;
+  for (var k = keys[0]; k <= keys[keys.length - 1]; k += H) { var r = seen[k];
+    out.push(r ? {t:k, ft:r.ft, mph:mph(r.kt), point:r.pt, deg:r.dir_deg, hue:HUE[r.colour] || "", cond:cond(r.cond)} : {t:k, miss:true}); }
+  for (k = keys[keys.length - 1] + H; end - (k - H + late) > 1.5 * H; k += H) if (k < end - H / 3) out.push({t:k, miss:true}); else break;
+  out.push({t:end, ft:n.peak, mph:n.wind.mph, point:n.wind.point, deg:n.wind.deg, hue:n.hue, cond:n.cond, last:true, name:n.late ? n.at : "Now"});
+  return out;
+}
+function curve(q) {
+  var m = [], d = [], i, s; for (i = 0; i < q.length - 1; i++) d.push((q[i + 1][1] - q[i][1]) / (q[i + 1][0] - q[i][0]));
+  for (i = 0; i < q.length; i++) m.push(!i || i === q.length - 1 ? (d[Math.min(i, d.length - 1)] || 0) : d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]));
+  s = "M" + q[0][0].toFixed(1) + " " + q[0][1].toFixed(1);
+  for (i = 0; i < q.length - 1; i++) { var w = (q[i + 1][0] - q[i][0]) / 3; s += "C" + [q[i][0] + w, q[i][1] + m[i] * w, q[i + 1][0] - w, q[i + 1][1] - m[i + 1] * w, q[i + 1][0], q[i + 1][1]].map(function (v) { return v.toFixed(1); }).join(" "); }
+  return s;
+}
 var DIRS = {N:"north",NNE:"north-northeast",NE:"northeast",ENE:"east-northeast",E:"east",ESE:"east-southeast",SE:"southeast",SSE:"south-southeast",S:"south",SSW:"south-southwest",SW:"southwest",WSW:"west-southwest",W:"west",WNW:"west-northwest",NW:"northwest",NNW:"north-northwest"};
 function feet(s) { return s === "Flat" ? "flat" : s + (s === "1" ? " foot" : " feet"); }
 function longDate(t) { return new Date(t).toLocaleDateString("en-US", {timeZone:TZ, weekday:"long", month:"long", day:"numeric"}); }
@@ -124,6 +142,6 @@ function picture(n, q, id, brd) {
     '<rect x="0" y="' + by.toFixed(1) + '" width="158" height="' + bh + '" fill="#fff"/>' +
     T(9, by + 32, Math.min(27, 140 / (num.length * .52)), "#144876", num) + lines.map(function (q, i) { return T(9, by + 51 + i * 16, Math.min(14, 140 / (q.length * .62)), "#144876", q); }).join("") + (q ? T(9, H - 9, 15, "#fff", "Water " + q.deg + "\u00b0") + T(W - 9, H - 9, Math.min(13.5, 225 / (words.length * .54)), "#fff", words, "end", 600) : "") + "</svg>";
 }
-var API = {ROSE:ROSE, DRY:DRY, outfit:outfit, marker:marker, hourPicture:hourPicture, lumina:lumina, picture:picture, versus:versus, part:part, DIRS:DIRS, feet:feet, longDate:longDate, board:board, nextUp:nextUp, when:when, best:best, story:story, onBody:onBody, et:et, clock:clock, cap:cap, title:title, cond:cond, now:now, swellPath:swellPath, LIMIT:LIMIT, HUE:HUE};
+var API = {past:past, curve:curve, ROSE:ROSE, DRY:DRY, outfit:outfit, marker:marker, hourPicture:hourPicture, lumina:lumina, picture:picture, versus:versus, part:part, DIRS:DIRS, feet:feet, longDate:longDate, board:board, nextUp:nextUp, when:when, best:best, story:story, onBody:onBody, et:et, clock:clock, cap:cap, title:title, cond:cond, now:now, swellPath:swellPath, LIMIT:LIMIT, HUE:HUE};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.View = API;
 })(this);
