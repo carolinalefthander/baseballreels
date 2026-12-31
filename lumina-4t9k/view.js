@@ -62,13 +62,6 @@ function story(n, v, t, brd) {
   if (z && brd && !z[brd]) P.push("There's not much for a " + nm + " this week."); else if (z) P.push("The best " + (brd ? nm + " " : "") + "window ahead is " + when(z, t) + ", " + (z.size === "Flat" ? "flat" : feet(z.size)) + " and " + z.cond + ".");
   return P;
 }
-function surfer(p, body, brd, line) {
-  var f = function (x, y) { return (x * p).toFixed(1) + " " + (-y * p).toFixed(1); }, L = function (w, a) { return '<path d="M' + a.map(function (q) { return f(q[0], q[1]); }).join("L") + '" fill="none" stroke="' + body + '" stroke-width="' + (w * p).toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
-  return '<path d="M' + f(1.12, 0) + "C" + f(.62, 1.2) + " " + f(.62, 4.8) + " " + f(1.2, 6.5) + "C" + f(1.78, 4.8) + " " + f(1.72, 1.2) + " " + f(1.28, 0) + 'Z" fill="' + brd + '"/><path d="M' + f(1.2, .1) + "L" + f(1.2, 6.3) + '" stroke="' + line + '" stroke-width="' + (.05 * p).toFixed(1) + '"/>' +
-    L(.4, [[-.2, 2.45], [-.28, 1.3], [-.3, .2]]) + L(.4, [[.2, 2.45], [.26, 1.3], [.3, .2]]) + L(.26, [[-.42, 3.95], [-.68, 3.1], [-.62, 2.4]]) + L(.26, [[.42, 3.95], [.74, 3.3], [1.05, 2.95]]) +
-    '<path d="M' + f(-.42, 4.02) + "L" + f(.42, 4.02) + "L" + f(.26, 2.5) + "L" + f(-.26, 2.5) + 'Z" fill="' + body + '" stroke="' + body + '" stroke-width="' + (.24 * p).toFixed(1) + '" stroke-linejoin="round"/>' +
-    '<circle cx="0" cy="' + (-4.65 * p).toFixed(1) + '" r="' + (.36 * p).toFixed(1) + '" fill="' + body + '"/>';
-}
 function swellPath(w, y, b, amp, len, ph) { var s = "M0 " + b; for (var x = 0; x <= w + 8; x += 8) s += "L" + x + " " + (y + amp * Math.sin(x / len * 6.283 + ph)).toFixed(1); return s + "L" + (w + 8) + " " + b + "Z"; }
 function onBody(o) {
   var x = o.x, p = o.p, sand = o.sand, y = function (f) { return sand - f * p; }, k = o.size, at = '<g transform="translate(' + x + " " + sand + ')">', flat = o.hi < .5, bx = x - p * 1.15, hi = Math.min(y(o.hi), y(o.lo) - 6), mid = (y(o.lo) + hi) / 2,
@@ -76,11 +69,12 @@ function onBody(o) {
   [["Knee", 1.5], ["Waist", 3], ["Head", 5]].forEach(function (m) { if (Math.abs(y(m[1]) - (ty + (w.length - 1) * lh / 2)) < k * (w.length * .55 + .75)) return;
     mark += '<text x="' + tx + '" y="' + (y(m[1]) + k * .24).toFixed(1) + '" text-anchor="end" font-size="' + (k * .66).toFixed(1) + '" font-weight="600" fill="' + (m[1] < o.hi ? "#fff" : "#231f20") + '" opacity=".75">' + m[0] + "</text>"; });
   var tw = Math.max.apply(null, w.map(function (q) { return q.length; })) * k * .66 + k * .9, th = w.length * lh + k * .5;
-  return '<clipPath id="' + o.id + '">' + o.clip + "</clipPath>" + at + surfer(p, "#231f20", "#fff", "#144876") + '</g><g clip-path="url(#' + o.id + ')">' + at + surfer(p, "#e6eff5", "#fff", "#4b7497") + "</g></g>" + mark +
+  return '<clipPath id="' + o.id + '">' + o.clip + "</clipPath>" + at + lumina(p, DRY, outfit(o.wear)) + '</g><g clip-path="url(#' + o.id + ')">' + at + lumina(p, WET, outfit(o.wear)) + "</g></g>" + mark +
     (flat ? "" : '<path d="M' + (bx + k * .35) + " " + hi.toFixed(1) + "H" + bx + "V" + y(o.lo).toFixed(1) + "H" + (bx + k * .35) + '" fill="none" stroke="#fff" stroke-width="' + (k * .2).toFixed(1) + '"/>') +
     '<rect x="' + (tx + k * .45 - tw).toFixed(1) + '" y="' + (ty - k * .78).toFixed(1) + '" width="' + tw.toFixed(1) + '" height="' + th.toFixed(1) + '" fill="#fff"/><path d="M' + (tx + k * .45) + " " + (ty - k * .78 + th / 2).toFixed(1) + "L" + bx + " " + mid.toFixed(1) + '" stroke="#fff" stroke-width="' + (k * .2).toFixed(1) + '"/>' +
     w.map(function (q, i) { return '<text x="' + tx + '" y="' + (ty + i * lh + k * .2).toFixed(1) + '" text-anchor="end" font-size="' + k + '" font-weight="800" style="font-stretch:112%" letter-spacing="' + (-k * .03).toFixed(2) + '" fill="#144876">' + q + "</text>"; }).join("");
 }
+var DRY = ["#5b3a26", "#eab892", "#231f20", "#afcbdd", "#144876", "#144876"], WET = ["#8d6b56", "#f0cdb1", "#e6eff5", "#4b7497", "#4b7497", "#88acc4"];
 function outfit(w) {
   var s = w && w.suit ? w.suit[0] : "3/2", yes = function (q) { return !!(w && w[q] && (w[q][1] === "yes" || w[q] === "yes")); };
   return {full:/\d/.test(s), spring:s === "Spring Suit", trunks:/^Trunks/.test(s), boots:yes("boots"), gloves:yes("gloves"), hood:yes("hood")};
@@ -113,7 +107,7 @@ var ROSE = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","
 function hourPicture(z, w, brd) {
   return picture({size:z.size.replace("\u2013", " to "), low:z.lo, peak:z.f, body:z.body, cond:z.cond || "", hue:z.hue, wind:{point:z.point, mph:z.mph, calm:!z.mph, deg:ROSE.indexOf(z.point) < 0 ? null : ROSE.indexOf(z.point) * 22.5}}, w && {deg:w.deg, wear:w}, "wet2", brd);
 }
-function marker(w, brd) { return '<svg class="her" viewBox="-7 -60 24 60" aria-hidden="true">' + lumina(8, ["#5b3a26", "#eab892", "#231f20", "#afcbdd", "#144876", "#144876"], Object.assign(outfit(w), {short:brd === "sb"})) + "</svg>"; }
+function marker(w, brd) { return '<svg class="her" viewBox="-7 -60 24 60" aria-hidden="true">' + lumina(8, DRY, Object.assign(outfit(w), {short:brd === "sb"})) + "</svg>"; }
 function picture(n, q, id, brd) {
   id = id || "wet"; var W = 350, sand = 163, H = q ? 194 : 172, k = Object.assign(outfit(q && q.wear), {short:brd === "sb"}), hi = n.peak, lo = n.low, p = 154 / Math.max(7.3, hi + 1.4), x = 211, y = function (f) { return sand - f * p; }, flat = hi < .5, esc = function (q) { return String(q).replace(/[&<>]/g, ""); };
   var wave = swellPath(W, y(hi), H, 2, 150, 1), at = '<g transform="translate(' + x + " " + sand + ')">', bx = x - p * 1.15 - 3, top = Math.min(y(hi), y(lo) - 5), mid = (y(lo) + top) / 2, lines = !n.body || flat ? [] : n.body.length > 18 ? n.body.split(/ (?=To )/) : [n.body], bh = 44 + lines.length * 16, by = Math.max(2, Math.min(sand + 3 - bh, mid - bh / 2));
@@ -125,11 +119,11 @@ function picture(n, q, id, brd) {
     (calm ? T(cx, cy + 7, 15, "#231f20", "Calm", "middle") : '<path transform="translate(' + cx + " " + (cy + 1) + ") rotate(" + (n.wind.deg + 90) + ')" d="M34 0L-29 -18L-22 0L-29 18Z" fill="' + C + '" stroke="#231f20" stroke-width="2.5" stroke-linejoin="round"/>' + T(cx + ax * -10, cy + 6 + ay * -10, String(n.wind.mph).length > 2 ? 11 : 14.5, "#231f20", n.wind.mph, "middle")) +
     T(cx, 13, 11, "#144876", "N", "middle") + '<rect x="258" y="93" width="92" height="38" fill="' + C + '"/>' + T(cx, 109, Math.min(12.5, 78 / (w.length * .64)), "#231f20", calm ? "No Wind" : w, "middle") + T(cx, 125, Math.min(13, 80 / (n.cond.length * .58)), "#231f20", title(n.cond), "middle", 600);
   return '<svg class="pic" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + num + (body ? ", " + body : "") + ". Wind " + w + ", " + n.cond + (q ? ". Water " + q.deg + " degrees, " + words : "") + '."><path d="' + wave + '" fill="#4b7497"/><path d="' + swellPath(W, y(lo), H, 2, 190, 3.4) + '" fill="#144876"/><path d="M0 ' + H + "V" + (sand + 3) + "H" + W + "V" + H + 'Z" fill="#144876"/>' + flag +
-    '<clipPath id="' + id + '"><path d="' + wave + '"/></clipPath>' + at + lumina(p, ["#5b3a26", "#eab892", "#231f20", "#afcbdd", "#144876", "#144876"], k) + '</g><g clip-path="url(#' + id + ')">' + at + lumina(p, ["#8d6b56", "#f0cdb1", "#e6eff5", "#4b7497", "#4b7497", "#88acc4"], k) + "</g></g>" +
+    '<clipPath id="' + id + '"><path d="' + wave + '"/></clipPath>' + at + lumina(p, DRY, k) + '</g><g clip-path="url(#' + id + ')">' + at + lumina(p, WET, k) + "</g></g>" +
     (flat ? "" : '<path d="M' + (bx + 6) + " " + top.toFixed(1) + "H" + bx + "V" + y(lo).toFixed(1) + "H" + (bx + 6) + '" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M150 ' + (by + bh / 2).toFixed(1) + "L" + bx + " " + mid.toFixed(1) + '" stroke="#fff" stroke-width="3.5"/>') +
     '<rect x="0" y="' + by.toFixed(1) + '" width="158" height="' + bh + '" fill="#fff"/>' +
     T(9, by + 32, Math.min(27, 140 / (num.length * .52)), "#144876", num) + lines.map(function (q, i) { return T(9, by + 51 + i * 16, Math.min(14, 140 / (q.length * .62)), "#144876", q); }).join("") + (q ? T(9, H - 9, 15, "#fff", "Water " + q.deg + "\u00b0") + T(W - 9, H - 9, Math.min(13.5, 225 / (words.length * .54)), "#fff", words, "end", 600) : "") + "</svg>";
 }
-var API = {marker:marker, hourPicture:hourPicture, lumina:lumina, picture:picture, versus:versus, part:part, DIRS:DIRS, feet:feet, longDate:longDate, board:board, nextUp:nextUp, when:when, best:best, story:story, onBody:onBody, et:et, clock:clock, cap:cap, title:title, cond:cond, now:now, surfer:surfer, swellPath:swellPath, LIMIT:LIMIT, HUE:HUE};
+var API = {ROSE:ROSE, DRY:DRY, outfit:outfit, marker:marker, hourPicture:hourPicture, lumina:lumina, picture:picture, versus:versus, part:part, DIRS:DIRS, feet:feet, longDate:longDate, board:board, nextUp:nextUp, when:when, best:best, story:story, onBody:onBody, et:et, clock:clock, cap:cap, title:title, cond:cond, now:now, swellPath:swellPath, LIMIT:LIMIT, HUE:HUE};
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.View = API;
 })(this);
