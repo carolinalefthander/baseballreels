@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lumina, Surf For Wrightsville Beach</title><meta property="og:title" content="Lumina, Surf For Wrightsville Beach"><meta property="og:description" content="Live buoy surf nowcast and 7-day forecast.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' https://carolinalefthander.github.io data:;media-src 'self' https://carolinalefthander.github.io data:;font-src 'self' data:;connect-src 'self' https://carolinalefthander.github.io;base-uri 'none';form-action 'none'"><meta name="theme-color" content="#afcbdd">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' https://carolinalefthander.github.io data:;media-src 'self' https://carolinalefthander.github.io data:;font-src 'self' data:;connect-src 'self' https://carolinalefthander.github.io https://script.google.com https://script.googleusercontent.com;base-uri 'none';form-action 'none'"><meta name="theme-color" content="#afcbdd">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
 @font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -47,7 +47,7 @@ footer{background:var(--ink);color:#fff;padding:34px 0 44px;font-size:16px}foote
 <section class="wt"><div class="w" id="water"><h2>Water And What To Wear</h2><p class="off">Loading the water.</p></div></section>
 <section class="yr"><div class="w"><div class="yh"><h2>A Year In Wetsuits</h2><label><span class="sr">Year</span><select id="yy"></select></label></div></div><div id="yg"><svg id="wt" role="img"></svg></div><div class="w"><ul class="sws" id="sws"></ul><p class="fine" id="fine"></p></div></section>
 </main>
-<footer><div class="w"><p>Lumina is our automated surf system for Wrightsville Beach. For recreational purposes only. Still in the works, and not an official forecast.</p><p>Lumina, by Carolina Lefthander LLC. Wilmington, NC.</p></div></footer>
+<footer><div class="w"><p>Lumina is our automated surf system for Wrightsville Beach. For recreational purposes only. Still in the works, and not an official forecast.</p><p>Lumina, by Carolina Lefthander LLC. Wilmington, NC. We count visits to this page.</p></div></footer>
 <script src="view.js"></script>
 <script>
 "use strict";
@@ -184,4 +184,4 @@ if(PRE)document.body.insertAdjacentHTML("beforeend",`<p class="pv">${PRE.note}</
 load(Object.keys(SRC)).then(()=>document.documentElement.dataset.ready="1");
 if(!PRE)setInterval(()=>{if(!document.hidden)load(["nowcast","view","video"])},3e5);
 let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;surf();day24();wk();suits()}});document.fonts&&document.fonts.ready.then(()=>J.suits&&suits());
-</script></body></html>
+</script><script src="/visits.js" defer></script></body></html>
