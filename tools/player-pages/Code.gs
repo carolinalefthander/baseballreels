@@ -3,16 +3,19 @@
 // It writes to its own sheet and to files it made itself. It can read the order folders, so finished
 // reels from the website land on the player's page, but it never changes them and never sends email.
 const HEAD = {
-  Players: ['Player ID', 'Player', 'Private key', 'Password', 'Active (yes or no)', 'Comes from', 'Parent email', 'Combined into', 'Added'],
+  Players: ['Player ID', 'Player', 'Private key', 'Password', 'Active (yes or no)', 'Comes from', 'Parent email', 'Combined into', 'Added', 'Photo'],
   Updates: ['Update ID', 'Player ID', 'Player', 'Date', 'Kind', 'Text', 'Details', 'File ID', 'File type', 'File size', 'From', 'Removed (yes or blank)', 'Saved'],
   Orders: ['Order ID', 'Order', 'Player ID', 'Parent email', 'First name', 'Hitting', 'Reel added', 'Seen'],
   Coaches: ['Coach', 'Password', 'Active (yes or no)'],
+  Measurements: ['Key', 'Measurement', 'Unit', 'Better when it goes (up or down)', 'Showing (yes or no)', 'Added'],
 };
 const SITE = 'https://baseballreeliq.com/player/#';
 // Folders the order script uses, on info@.
 const IN_PROGRESS = '1a1s3jVeRgpcp6gGl4rRXzan00ri1GKWg', COACH_CLIPS = '1_oU9-m2suikh3t0AoTECTT6cVQbljkB3';
 const CONTACTS = '1n7E4YAIS-k_stHiPHJD93l5oD8_bemuR', PARENT_EMAILS = '15WGiHJaTMRK32dCQE8HdhZZKxyJ5090C';
-const TESTS = { exit: [15, 125], bat: [15, 100], line: [0, 10], throwing: [15, 105] };
+// What the pages start with, and the numbers that make sense for each. Jamie adds and removes measurements from the coach page.
+const FIRST = [['exit', 'Exit Velo', 'mph'], ['dist', 'Distance', 'ft'], ['bat', 'Bat Speed', 'mph'], ['line', 'Line Drives', 'of 10'], ['throwing', 'Throwing Velo', 'mph']];
+const RANGE = { exit: [15, 125], dist: [1, 500], bat: [15, 100], line: [0, 10], throwing: [15, 105] };
 const PIECE = 4 * 1024 * 1024, BIGGEST = 500 * 1024 * 1024;
 
 function doGet() { return ContentService.createTextOutput('ok'); }
@@ -26,10 +29,11 @@ function doPost(e) {
 // Names ending in _ can't be run from outside, so keep it on every helper.
 function api(req) {
   if (!req || typeof req !== 'object') return { error: 'bad' };
+  if (req.action === 'rush') return rush_(); // open to all: the website asks it whether rush jobs are on
   if (req.key !== undefined) return family_(req);
   const coach = coach_(req.code);
   if (coach.error) return coach;
-  const act = { open: () => everything_(coach.name), add: () => add_(req), post: () => post_(req, coach.name), remove: () => remove_(req), hide: () => hide_(req), combine: () => combine_(req),
+  const act = { open: () => everything_(coach.name), add: () => add_(req), post: () => post_(req, coach.name), remove: () => remove_(req), hide: () => hide_(req), combine: () => combine_(req), measure: () => measure_(req), setRush: () => setRush_(req),
     start: () => start_(req), piece: () => piece_(req), media: () => media_(req, live_('Updates')) };
   return Object.prototype.hasOwnProperty.call(act, req.action) ? act[req.action]() : { error: 'bad' };
 }
@@ -68,7 +72,7 @@ const on_ = p => /^y/i.test(p[4]) && !p[7];
 // ---------- Jamie's side ----------
 function everything_(coach) {
   const players = rows_('Players').filter(on_), ids = players.map(p => p[0]);
-  return { coach, today: today_(), players: players.map(p => ({ id: p[0], name: p[1], link: SITE + p[2], password: p[3], from: p[5], site: !!p[6] || p[5] === 'Website' })),
+  return { coach, today: today_(), tests: tests_(), rush: rush_().on, players: players.map(p => ({ id: p[0], name: p[1], link: SITE + p[2], password: p[3], from: p[5], site: !!p[6] || p[5] === 'Website' })),
     updates: live_().filter(u => ids.includes(u[1])).map(update_) };
 }
 function newPlayer_(name, from, email, id) {
@@ -88,7 +92,7 @@ function post_(req, coach) {
   const text = clean_(req.text, 3000);
   if (req.kind === 'numbers') {
     const nums = {};
-    Object.keys(TESTS).forEach(k => { const v = req.more && req.more[k]; if (typeof v === 'number' && v >= TESTS[k][0] && v <= TESTS[k][1]) nums[k] = Math.round(v * 10) / 10; });
+    tests_().filter(t => t.on).forEach(t => { const v = req.more && req.more[t.id]; if (typeof v === 'number' && v >= t.lo && v <= t.hi) nums[t.id] = Math.round(v * 100) / 100; });
     if (!Object.keys(nums).length) return { error: 'bad' };
     more = JSON.stringify(nums);
   } else if (req.kind === 'drill') {
@@ -130,6 +134,28 @@ function combine_(req) {
     SpreadsheetApp.flush();
     return Object.assign({ id: ps[a][0] }, everything_(''));
   });
+}
+
+// ---------- Measurements and the rush switch ----------
+function tests_() {
+  return rows_('Measurements').filter(r => r[0]).map(r => ({ id: r[0], name: r[1], unit: r[2], low: /^d/i.test(r[3]), on: /^y/i.test(r[4]), lo: (RANGE[r[0]] || [0])[0], hi: (RANGE[r[0]] || [0, 100000])[1] }));
+}
+// Removing one only stops showing it. The numbers stay in the sheet, so Add Back brings them all back.
+function measure_(req) {
+  return locked_(() => {
+    const all = rows_('Measurements'), name = clean_(req.name, 30);
+    const i = all.findIndex(r => req.id ? r[0] === req.id : plain_(r[1]) === plain_(name) && plain_(name));
+    if (i >= 0) put_('Measurements', i, 5, req.id && !req.on ? 'no' : 'yes');
+    else if (req.id || !plain_(name) || all.length >= 40) return { error: 'bad' };
+    else append_('Measurements', ['m' + id_().slice(0, 8), name, clean_(req.unit, 12), req.low ? 'down' : 'up', 'yes', today_()]);
+    SpreadsheetApp.flush();
+    return everything_('');
+  });
+}
+const rush_ = () => JSON.parse(PropertiesService.getScriptProperties().getProperty('rush') || '{"on":false,"since":0}');
+function setRush_(req) {
+  if (typeof req.on !== 'boolean') return { error: 'bad' };
+  return locked_(() => { if (rush_().on !== req.on) PropertiesService.getScriptProperties().setProperty('rush', JSON.stringify({ on: req.on, since: Date.now() })); return everything_(''); });
 }
 
 // ---------- Files: sent and read in pieces, and never open by link ----------
@@ -194,8 +220,24 @@ function family_(req) {
   if (!p) return { error: 'password' };
   const mine = live_().filter(u => u[1] === p[0]);
   if (req.action === 'media') return media_(req, mine);
+  if (req.action === 'seePhoto') return p[9] ? { data: Utilities.base64Encode(UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + p[9] + '?alt=media', { headers: auth_() }).getContent()) } : { error: 'bad' };
+  if (req.action === 'photo') return photo_(req, p);
   if (req.action !== 'open') return { error: 'bad' };
-  return { name: p[1].split(' ')[0], updates: mine.map(update_) };
+  return { name: p[1].split(' ')[0], photo: p[9].slice(-8), tests: tests_().filter(t => t.on), updates: mine.map(update_) };
+}
+// The one thing a family can change: their player's photo. The page shrinks it to a small JPEG first. Empty data takes it off.
+function photo_(req, p) {
+  const cache = CacheService.getScriptCache(), slot = 'pic' + p[0], n = Number(cache.get(slot) || 0);
+  if (typeof req.data !== 'string' || req.data.length > 2000000) return { error: 'bad' };
+  if (n >= 30) return { error: 'wait' };
+  let file = '';
+  if (req.data) {
+    const bytes = Utilities.base64Decode(req.data);
+    if ((bytes[0] & 255) !== 255 || (bytes[1] & 255) !== 216 || (bytes[2] & 255) !== 255) return { error: 'bad' };
+    file = Drive.Files.create({ name: today_() + ' ' + p[1] + ' photo', mimeType: 'image/jpeg', parents: [filesFolder_()] }, Utilities.newBlob(bytes, 'image/jpeg')).id;
+  }
+  cache.put(slot, String(n + 1), 21600);
+  return locked_(() => { put_('Players', rows_('Players').findIndex(x => x[0] === p[0]), 10, file); return { photo: file.slice(-8) }; });
 }
 
 // ---------- Reels from the website ----------
@@ -228,7 +270,7 @@ function newOrders_() {
       const text = read_(details.id), full = answer_(text, 'Player name');
       if (!full) return;
       const bought = answer_(text, 'What did you buy?'), side = answer_(text, 'Check, pack or breakdown? Is it hitting or fielding?');
-      const hitting = bought === 'Reel + Swing Check' || side === 'Hitting';
+      const hitting = bought === 'Reel + Swing Check' || bought === 'Rush Swing Check' || side === 'Hitting';
       contacts = contacts || list_(CONTACTS);
       const c = contacts.find(x => x.name === f.id + '.txt'), email = c ? ((read_(c.id).match(/^EMAIL: (.*)$/m) || [])[1] || '').trim().toLowerCase() : '';
       const name = shortName_(full), first = plain_(name.split(' ')[0]);
@@ -269,9 +311,23 @@ function finishedReels_() {
       const says = t => { const m = html.match(new RegExp(t + '</div>\\s*<div[^>]*>([\\s\\S]*?)</div>')); return m ? m[1].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&rsquo;|&#39;/g, "'").replace(/&quot;|&[lr]dquo;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').trim().slice(0, 600) : ''; };
       const what = o[1].split(', ').slice(1, -1).join(', ') || 'Video';
       append_('Updates', ['order' + plain_(orderId).slice(0, 30), p[0], p[1], today_(), 'reel', what, JSON.stringify({ good: says("WHAT'S WORKING"), work: says('WHAT TO WORK ON'), drill: says('DRILL TO DO AT HOME') }), info.id, info.mimeType, String(info.size), 'Website', '', stamp_()]);
+      const nums = files.find(x => x.name === 'numbers.txt');
+      if (nums) addHits_(p, 'hits' + plain_(orderId).slice(0, 30), today_(), read_(nums.id).split('\n').map(l => l.split('|').map(x => x.trim())));
       put_('Orders', i, 7, today_()); put_('Orders', i, 3, p[0]); o[6] = 'yes';
     } catch (err) { console.error(f.name + ': ' + err); }
   });
+}
+
+// Estimates from a reel, one line per hit: what it was | exit velo in mph | distance in ft. Leave a number out if it wasn't measured.
+// The best of each goes in the player's numbers, always marked as an estimate.
+function addHits_(p, id, date, lines) {
+  const num = (v, k) => { const n = parseFloat(v); return n >= RANGE[k][0] && n <= RANGE[k][1] ? n : null; };
+  const hits = lines.map(l => [clean_(l[0], 24), num(l[1], 'exit'), num(l[2], 'dist')]).filter(h => h[0] && (h[1] || h[2])).slice(0, 6);
+  if (!hits.length || rows_('Updates').some(u => u[0] === id)) return;
+  const more = { est: true, hits }, exit = Math.max(...hits.map(h => h[1] || 0)), dist = Math.max(...hits.map(h => h[2] || 0));
+  if (exit) more.exit = exit;
+  if (dist) more.dist = dist;
+  append_('Updates', [id, p[0], p[1], date, 'numbers', '', JSON.stringify(more), '', '', '', 'Reel', '', stamp_()]);
 }
 
 // ---------- One-time setup. It refuses to run twice, so it can't wipe anything. ----------
@@ -286,31 +342,28 @@ function setup() {
   const words = ['curve', 'slider', 'double', 'triple', 'bunt', 'glove', 'dugout', 'inning', 'plate', 'outfield', 'pitcher', 'catcher', 'rally', 'helmet', 'batter', 'walkoff', 'swing', 'fastball', 'homer', 'single', 'rookie', 'captain', 'slugger', 'closer'];
   const n = parseInt(id_().slice(0, 12), 16);
   append_('Coaches', ['Jamie', words[n % 24] + '-' + words[Math.floor(n / 24) % 24] + '-' + (10000 + Math.floor(n / 576) % 90000), 'yes']);
+  FIRST.forEach(t => append_('Measurements', [...t, 'up', 'yes', today_()]));
   sample_();
   ScriptApp.newTrigger('checkOrders').timeBased().everyMinutes(10).create();
 }
-// Run from the editor: adds players from before these pages existed. Their names and videos are not in this code; they come
-// from starter.json and the video pieces in the Drive folder "Player page starter files (private)". A player who is already there is skipped.
-function addStarterPlayers() {
-  const folder = Drive.Files.list({ q: "name = 'Player page starter files (private)' and trashed = false" + FOLDERS, fields: 'files(id)' }).files[0].id, files = {};
-  list_(folder).forEach(f => { files[f.name] = f.id; });
-  JSON.parse(read_(files['starter.json'])).forEach(who => {
-    if (rows_('Players').some(p => p[1] === who.name)) return;
-    const ups = who.updates.map(u => {
-      if (!u.parts) return [u, '', '', ''];
-      const up = start_({ name: who.name + ' ' + u.text, type: 'video/mp4', size: u.size }).upload;
-      let at = 0;
-      u.parts.forEach(n => {
-        const b = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + files[n] + '?alt=media', { headers: auth_() }).getContent(), r = piece_({ upload: up, start: at, data: Utilities.base64Encode(b) });
-        at += b.length;
-        if (r.error || (!r.done && r.next !== at)) throw new Error(n + ' did not go through.');
-      });
-      return [u, JSON.parse(CacheService.getScriptCache().get('up' + up)).file, 'video/mp4', String(u.size)];
-    });
-    const p = newPlayer_(who.name, 'Past review');
-    ups.forEach(([u, file, type, size]) => append_('Updates', [id_(), p[0], p[1], u.date, u.kind, u.text, JSON.stringify(u.more), file, type, size, 'Jamie', '', stamp_()]));
-    console.log(who.name + ' added');
-  });
+// Run from the editor, safe to run again. Brings a sheet made before January 1, 2027, 2 PM up to date, and adds the estimates from
+// reviews made before these pages. Those are not in this code: they come from the private Drive file "reel numbers.json".
+function upgrade() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  if (!tab_('Measurements')) {
+    const s = book.insertSheet('Measurements', book.getSheets().length), w = HEAD.Measurements.length;
+    s.getRange(1, 1, 1000, w).setNumberFormat('@');
+    s.getRange(1, 1, 1, w).setValues([HEAD.Measurements]).setBackground('#0b1730').setFontColor('#f4f8fc').setFontWeight('bold').setWrap(true); s.setFrozenRows(1);
+    FIRST.forEach(t => append_('Measurements', [...t, 'up', 'yes', today_()]));
+  }
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('rush')) props.setProperty('rush', JSON.stringify({ on: true, since: Date.now() })); // Mark, January 1, 2027: start with rush jobs on
+  const ps = tab_('Players');
+  ps.getRange(1, 10, 1000, 1).setNumberFormat('@');
+  ps.getRange(1, 10).setValue('Photo').setBackground('#0b1730').setFontColor('#f4f8fc').setFontWeight('bold');
+  rows_('Players').forEach((p, i) => { if (/\(Test\)$/.test(p[1]) && on_(p)) { put_('Players', i, 5, 'no'); console.log(p[1] + ' taken off'); } });
+  const file = Drive.Files.list({ q: "name = 'reel numbers.json' and trashed = false", fields: 'files(id)' }).files[0], past = file ? JSON.parse(read_(file.id)) : {};
+  rows_('Players').filter(p => past[p[1]] && on_(p)).forEach(p => { addHits_(p, 'hits' + p[0].toLowerCase(), past[p[1]].date, past[p[1]].hits); console.log(p[1] + ' numbers in'); });
 }
 // A made-up player, so Jamie has one to practice on.
 function sample_() {
