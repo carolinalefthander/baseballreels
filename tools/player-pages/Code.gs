@@ -1,5 +1,5 @@
 // Player pages for Jamie's hitters. Lives inside its own Google Sheet on info@.
-// The pages are baseballreeliq.com/jamie/ and baseballreeliq.com/player/. They only talk to this script.
+// The pages are baseballreeliq.com/coach/ and baseballreeliq.com/player/. They only talk to this script.
 // It writes to its own sheet and to files it made itself. It can read the order folders, so finished
 // reels from the website land on the player's page, but it never changes them and never sends email.
 const HEAD = {

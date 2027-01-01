@@ -1,5 +1,5 @@
-// Shared by /jamie/ and /player/. Everything is saved by the script in tools/player-pages.
-const API = '@@API@@';
+// Shared by /coach/ and /player/. Everything is saved by the script in tools/player-pages.
+const API = 'https://script.google.com/macros/s/AKfycbykNCcQb34A_RiuV8N7ug5Hw5zWRwDKiZfbz10vF8ceNMK2Lf1BoUN2LxegS-IZxN8PGQ/exec';
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
 const post = (req, ms = 90000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(API, { method: 'POST', body: JSON.stringify(req), credentials: 'omit', signal: c.signal }).then(r => r.json()).finally(() => clearTimeout(t)); };
