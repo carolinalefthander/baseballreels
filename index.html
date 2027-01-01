@@ -205,6 +205,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
         <li><b>4</b><div><h3>See the growth</h3><span>Before &amp; after every 4 weeks</span></div></li>
       </ol>
       <p class="mbg-hero">&#10003; Money-back guarantee &nbsp;·&nbsp; Swing checks reviewed by former pro Jamie Hemingway</p>
+      <p class="rush-hero"><a href="rush/">At a tournament? Get a swing check back in 12 hours</a></p>
     </div>
     <div class="phones">
       <div class="stage" id="stage"></div>
@@ -357,7 +358,8 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .mbg .seal small{font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
 .mbg h3{font-size:28px;margin:0 0 4px}
 .mbg p{margin:0;color:#d5e3d8}
-.hero .mbg-hero{margin:12px 0 40px;color:#c7d0dc;font-weight:600;font-size:15px}
+.hero .rush-hero{margin:0 0 40px;font-size:17px;font-weight:600}.hero .rush-hero a{color:var(--chalk);text-underline-offset:4px;display:inline-block;padding:8px 0}
+.hero .mbg-hero{margin:12px 0 4px;color:#c7d0dc;font-weight:600;font-size:15px}
 @media(max-width:600px){.mbg{flex-direction:column;text-align:center}}
 .pr .fine{text-align:center;color:#b9cdbf;margin-top:22px;font-size:15px}
 @media(max-width:900px){.tix{grid-template-columns:1fr}}
@@ -368,6 +370,15 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 <style>
 .tk .stub{position:relative}
 .soontag{position:absolute;right:18px;bottom:-18px;transform:rotate(-4deg);z-index:2;background:var(--night);color:#e8be5a;font-family:Anton,sans-serif;font-size:22px;letter-spacing:1px;padding:4px 12px;border:2px solid #e8be5a;border-radius:6px}
+.rush{background:var(--night);border:3px solid var(--clay);padding:26px 28px;margin:22px 0 0;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.rush .cs{display:inline-block;background:var(--clay);color:#fff;font:700 15px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;padding:6px 10px;margin-bottom:12px}
+.rush h3{font-size:34px;color:var(--chalk)}
+.rush p{color:#c7d0dc;margin:10px 0 0;font-size:17px;max-width:640px}
+.rush .when{color:var(--chalk);font-weight:600}
+.rush .buy{text-align:center}
+.rush .px{font-family:Anton;font-size:64px;line-height:1;color:var(--chalk);margin-bottom:14px}
+.rush .px sup{font-size:28px;vertical-align:top;position:relative;top:6px}
+@media(max-width:760px){.rush{grid-template-columns:1fr;gap:20px;padding:22px 20px}.rush .btn{width:100%}}
 .fieldnote{background:linear-gradient(90deg,#1f7a46,#17462d);color:#fff;border:2px solid #e8be5a;border-radius:10px;padding:16px 20px;margin:0 0 24px;text-align:center;font-size:17px}
 .fieldnote b{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.6px;color:#e8be5a;font-size:24px;display:block;margin-bottom:4px;text-transform:uppercase}
 .fieldnote a{color:#fff;font-weight:700;text-underline-offset:3px}
@@ -494,7 +505,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
       <div><b>3</b><h4>Drill check-in</h4><p>Send a 20-second clip of the drill. The coach makes sure it's right.</p></div>
       <div><b>4</b><h4>Before &amp; after</h4><p>Send a new swing in 4 weeks. Get it side by side with the first.</p></div>
     </div>
-    <div class="fieldnote"><b>Hitting reviews with Jamie are open</b>Pick one below and send your player's swing. Your review is back in 72 hours.</div>
+    <div class="fieldnote"><b>Hitting reviews with Jamie are open</b>Pick one below and send your player's swing. Your review is back in 72 hours, or 12 with a <a href="#rush" style="color:#fff">rush check</a>.</div>
     <h3 class="grp">Video reviews</h3>
     <div class="tix two">
       <div class="tk">
@@ -508,6 +519,12 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
         <ul><li><b>2 to 4 game at-bats</b></li><li>At least one good one and one that wasn't, so we show what made the difference</li><li>Notes from Jamie on each one</li><li>Exit velo and distance estimates on hits</li><li>Drills, a #1 priority and a team-branded cover</li></ul>
         <div class="go"><a class="btn b-clay" data-pay="stripeBreakdown" href="#train">Order a breakdown</a></div>
       </div>
+    </div>
+    <div class="rush" id="rush">
+      <div><span class="cs">12-hour rush</span><h3>Can't wait 72 hours?</h3>
+        <p>Out of town at a tournament, working late at home one night, or a tryout coming up? Send one swing and Jamie gets an urgent alert. You get one fix and one drill back fast.</p>
+        <p class="when">Clip in from 7 AM to 6 PM ET: back within 12 hours. Later clips start at 7 AM.</p></div>
+      <div class="buy"><div class="px"><sup>$</sup>99</div><a class="btn b-clay" href="rush/">Get a rush check</a></div>
     </div>
     <h3 class="grp">Go further</h3>
     <div class="tix two">
@@ -692,6 +709,7 @@ details p{margin:10px 0 0;color:var(--mute)}
       <details><summary>Can I get changes?</summary><p>Yes. If we got a name, number or color wrong, we'll fix it. Just reply to your delivery email.</p></details>
       <details><summary>What can I use my reel for?</summary><p>Post it on Instagram, TikTok, Facebook or YouTube, send it to coaches as part of a recruiting or showcase video, share it in the team group chat, or play it at the end-of-season banquet. Reels come sized for the app you pick, with game audio.</p></details>
       <details><summary>Who reviews my player's swing?</summary><p>Jamie Hemingway, a former pro outfielder in the Atlanta Braves organization, works with our data analytics team, and every check is reviewed before it goes out. Fielding reviews with Shawn Collyer, a former D1 shortstop at Binghamton, are coming soon.</p></details>
+      <details><summary>How fast can we get a swing check back?</summary><p>A regular Swing Check is back in 72 hours. A Rush Swing Check is $99. If your clip is in from 7 AM to 6 PM ET, it's back within 12 hours. Later clips start at 7 AM the next morning. Jamie turns rush checks off when he can't get to them, so check the <a href="rush/">rush page</a>.</p></details>
       <details><summary>Can we do a live session with a coach?</summary><p>Not on checkout yet, but email info@carolinalefthander.com if you want one. We set them up case by case.</p></details>
       <details><summary>How do the memberships work?</summary><p>There are two. The Pro Membership is $109 a month, or $599 for 6 months, and is open now, starting with 10 members and adding more as Jamie has room: each month Jamie Hemingway breaks down 2 to 4 swings, a Swing Check follows up on last month's fix, and you get a progress report. Clips can come from a game, practice or the cage. The monthly plan charges your card every month until you cancel, which you can do online anytime, and you keep the rest of the month you paid for. The 6-month plan is one payment and doesn't renew. Reel Club is $39 a month and opens in March: up to 3 Velo Reels a month, plus a Premium Season Reel after 4 months. The season reel is $79 on its own. Get on the Reel Club list and we'll email you before it opens.</p></details>
       <details><summary>What's a drill check-in?</summary><p>A week after the check, send a short clip of your player doing one of the drills at home. The coach replies with a quick "good" or "adjust this" so the work at home is done right.</p></details>
