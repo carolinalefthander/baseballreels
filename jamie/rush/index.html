@@ -40,6 +40,7 @@ h1 em{font-style:normal;color:var(--teal)}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .btn s{font-weight:600;margin:0 7px;opacity:.65}
 .when li{display:block!important}.when li span{display:block}
+.off{border:2px solid #2b4274;border-radius:10px;padding:14px 16px;margin:0 0 12px}
 .fine a{color:var(--chalk)}
 .fine{text-wrap:balance;text-align:center;font-size:16px;color:var(--soft);margin:10px 0 0}
 h2{font-size:27px;margin:36px 0 12px}
@@ -64,7 +65,9 @@ footer a{color:var(--chalk);display:inline-block;padding:10px 4px}
   </div>
   <p class="who"><b>Jamie Hemingway</b> is a former pro outfielder: UNCW standout, then the Atlanta Braves organization.</p>
   <p class="who"><b>At a tournament and something's off?</b> Send one swing from your phone. You'll have Jamie's fix within 12 hours.</p>
-  <a class="btn" id="buy" data-pay="stripeRush" href="mailto:info@carolinalefthander.com?subject=Rush%20Swing%20Check%20($99)">Get a Rush Swing Check $99</a>
+  <div id="rush" aria-live="polite"><p class="fine">Checking if Jamie is available...</p></div>
+  <template id="open"><a class="btn" href="mailto:info@carolinalefthander.com?subject=Rush%20Swing%20Check%20($99)">Get a Rush Swing Check $99</a></template>
+  <template id="closed"><p class="off"><b>Jamie isn't taking rush checks right now.</b> You can still get a regular one.</p><a class="btn" href="../">Get a Regular Swing Check</a></template>
   <p class="fine">Not in a hurry? <a href="../">A regular Swing Check</a> is back in 72 hours.</p>
 
   <h2>When you get it back</h2>
@@ -90,5 +93,16 @@ footer a{color:var(--chalk);display:inline-block;padding:10px 4px}
 
   <footer>Money-back guarantee<br><a href="mailto:info@carolinalefthander.com?subject=Rush%20Swing%20Check%20question">Questions? Email us</a> · <a href="../../">See everything we make</a></footer>
 </main>
+<script>
+// Jamie turns rush checks on and off on the coach page. Anything but a clear "on" keeps the button away.
+const SWITCH='https://script.google.com/macros/s/AKfycbykNCcQb34A_RiuV8N7ug5Hw5zWRwDKiZfbz10vF8ceNMK2Lf1BoUN2LxegS-IZxN8PGQ/exec';
+const show=on=>document.getElementById('rush').replaceChildren(document.getElementById(on?'open':'closed').content.cloneNode(true));
+const check=()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  return fetch(SWITCH,{method:'POST',body:JSON.stringify({action:'rush'}),credentials:'omit',signal:c.signal})
+    .then(r=>r.json()).then(s=>show(s.on===true)).catch(()=>show(false)).finally(()=>clearTimeout(t));};
+check();
+// Check again when someone comes back to a page left open.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+</script>
 </body>
 </html>
