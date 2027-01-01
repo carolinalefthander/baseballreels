@@ -25,9 +25,9 @@ footer{padding:34px 0 48px;font-size:15px;color:var(--sky)}footer button{text-de
 let key=location.hash.slice(1),password='',D,test='';const K=()=>'brq-player-'+key;
 lookup=id=>D?.updates.find(u=>u.id==id);asWho=()=>({key,password});
 const its=n=>n+(/s$/i.test(n)?"'":"'s"),long={month:'long',day:'numeric'};
-const item=u=>u.kind=='reel'?`${slot(u)}${[['What\'s Working',u.more?.good],['What to Work On',u.more?.work]].filter(x=>x[1]).map(([t,x])=>`<div><h3>${t}</h3><p class="text say">${esc(x)}</p></div>`).join('')}<button class="keep" data-keep="${esc(u.id)}" hidden>Save or Share the Video</button>`
+const item=u=>u.kind=='reel'?`<p><b>${esc(u.text)}</b></p>${slot(u)}${[['What\'s Working',u.more?.good],['What to Work On',u.more?.work]].filter(x=>x[1]).map(([t,x])=>`<div><h3>${t}</h3><p class="text say">${esc(x)}</p></div>`).join('')}<button class="keep" data-keep="${esc(u.id)}" hidden>Save or Share the Video</button>`
  :u.kind=='numbers'?`<p>${Object.entries(u.more).map(([k,x])=>`${TESTS[k][0]}: <b>${esc(x)}</b> ${TESTS[k][1]}`).join('<br>')}</p>`:u.kind=='drill'?`<p>Drill: <b>${esc(u.more.name)}</b></p>`:`${u.file?slot(u):''}${u.text?`<p class="text say">${esc(u.text)}</p>`:''}`;
-const ORDER={voice:0,reel:1,video:2,photo:3,note:4,numbers:5,drill:6},label=us=>us.some(u=>u.kind=='reel')?'Video Review':[['voice','Voice Message'],['video','Video'],['photo','Photo'],['note','Note'],['numbers','Numbers'],['drill','Drill']].filter(([k])=>us.some(u=>u.kind==k)).map(x=>x[1]).slice(0,2).join(', ');
+const ORDER={voice:0,reel:1,video:2,photo:3,note:4,numbers:5,drill:6},label=us=>us.some(u=>u.kind=='reel')?(us.some(u=>u.kind=='reel'&&u.more?.work)?'Video Review':'Highlight Reel'):[['voice','Voice Message'],['video','Video'],['photo','Photo'],['note','Note'],['numbers','Numbers'],['drill','Drill']].filter(([k])=>us.some(u=>u.kind==k)).map(x=>x[1]).slice(0,2).join(', ');
 function draw(){const all=D.updates.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),days=[...new Set(all.map(u=>u.date))].reverse(),on=d=>all.filter(u=>u.date==d).sort((a,b)=>ORDER[a.kind]-ORDER[b.kind]),n=D.name;
  // The newest day with something to watch, hear or read goes on top. Numbers and drills have their own sections.
  const top=days.find(d=>on(d).some(u=>u.kind!='numbers'&&u.kind!='drill')),main=top?on(top).filter(u=>u.kind!='numbers'&&u.kind!='drill'):[];

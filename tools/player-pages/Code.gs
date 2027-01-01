@@ -276,7 +276,6 @@ function finishedReels_() {
 
 // ---------- One-time setup. It refuses to run twice, so it can't wipe anything. ----------
 function setup() {
-  SpreadsheetApp.getUi(); // stops this from running from the web
   const book = SpreadsheetApp.getActiveSpreadsheet();
   if (book.getSheetByName('Players')) throw new Error('Already set up. Nothing was changed.');
   Object.keys(HEAD).forEach((n, i) => {
@@ -289,6 +288,29 @@ function setup() {
   append_('Coaches', ['Jamie', words[n % 24] + '-' + words[Math.floor(n / 24) % 24] + '-' + (10000 + Math.floor(n / 576) % 90000), 'yes']);
   sample_();
   ScriptApp.newTrigger('checkOrders').timeBased().everyMinutes(10).create();
+}
+// Run from the editor: adds players from before these pages existed. Their names and videos are not in this code; they come
+// from starter.json and the video pieces in the Drive folder "Player page starter files (private)". A player who is already there is skipped.
+function addStarterPlayers() {
+  const folder = Drive.Files.list({ q: "name = 'Player page starter files (private)' and trashed = false" + FOLDERS, fields: 'files(id)' }).files[0].id, files = {};
+  list_(folder).forEach(f => { files[f.name] = f.id; });
+  JSON.parse(read_(files['starter.json'])).forEach(who => {
+    if (rows_('Players').some(p => p[1] === who.name)) return;
+    const ups = who.updates.map(u => {
+      if (!u.parts) return [u, '', '', ''];
+      const up = start_({ name: who.name + ' ' + u.text, type: 'video/mp4', size: u.size }).upload;
+      let at = 0;
+      u.parts.forEach(n => {
+        const b = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + files[n] + '?alt=media', { headers: auth_() }).getContent(), r = piece_({ upload: up, start: at, data: Utilities.base64Encode(b) });
+        at += b.length;
+        if (r.error || (!r.done && r.next !== at)) throw new Error(n + ' did not go through.');
+      });
+      return [u, JSON.parse(CacheService.getScriptCache().get('up' + up)).file, 'video/mp4', String(u.size)];
+    });
+    const p = newPlayer_(who.name, 'Past review');
+    ups.forEach(([u, file, type, size]) => append_('Updates', [id_(), p[0], p[1], u.date, u.kind, u.text, JSON.stringify(u.more), file, type, size, 'Jamie', '', stamp_()]));
+    console.log(who.name + ' added');
+  });
 }
 // A made-up player, so Jamie has one to practice on.
 function sample_() {
