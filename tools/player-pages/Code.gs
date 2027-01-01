@@ -269,6 +269,7 @@ function newOrders_() {
       if (!details) return; // still being made, or the old example folder
       const text = read_(details.id), full = answer_(text, 'Player name');
       if (!full) return;
+      if (/^test\b/i.test(full)) { append_('Orders', [f.id, f.name, '', '', '', '', 'test', stamp_()]); return; } // our own test orders never make a page
       const bought = answer_(text, 'What did you buy?'), side = answer_(text, 'Check, pack or breakdown? Is it hitting or fielding?');
       const hitting = bought === 'Reel + Swing Check' || bought === 'Rush Swing Check' || side === 'Hitting';
       contacts = contacts || list_(CONTACTS);
