@@ -319,13 +319,14 @@ function finishedReels_() {
   });
 }
 
-// Estimates from a reel, one line per hit: what it was | exit velo in mph | distance in ft. Leave a number out if it wasn't measured.
+// Estimates from a reel, one line per hit: what it was | exit velo in mph | distance in ft | practice. Leave a number out if it wasn't measured,
+// and the last word out for game hits. Practice is kept apart from games.
 // The best of each goes in the player's numbers, always marked as an estimate.
 function addHits_(p, id, date, lines) {
   const num = (v, k) => { const n = parseFloat(v); return n >= RANGE[k][0] && n <= RANGE[k][1] ? n : null; };
   const hits = lines.map(l => [clean_(l[0], 24), num(l[1], 'exit'), num(l[2], 'dist')]).filter(h => h[0] && (h[1] || h[2])).slice(0, 6);
   if (!hits.length || rows_('Updates').some(u => u[0] === id)) return;
-  const more = { est: true, hits }, exit = Math.max(...hits.map(h => h[1] || 0)), dist = Math.max(...hits.map(h => h[2] || 0));
+  const more = Object.assign({ est: true, hits }, lines.some(l => /^practice$/i.test(l[3])) ? { practice: true } : {}), exit = Math.max(...hits.map(h => h[1] || 0)), dist = Math.max(...hits.map(h => h[2] || 0));
   if (exit) more.exit = exit;
   if (dist) more.dist = dist;
   append_('Updates', [id, p[0], p[1], date, 'numbers', '', JSON.stringify(more), '', '', '', 'Reel', '', stamp_()]);

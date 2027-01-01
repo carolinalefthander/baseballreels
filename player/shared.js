@@ -13,7 +13,7 @@ const day = (s, o = { month: 'short', day: 'numeric' }) => { const [y, m, d] = s
 let TESTS = {}; const setTests = l => TESTS = Object.fromEntries(l.map(t => [t.id, t]));
 const withUnit = (k, v) => `${v}${TESTS[k].unit ? ' ' + TESTS[k].unit : ''}`;
 // The numbers in one update, as words. Anything from our reels is an estimate and says so.
-const numbersIn = u => Object.keys(TESTS).filter(k => u.more[k] != null).map(k => [TESTS[k].name, withUnit(k, u.more[k]) + (u.more.est ? ' est.' : '')]);
+const numbersIn = u => Object.keys(TESTS).filter(k => u.more[k] != null).map(k => [TESTS[k].name, withUnit(k, u.more[k]) + (u.more.sample ? ' (sample)' : u.more.est ? ' est.' : '')]);
 // Videos, photos and voice messages come down in pieces, a few at a time, then play from the phone.
 const PIECE = 4 * 1024 * 1024, got = {};
 function media(u, who, note) {
