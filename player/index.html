@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Your Player Page | Baseball Reel IQ</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="shared.css">
+<style>
+body{background:var(--navy);color:#f4f8fc;color-scheme:dark}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px 6px}header img{height:44px;width:auto}header span{font-size:14px;color:var(--sky);text-align:right}
+#in h1{font-size:46px;margin:9vh 0 6px}#in input{background:#fff;font:400 36px/1 Anton,Impact,sans-serif;letter-spacing:.14em;min-height:66px;border:0}.err{color:#ffd23f}
+#app h1{font-size:clamp(64px,20vw,112px);overflow-wrap:anywhere}h2{font-size:33px;margin:38px 0 12px}.meta{color:var(--sky);font-weight:600;margin:4px 0 0}
+.by{display:flex;gap:12px;align-items:center;font-weight:600;margin-bottom:14px}.by img{width:56px;height:56px;object-fit:cover}.by small{display:block;font-weight:400;color:var(--sky);font-size:14px}
+.day{display:grid;gap:16px}.say{font-size:20px;line-height:1.45}.day h3{font-size:22px;margin-bottom:2px;color:var(--teal)}.keep{text-decoration:underline;text-underline-offset:4px;padding:0;justify-self:start}
+.row{display:grid;grid-template-columns:1fr 56px 56px 62px;gap:8px;align-items:center;width:100%;text-align:center;padding:10px 14px;border-top:1px solid var(--rule);background:var(--panel)}.row>:first-child{text-align:left;line-height:1.25}.row b{font:400 27px/1.2 Anton,Impact,sans-serif}.row small{display:block;font-weight:400;color:var(--sky)}.row.h{border:0;font-size:14px;font-weight:600;color:var(--sky)}
+button.row[aria-pressed=true]{background:#1d3a6e}.up{color:#4fe08a}.same{color:#ffd23f}.down{color:#ff8a5c}#chart{display:block;width:100%;height:210px;background:#1d3a6e}
+.home{background:#f4f8fc;color:var(--navy);margin-top:38px;padding:26px 0 22px}.home h2{margin:0 0 8px}.home .d{border-top:2px solid var(--navy);padding:14px 0}.home h3{font-size:24px}.home strong{display:block;margin-top:6px;color:var(--deep)}
+.tn{display:grid;grid-template-columns:1fr 1fr;gap:4px}.tn.wide{grid-template-columns:1fr}.tn p{font-weight:700;padding-bottom:6px}
+details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}summary{cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}summary span{font-weight:400;color:var(--sky);font-size:15px;text-align:right}details .day{padding-bottom:20px}
+footer{padding:34px 0 48px;font-size:15px;color:var(--sky)}footer button{text-decoration:underline;text-underline-offset:4px;padding:0;font-weight:400}
+</style></head><body>
+<div class="in"><header><img src="logo.png" alt="Baseball Reel IQ" width="118" height="44"><span>Hitting with<br><b>Jamie Hemingway</b></span></header></div>
+<div class="in" id="in"><form id="f"><h1>Your Player Page</h1><label for="pw">Password</label><input id="pw" inputmode="numeric" autocomplete="off" maxlength="8"><p class="err" id="err" role="alert"></p><div class="stack"><button class="go t" id="enter">Open</button></div></form></div>
+<main id="app" hidden></main>
+<script src="shared.js"></script>
+<script>
+{
+let key=location.hash.slice(1),password='',D,test='';const K=()=>'brq-player-'+key;
+lookup=id=>D?.updates.find(u=>u.id==id);asWho=()=>({key,password});
+const its=n=>n+(/s$/i.test(n)?"'":"'s"),long={month:'long',day:'numeric'};
+const item=u=>u.kind=='reel'?`<p><b>${esc(u.text)}</b></p>${slot(u)}${[['What\'s Working',u.more?.good],['What to Work On',u.more?.work]].filter(x=>x[1]).map(([t,x])=>`<div><h3>${t}</h3><p class="text say">${esc(x)}</p></div>`).join('')}<button class="keep" data-keep="${esc(u.id)}" hidden>Save or Share the Video</button>`
+ :u.kind=='numbers'?`<p>${Object.entries(u.more).map(([k,x])=>`${TESTS[k][0]}: <b>${esc(x)}</b> ${TESTS[k][1]}`).join('<br>')}</p>`:u.kind=='drill'?`<p>Drill: <b>${esc(u.more.name)}</b></p>`:`${u.file?slot(u):''}${u.text?`<p class="text say">${esc(u.text)}</p>`:''}`;
+const ORDER={voice:0,reel:1,video:2,photo:3,note:4,numbers:5,drill:6},label=us=>us.some(u=>u.kind=='reel')?(us.some(u=>u.kind=='reel'&&u.more?.work)?'Video Review':'Highlight Reel'):[['voice','Voice Message'],['video','Video'],['photo','Photo'],['note','Note'],['numbers','Numbers'],['drill','Drill']].filter(([k])=>us.some(u=>u.kind==k)).map(x=>x[1]).slice(0,2).join(', ');
+function draw(){const all=D.updates.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),days=[...new Set(all.map(u=>u.date))].reverse(),on=d=>all.filter(u=>u.date==d).sort((a,b)=>ORDER[a.kind]-ORDER[b.kind]),n=D.name;
+ // The newest day with something to watch, hear or read goes on top. Numbers and drills have their own sections.
+ const top=days.find(d=>on(d).some(u=>u.kind!='numbers'&&u.kind!='drill')),main=top?on(top).filter(u=>u.kind!='numbers'&&u.kind!='drill'):[];
+ const dd=days.find(d=>on(d).some(u=>u.kind=='drill'||u.more?.drill)),drills=dd?on(dd).filter(u=>u.kind=='drill'||u.more?.drill).map(u=>u.kind=='drill'?u.more:{name:'',how:u.more.drill}).filter((x,i,l)=>l.findIndex(y=>y.name+y.how==x.name+x.how)==i):[];
+ const clips=all.filter(u=>u.kind=='video'),tn=clips.length>1&&clips[0].date!=clips[clips.length-1].date?[clips[0],clips[clips.length-1]]:null;
+ const rows=Object.keys(TESTS).map(k=>({k,t:TESTS[k],pts:Object.entries(Object.fromEntries(all.filter(u=>u.kind=='numbers'&&u.more[k]!=null).map(u=>[u.date,u.more[k]]))).sort()})).filter(r=>r.pts.length);if(!rows.some(r=>r.k==test))test=rows[0]?.k;
+ const old=days.filter(d=>d!=top),web=all.some(u=>u.kind=='reel');
+ $('in').hidden=true;const a=$('app');a.hidden=false;
+ a.innerHTML=`<div class="in"><h1>${esc(n)}</h1><p class="meta">${days[0]?'Updated '+day(days[0],long):'Your first update is on the way.'}</p>
+${main.length?`<h2>Latest from Jamie</h2><div class="by"><img src="jamie.jpg" alt=""><span>${label(main)}<small>${day(top,{weekday:'long',...long})}</small></span></div><div class="day">${main.map(item).join('')}</div>`:''}</div>
+${drills.length?`<section class="home"><div class="in"><h2>Work on at Home</h2>${drills.map(x=>`<div class="d">${x.name?`<h3>${esc(x.name)}</h3>`:''}<p class="text">${esc(x.how)}</p>${x.much?`<strong>${esc(x.much)}</strong>`:''}</div>`).join('')}</div></section>`:''}
+${rows.length?`<div class="in"><h2>The Numbers</h2><div class="row h"><span>Tap for Chart</span><span>First</span><span>Now</span><span>Change</span></div>${rows.map(r=>{const x=r.pts[0][1],y=r.pts[r.pts.length-1][1],d=Math.round((y-x)*10)/10,one=r.pts.length<2;return`<button class="row" data-t="${r.k}" aria-pressed="${r.k==test}"><span>${r.t[0]}<small>${r.t[1]}</small></span><b>${esc(x)}</b><b>${one?'':esc(y)}</b><b class="${d>0?'up':d<0?'down':'same'}">${one?'':d>0?'+'+d:d<0?'\u2212'+-d:'Same'}</b></button>`}).join('')}<svg id="chart" role="img"></svg></div>`:''}
+${tn?`<div class="in"><h2>Then and Now</h2><div class="tn" id="tn">${tn.map(u=>`<div><p>${day(u.date)}</p>${slot(u)}</div>`).join('')}</div></div>`:''}
+${old.length?`<div class="in"><h2>Earlier</h2>${old.map(d=>`<details data-d="${d}"><summary>${day(d,long)}<span>${label(on(d))}</span></summary><div class="day"></div></details>`).join('')}</div>`:''}
+<div class="in"><h2>${web?'Ready for Another Review?':"Can't Make It In?"}</h2><p>Send Jamie a clip from home or a game. The review lands right here on ${esc(its(n))} page.</p><div class="stack"><a class="go t" href="https://baseballreeliq.com/" rel="noopener">Send Jamie a Clip</a></div>
+<footer>This page is private to ${esc(its(n))} family. Progress by Baseball Reel IQ.<br><button id="out">Sign Out</button></footer></div>`;
+ a.querySelectorAll('details').forEach(x=>x.ontoggle=()=>{const b=x.querySelector('.day');if(x.open&&!b.firstChild){b.innerHTML=on(x.dataset.d).map(item).join('');hook(b)}});
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{test=b.dataset.t;a.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x==b));chart(rows)});
+ $('out').onclick=()=>{put(K());location.reload()};hook(a);chart(rows);onresize=()=>chart(rows);
+ const w=$('tn');if(w)w.querySelectorAll('.media').forEach(m=>m.addEventListener('ready',()=>{const x=m.firstElementChild;if(x.tagName=='VIDEO')x.addEventListener('loadedmetadata',()=>{if(x.videoWidth>x.videoHeight)w.classList.add('wide')})}))}
+function hook(root){root.querySelectorAll('[data-keep]').forEach(b=>{const m=b.parentNode.querySelector(`[data-media="${b.dataset.keep}"]`);m.addEventListener('ready',()=>b.hidden=false);b.onclick=async()=>{const x=await got[b.dataset.keep],f=new File([x.blob],`${D.name} - Baseball Reel IQ.mp4`,{type:'video/mp4'});
+  if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}const l=document.createElement('a');l.href=x.url;l.download=f.name;l.click()}});watch(root)}
+function chart(rows){const s=$('chart'),r=rows.find(x=>x.k==test);if(!s||!r)return;const W=s.clientWidth||340,H=210,v=r.pts.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),ms=r.pts.map(p=>Date.parse(p[0])),a=ms[0],b=ms[ms.length-1]-a||1,X=i=>v.length<2?W/2:38+(W-76)*(ms[i]-a)/b,Y=x=>hi==lo?H/2+8:150-90*(x-lo)/(hi-lo),end=v.length-1;let lx=-99,ld=-99;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('aria-label',`${r.t[0]}: `+r.pts.map(p=>`${day(p[0])} ${p[1]}`).join(', '));
+ s.innerHTML=`<polyline points="${v.map((p,i)=>X(i)+','+Y(p)).join(' ')}" fill="none" stroke="#06e9d2" stroke-width="4" stroke-linejoin="round"/>`+v.map((p,i)=>{const x=X(i),y=Y(p),n=i==end||(x-lx>44&&X(end)-x>44),d=i==end||(x-ld>56&&X(end)-x>56);if(n)lx=x;if(d)ld=x;return`<circle cx="${x}" cy="${y}" r="6" fill="#06e9d2"/>${n?`<text x="${x}" y="${y-15}" text-anchor="middle" fill="#fff" font-family="Anton,Impact,sans-serif" font-size="24">${p}</text>`:''}${d?`<text x="${x}" y="${H-16}" text-anchor="middle" fill="#c3d6ec" font-size="14" font-weight="600">${day(r.pts[i][0])}</text>`:''}`}).join('')}
+async function open(quiet){$('enter').disabled=true;$('err').textContent='Opening...';try{D=await call({key,password,action:'open'});put(K(),password);$('err').textContent='';draw()}catch(e){if(e.code=='password')put(K());$('err').textContent=e.code=='password'?(quiet?'':"That didn't match. Check the password and the link Jamie sent you."):say(e)}$('enter').disabled=false}
+$('f').onsubmit=e=>{e.preventDefault();password=$('pw').value.trim();if(password)open()};
+onhashchange=()=>location.reload();
+if(!/^[a-f0-9]{32}$/.test(key)){$('f').innerHTML='<h1>Your Player Page</h1><p>Use the private link Jamie texted or emailed you. This page needs the whole link to open.</p>'}
+else if(password=get(K())||''){$('pw').value=password;open(true)}
+}
+</script></body></html>
