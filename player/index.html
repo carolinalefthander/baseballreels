@@ -76,9 +76,11 @@ function plot(c,r,W,H,s,p){
  let lx=-1e9,ld=-1e9;pts.forEach((q,i)=>{const x=X(i),y=Y(q.v),last=i==end,far=(l,g)=>x-l>g*s&&X(end)-x>g*s;c.beginPath();c.arc(x,y,7*s,0,7);c.fillStyle=q.kind?'#1d3a6e':'#06e9d2';c.fill();c.lineWidth=3*s;c.strokeStyle=tint(q);c.stroke();
   if(last||far(lx,48)){lx=x;big(x,num(q.v)+(q.est?'*':''),y-17*s)}if(last||far(ld,62)){ld=x;small(x,day(q.d),H-16*s)}});c.restore();
  if(!span)small(W/2,r.now.est?'Your first number. The next one starts the line.':'First one in. The next one starts the line.',H-38*s,13)}
+// What the ball did, when a reel says so
+const hit=(p,k)=>{const at={exit:1,dist:2}[k];return p.est&&at&&D.updates.filter(u=>u.kind=='numbers'&&u.date==p.d&&u.more.hits).flatMap(u=>u.more.hits).find(h=>h[at]==p.v)?.[0]};
 // Every number for the one that's picked, newest first
-function every(rows){const r=rows.find(x=>x.k==test),at={exit:1,dist:2}[test],hit=p=>p.est&&at&&D.updates.filter(u=>u.kind=='numbers'&&u.date==p.d&&u.more.hits).flatMap(u=>u.more.hits).find(h=>h[at]==p.v)?.[0];
- $('every').innerHTML=r&&r.pts.length>1?`<h3>Every ${esc(r.t.name)} Number</h3>${[...r.pts].reverse().map(p=>`<div class="ev"><span>${day(p.d)}<small>${esc([hit(p),p.kind==2&&'Practice',tag(p)].filter(Boolean).join(', '))}</small></span><b>${num(p.v)}</b></div>`).join('')}`:''}
+function every(rows){const r=rows.find(x=>x.k==test);
+ $('every').innerHTML=r&&r.pts.length>1?`<h3>Every ${esc(r.t.name)} Number</h3>${[...r.pts].reverse().map(p=>`<div class="ev"><span>${day(p.d)}<small>${esc([hit(p,r.k),p.kind==2&&'Practice',tag(p)].filter(Boolean).join(', '))}</small></span><b>${num(p.v)}</b></div>`).join('')}`:''}
 let run=0;
 function chart(rows,play){const el=$('chart'),r=rows.find(x=>x.k==test);if(!el||!r)return;const W=el.clientWidth,H=230,z=Math.min(3,devicePixelRatio||1);el.width=W*z;el.height=H*z;const c=el.getContext('2d'),me=++run,t0=performance.now(),dur=play&&!matchMedia('(prefers-reduced-motion:reduce)').matches?900:0;
  el.setAttribute('aria-label',`${r.t.name}: `+(r.hits.length?r.hits.map(h=>`${h.n} ${h.v}`):r.pts.map(p=>`${day(p.d)} ${p.v}${p.est?' estimated':''}`)).join(', '));
@@ -90,20 +92,18 @@ async function card(rs){await Promise.all([document.fonts.load('40px Anton'),doc
  const[logo,jamie,me]=await Promise.all([pic('logo.png'),pic('../jamie-card.jpg'),photo?pic(photo):null]),el=document.createElement('canvas');el.width=1080;el.height=1350;const c=el.getContext('2d');
  const text=(t,x,y,px,f='#fff',w=0,font='Anton,Impact,sans-serif',b='')=>{for(c.font=`${b}${px}px ${font}`;w&&c.measureText(t).width>w&&px>20;)c.font=`${b}${px-=2}px ${font}`;c.fillStyle=f;c.fillText(t,x,y);return c.measureText(t).width},plain=(t,x,y,px,f='#c3d6ec',w=0)=>text(t,x,y,px,f,w,'Inter,Arial,sans-serif','600 ');
  const tilt=(x,y,w,a)=>{const h=w*jamie.height/jamie.width;c.save();c.translate(x+w/2,y+h/2);c.rotate(a);c.drawImage(jamie,-w/2,-h/2,w,h);c.restore()};
- c.fillStyle='#0b1730';c.fillRect(0,0,1080,1350);const[one,last]=names();
- if(me){cover(c,me,0,0,520,650);c.drawImage(logo,570,48,226,84);if(last){text(one,566,232,84,'#fff',470);text(last,566,342,112,'#fff',470)}else text(one,566,300,150,'#fff',470);if(D.team)plain(D.team,568,386,30,'#06e9d2',460);tilt(576,408,170,-.05);plain('Hitting with',786,478,27);text('Jamie',786,540,52);text('Hemingway',786,602,52,'#fff',240);plain('Former pro',786,642,27)}
- else{c.drawImage(logo,60,48,226,84);if(last){text(one,56,256,110,'#fff',590);text(last,56,396,140,'#fff',590)}else text(one,56,330,190,'#fff',590);if(D.team)plain(D.team,60,446,34,'#06e9d2',590);plain('Hitting with',60,518,30);text('Jamie Hemingway',60,584,60,'#fff',580);plain('Former pro',60,630,30);tilt(706,96,316,.05)}
- if(rs.length<2){let r=rs[0];if(!all_)r={...r,pts:r.one?[r.now]:[r.first,r.now]};text(r.t.name,60,742,52,'#06e9d2',600);const v=num(r.now.v);let x=60+text(v,60,900,138);x+=14;x+=plain(r.t.unit+(r.now.kind==3?' sample':r.now.est?' est.':''),x,900,42,'#fff');
- if(!r.one){c.textAlign='right';text(r.d?chg(r)+(r.t.unit&&!/^of/.test(r.t.unit)?' '+r.t.unit:''):'Same',1020,842,84,ROW[r.tone],1020-x-40);plain('since '+day(r.first.d,long),1020,896,30);c.textAlign='left'}
- else if(r.hits.length>1){c.textAlign='right';plain('Best of '+r.hits.length+' hits on the reel',1020,896,30);c.textAlign='left'}
- c.save();c.translate(60,930);c.fillStyle='#1d3a6e';c.fillRect(0,0,960,310);plot(c,r,960,310,1.55,1);c.restore();c.textAlign='left';
- plain('baseballreeliq.com',60,1302,32,'#fff');if(r.now.kind==3){c.textAlign='right';plain('Sample numbers',1020,1302,26)}else if(r.pts.some(p=>p.est)){c.textAlign='right';plain((r.hits.length>1||r.now.est?'':'* ')+'Estimated from video',1020,1302,26)}}
- else{const H=Math.min(190,560/rs.length),top=690+(560-H*rs.length)/2,k=Math.min(1,H/130),cols=all_?Math.max(...rs.map(r=>Math.min(6,r.main.length))):3;rs.forEach((r,i)=>{const y=top+H*i,m=y+H/2;c.fillStyle='#1d3a6e';c.fillRect(60,y+5,960,H-10);
-  // Every row uses the same columns, and the newest number is always in the same one.
-  const q=all_?(r.main.length>6?[r.main[0],...r.main.slice(-5)]:r.main):r.one?[r.now]:[r.first,r.now],w=660/cols;text(r.t.name,88,m+2*k,42*k,'#06e9d2',230);plain(under(r),88,m+38*k,25*k,'#c3d6ec',230);
-  c.textAlign='center';q.forEach((v,j)=>{const x=340+w*(j+cols-q.length-(all_?0:1)+.5),end=j==q.length-1;text(num(v.v),x,m+10*k,58*k,end&&all_&&!r.one?ROW[r.tone]:'#fff',w-8);plain(day(v.d),x,m+44*k,23*k,'#c3d6ec',w-6)});
-  if(!all_&&!r.one){const x=340+w*(cols-.5);text(chg(r),x,m+10*k,58*k,ROW[r.tone],w-8);plain('Change',x,m+44*k,23*k)}c.textAlign='left'});
-  plain('baseballreeliq.com',60,1302,32,'#fff');const sam=rs.some(r=>r.now.kind==3),est=rs.some(r=>r.now.est);if(sam||est){c.textAlign='right';plain(sam?'Some are sample numbers':'est. = estimated from video',1020,1302,26);c.textAlign='left'}}
+ const box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},right=f=>{c.textAlign='right';f();c.textAlign='left'};box(0,0,1080,1350,'#0b1730');const[one,last]=names();
+ // Same look as the page: name on top, then the table, the graph and the dated list.
+ c.drawImage(logo,60,38,194,72);right(()=>{plain('Hitting with',1020,66,26);text('Jamie Hemingway',1020,106,34)});
+ const nx=me?332:60,nw=me?448:720;if(me)cover(c,me,60,138,244,290);tilt(826,142,184,.05);const big=last?108:150,ny=D.team?0:22;if(last){text(one,nx,236+ny,big,'#fff',nw);text(last,nx,356+ny,big,'#fff',nw)}else text(one,nx,320+ny,big,'#fff',nw);if(D.team)plain(D.team,nx+2,412,32,'#06e9d2',nw);
+ const r=rs.find(x=>x.k==test)||rs[0],n=rs.length,rh=n>4?68:84,X0=60,W=960,cx=[570,742,920];let y=458;
+ box(X0,y,W,48,'#13274c');plain('The Numbers',88,y+34,26);c.textAlign='center';['First','Now','Change'].forEach((t,i)=>plain(t,cx[i],y+34,26));c.textAlign='left';y+=48;
+ rs.forEach(q=>{box(X0,y,W,rh,q==r&&n>1?'#1d3a6e':'#13274c');box(X0,y,W,2,'#2b4472');const m=y+rh/2;plain(q.t.name,88,m,30,'#fff',380);plain(under(q),88,m+29,24,'#c3d6ec',380);c.textAlign='center';if(!q.one)text(num(q.first.v),cx[0],m+18,50);text(num(q.now.v),cx[1],m+18,50);if(!q.one)text(chg(q),cx[2],m+18,50,ROW[q.tone]);c.textAlign='left';y+=rh});
+ // What's left is shared by the graph and the list. The list gets as many dates as fit, newest first.
+ const left=1290-y,all=all_&&r.pts.length>1?[...r.pts].reverse():[],most=Math.max(0,Math.floor((left-200-62)/50)),list=all.slice(0,most),lh=list.length?Math.min(64,Math.max(50,(left-420-62)/list.length)):0,gh=Math.min(560,left-(list.length?62+lh*list.length:0));
+ c.save();c.translate(X0,y);box(0,0,W,gh,'#1d3a6e');c.beginPath();c.rect(0,0,W,gh);c.clip();plot(c,all_?r:{...r,pts:r.one?[r.now]:[r.first,r.now]},W,gh,Math.min(1.7,gh/180),1);c.restore();y+=gh;
+ if(list.length){text((list.length<all.length?'Latest ':'Every ')+r.t.name+(list.length<all.length?' Numbers':' Number'),60,y+50,36,'#fff',960);y+=62;list.forEach(q=>{box(X0,y,W,2,'#2b4472');const m=y+lh/2+12,w=plain(day(q.d),60,m,30,'#fff');plain([hit(q,r.k),q.kind==2&&'Practice',tag(q)].filter(Boolean).join(', '),60+w+18,m,26);right(()=>text(num(q.v),1020,m+1,Math.min(42,lh-15)));y+=lh})}
+ plain('baseballreeliq.com',60,1326,30,'#fff');const sam=rs.some(q=>q.now.kind==3),est=rs.some(q=>q.now.est);if(sam||est)right(()=>plain(sam?(est?'est. = from video, sample = made up':'sample = made up'):'est. = estimated from video',1020,1326,24));
  return new Promise(y=>el.toBlob(y,'image/png'))}
 let made=null,picked=[],turn=0,all_=true;
 // The player picks which numbers go on the picture, and whether it shows every date or only first and now. It starts with the one on the graph.
