@@ -9,7 +9,11 @@ async function call(req, tries = 3) { for (let i = 1; ; i++) { try { const r = a
 const SAY = { wait: 'Too many wrong tries. Wait 15 minutes and try again.', signal: "Couldn't connect. Check your signal and try again.", busy: 'Busy right now. Try again in a minute.', big: 'That video is too long. Trim it in Photos first, then add it.', upload: "That file didn't go through. Try it again.", file: "This file couldn't be opened." };
 const say = e => SAY[e?.code] || 'Something went wrong. Try again.';
 const day = (s, o = { month: 'short', day: 'numeric' }) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', o); };
-const TESTS = { exit: ['Exit Velo', 'mph', 15, 125], bat: ['Bat Speed', 'mph', 15, 100], line: ['Line Drives', 'of 10', 0, 10], throwing: ['Throwing Velo', 'mph', 15, 105] };
+// What Jamie measures: key -> { name, unit, lo, hi, low (true when lower is better), on }. Comes from the script.
+let TESTS = {}; const setTests = l => TESTS = Object.fromEntries(l.map(t => [t.id, t]));
+const withUnit = (k, v) => `${v}${TESTS[k].unit ? ' ' + TESTS[k].unit : ''}`;
+// The numbers in one update, as words. Anything from our reels is an estimate and says so.
+const numbersIn = u => Object.keys(TESTS).filter(k => u.more[k] != null).map(k => [TESTS[k].name, withUnit(k, u.more[k]) + (u.more.est ? ' est.' : '')]);
 // Videos, photos and voice messages come down in pieces, a few at a time, then play from the phone.
 const PIECE = 4 * 1024 * 1024, got = {};
 function media(u, who, note) {
