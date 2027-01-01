@@ -3,7 +3,7 @@
 // It writes to its own sheet and to files it made itself. It can read the order folders, so finished
 // reels from the website land on the player's page, but it never changes them and never sends email.
 const HEAD = {
-  Players: ['Player ID', 'Player', 'Private key', 'Password', 'Active (yes or no)', 'Comes from', 'Parent email', 'Combined into', 'Added', 'Photo'],
+  Players: ['Player ID', 'Player', 'Private key', 'Password', 'Active (yes or no)', 'Comes from', 'Parent email', 'Combined into', 'Added', 'Photo', 'Hometown', 'State', 'Team', 'Bats (R or L)'],
   Updates: ['Update ID', 'Player ID', 'Player', 'Date', 'Kind', 'Text', 'Details', 'File ID', 'File type', 'File size', 'From', 'Removed (yes or blank)', 'Saved'],
   Orders: ['Order ID', 'Order', 'Player ID', 'Parent email', 'First name', 'Hitting', 'Reel added', 'Seen'],
   Coaches: ['Coach', 'Password', 'Active (yes or no)'],
@@ -13,6 +13,9 @@ const SITE = 'https://baseballreeliq.com/player/#';
 // Folders the order script uses, on info@.
 const IN_PROGRESS = '1a1s3jVeRgpcp6gGl4rRXzan00ri1GKWg', COACH_CLIPS = '1_oU9-m2suikh3t0AoTECTT6cVQbljkB3';
 const CONTACTS = '1n7E4YAIS-k_stHiPHJD93l5oD8_bemuR', PARENT_EMAILS = '15WGiHJaTMRK32dCQE8HdhZZKxyJ5090C';
+// Videos that show a drill. The file name is the drill's name, and every page with that drill shows it.
+// "High Tee - Left.mp4" is the same drill for players who bat left.
+const DRILL_VIDEOS = '1GwHJAKN1NcAj42OlOXZw58y8RRkI2Z7e';
 // What the pages start with, and the numbers that make sense for each. Jamie adds and removes measurements from the coach page.
 const FIRST = [['exit', 'Exit Velo', 'mph'], ['dist', 'Distance', 'ft'], ['bat', 'Bat Speed', 'mph'], ['line', 'Line Drives', 'of 10'], ['throwing', 'Throwing Velo', 'mph']];
 const RANGE = { exit: [15, 125], dist: [1, 500], bat: [15, 100], line: [0, 10], throwing: [15, 105] };
@@ -72,7 +75,7 @@ const on_ = p => /^y/i.test(p[4]) && !p[7];
 // ---------- Jamie's side ----------
 function everything_(coach) {
   const players = rows_('Players').filter(on_), ids = players.map(p => p[0]);
-  return { coach, today: today_(), tests: tests_(), rush: rush_().on, players: players.map(p => ({ id: p[0], name: p[1], link: SITE + p[2], password: p[3], from: p[5], site: !!p[6] || p[5] === 'Website' })),
+  return { coach, today: today_(), tests: tests_(), rush: rush_().on, players: players.map(p => ({ id: p[0], name: p[1], about: [[p[10], p[11]].filter(Boolean).join(', '), p[12]].filter(Boolean).join(' · '), link: SITE + p[2], password: p[3], from: p[5], site: !!p[6] || p[5] === 'Website' })),
     updates: live_().filter(u => ids.includes(u[1])).map(update_) };
 }
 function newPlayer_(name, from, email, id) {
@@ -219,13 +222,41 @@ function family_(req) {
   const p = row[7] ? players.find(x => x[0] === row[7] && on_(x)) : row;
   if (!p) return { error: 'password' };
   const mine = live_().filter(u => u[1] === p[0]);
-  if (req.action === 'media') return media_(req, mine);
+  if (req.action === 'media') return media_(req, String(req.id).startsWith('drill-') ? drillVideos_().map(v => [v.id, '', '', '', '', '', '', v.file, v.type, v.size]) : mine);
   if (req.action === 'seePhoto') return p[9] ? { data: Utilities.base64Encode(UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + p[9] + '?alt=media', { headers: auth_() }).getContent()) } : { error: 'bad' };
   if (req.action === 'photo') return photo_(req, p);
+  if (req.action === 'about') return about_(req, p);
   if (req.action !== 'open') return { error: 'bad' };
-  return { name: p[1].split(' ')[0], photo: p[9].slice(-8), tests: tests_().filter(t => t.on), updates: mine.map(update_) };
+  const shown = mine.map(update_), videos = drillVideos_();
+  shown.forEach(u => {
+    const name = u.kind === 'drill' ? plain_(u.more.name) : u.more && u.more.drill ? plain_(u.more.drill) : '';
+    const v = name && videos.filter(x => u.kind === 'drill' ? x.name === name : name.startsWith(x.name)).sort((a, b) => b.name.length - a.name.length || (b.left === (p[13] === 'L')) - (a.left === (p[13] === 'L')))[0];
+    if (v) u.clip = { id: v.id, type: v.type, size: v.size };
+  });
+  return { name: p[1].split(' ')[0], full: p[1], town: p[10], state: p[11], team: p[12], bats: p[13], photo: p[9].slice(-8), tests: tests_().filter(t => t.on), updates: shown };
 }
-// The one thing a family can change: their player's photo. The page shrinks it to a small JPEG first. Empty data takes it off.
+function drillVideos_() {
+  const cache = CacheService.getScriptCache(), known = cache.get('drills');
+  if (known) return JSON.parse(known);
+  let all = [];
+  try {
+    all = Drive.Files.list({ q: "'" + DRILL_VIDEOS + "' in parents and trashed = false", orderBy: 'modifiedTime desc', fields: 'files(id, name, mimeType, size)', pageSize: 200 }).files
+      .filter(f => /^video\//.test(f.mimeType)).map(f => { const whole = f.name.replace(/\.\w+$/, ''), name = plain_(whole.replace(/ - left$/i, '')), left = / - left$/i.test(whole); return { id: 'drill-' + name + (left ? '-left' : ''), name, left, file: f.id, type: f.mimeType, size: Number(f.size) }; })
+      .filter((v, i, l) => v.name && l.findIndex(x => x.id === v.id) === i);
+  } catch (err) { console.error('Drill videos: ' + err); } // the page still opens without them
+  cache.put('drills', JSON.stringify(all), 600);
+  return all;
+}
+// A family can change two things. First: hometown, state, team and which side they bat from.
+function about_(req, p) {
+  const cache = CacheService.getScriptCache(), slot = 'about' + p[0], n = Number(cache.get(slot) || 0);
+  const town = clean_(req.town, 40), state = clean_(req.state, 2).toUpperCase(), team = clean_(req.team, 40), bats = ['R', 'L'].includes(req.bats) ? req.bats : '';
+  if (state && !/^[A-Z]{2}$/.test(state)) return { error: 'bad' };
+  if (n >= 30) return { error: 'wait' };
+  cache.put(slot, String(n + 1), 21600);
+  return locked_(() => { const i = rows_('Players').findIndex(x => x[0] === p[0]); put_('Players', i, 11, town); put_('Players', i, 12, state); put_('Players', i, 13, team); put_('Players', i, 14, bats); SpreadsheetApp.flush(); return family_(Object.assign({}, req, { action: 'open' })); });
+}
+// Second: their player's photo. The page shrinks it to a small JPEG first. Empty data takes it off.
 function photo_(req, p) {
   const cache = CacheService.getScriptCache(), slot = 'pic' + p[0], n = Number(cache.get(slot) || 0);
   if (typeof req.data !== 'string' || req.data.length > 2000000) return { error: 'bad' };
@@ -252,10 +283,6 @@ const list_ = (folder, extra) => {
 const FOLDERS = " and mimeType = 'application/vnd.google-apps.folder'";
 const read_ = id => UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media', { headers: auth_() }).getContentText('UTF-8');
 const answer_ = (text, question) => ((text.replace(/\r/g, '').split('\n\n').find(b => b.split('\n')[0] === question) || '').split('\n').slice(1).join(' ')).trim();
-function shortName_(full) {
-  const test = /^test\b/i.test(full), w = full.replace(/^test\b\s*/i, '').trim().split(/\s+/).filter(Boolean);
-  return ((w[0] || 'Player') + (w.length > 1 ? ' ' + w[w.length - 1][0].toUpperCase() + '.' : '')).slice(0, 28) + (test ? ' (Test)' : '');
-}
 function checkOrders() {
   const out = locked_(() => { newOrders_(); finishedReels_(); return {}; });
   if (out.error) console.log('Busy, will try again in 10 minutes.');
@@ -274,7 +301,7 @@ function newOrders_() {
       const hitting = bought === 'Reel + Swing Check' || bought === 'Rush Swing Check' || side === 'Hitting';
       contacts = contacts || list_(CONTACTS);
       const c = contacts.find(x => x.name === f.id + '.txt'), email = c ? ((read_(c.id).match(/^EMAIL: (.*)$/m) || [])[1] || '').trim().toLowerCase() : '';
-      const name = shortName_(full), first = plain_(name.split(' ')[0]);
+      const name = clean_(full.replace(/\s+/g, ' '), 30), first = plain_(name.split(' ')[0]);
       let p = email && rows_('Players').find(x => x[6] === email && !x[7] && plain_(x[1].split(' ')[0]) === first);
       if (!p && hitting) p = newPlayer_(name, 'Website', email);
       append_('Orders', [f.id, f.name, p ? p[0] : '', email, first, hitting ? 'yes' : '', '', stamp_()]);
@@ -363,6 +390,8 @@ function upgrade() {
   const ps = tab_('Players');
   ps.getRange(1, 10, 1000, 1).setNumberFormat('@');
   ps.getRange(1, 10).setValue('Photo').setBackground('#0b1730').setFontColor('#f4f8fc').setFontWeight('bold');
+  ps.getRange(1, 11, 1000, 4).setNumberFormat('@');
+  ps.getRange(1, 11, 1, 4).setValues([HEAD.Players.slice(10)]).setBackground('#0b1730').setFontColor('#f4f8fc').setFontWeight('bold');
   rows_('Players').forEach((p, i) => { if (/\(Test\)$/.test(p[1]) && on_(p)) { put_('Players', i, 5, 'no'); console.log(p[1] + ' taken off'); } });
   const file = Drive.Files.list({ q: "name = 'reel numbers.json' and trashed = false", fields: 'files(id)' }).files[0], past = file ? JSON.parse(read_(file.id)) : {};
   rows_('Players').filter(p => past[p[1]] && on_(p)).forEach(p => { addHits_(p, 'hits' + p[0].toLowerCase(), past[p[1]].date, past[p[1]].hits); console.log(p[1] + ' numbers in'); });

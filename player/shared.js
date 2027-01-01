@@ -30,7 +30,7 @@ async function show(box) {
   const u = lookup(box.dataset.media); if (!u) return; const word = u.kind == 'voice' ? 'voice message' : u.kind == 'photo' ? 'photo' : 'video';
   box.textContent = `Loading the ${word}...`;
   try { const m = await media(u, asWho(), p => { if (!box.firstElementChild) box.textContent = `Loading the ${word}... ${p}%`; }); if (!box.isConnected) return;
-    box.innerHTML = u.kind == 'voice' ? `<audio controls src="${m.url}"></audio>` : u.kind == 'photo' ? `<img src="${m.url}" alt="Photo from Jamie">` : `<video controls playsinline preload="metadata" src="${m.url}#t=0.1"></video>`;
+    box.innerHTML = u.kind == 'voice' ? `<audio controls src="${m.url}"></audio>` : u.kind == 'photo' ? `<img src="${m.url}" alt="Photo from Jamie">` : `<video ${u.loop ? 'loop muted autoplay ' : ''}controls playsinline preload="metadata" src="${m.url}#t=0.1"></video>`;
     const el = box.firstElementChild; el.onerror = () => { box.innerHTML = '<p>This phone can\'t play this file.</p>'; }; box.dispatchEvent(new Event('ready'));
   } catch (e) { if (!box.isConnected) return; box.innerHTML = `<button>${esc(say(e))} Tap to try again.</button>`; box.firstChild.onclick = () => show(box); }
 }
