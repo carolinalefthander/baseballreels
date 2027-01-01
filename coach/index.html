@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>My Players</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../player/shared.css">
+<style>
+body{background:#fff;color:var(--navy);color-scheme:light}main{padding:22px 0 50px;min-height:100svh}
+h1{font-size:42px}h2{font-size:25px;margin:34px 0 4px}.sub{color:#45546f}.err{color:#b3261e}
+.back{text-decoration:underline;text-underline-offset:4px;padding:0}
+.list{margin-top:16px;border-top:2px solid var(--navy)}.list button{display:flex;width:100%;text-align:left;align-items:center;padding:14px 0;border-bottom:1px solid #c9d2df}.list b{display:block;font:400 26px/1.15 Anton,Impact,sans-serif;color:var(--navy)}.list span{flex:1;font-weight:400;font-size:15px;color:#45546f}.list i{font-style:normal;font-size:26px}
+.big{min-height:112px;font-size:30px}.big svg{width:34px;height:34px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.small .go{min-height:50px;font-size:19px}
+.item{padding:16px 0;border-bottom:1px solid #c9d2df}.item .text{margin:4px 0}.item b{display:block}.item .rm{text-decoration:underline;text-underline-offset:4px;padding:0;font-weight:400;color:#45546f}
+.same{background:var(--teal);padding:16px;margin-top:16px;font-weight:600}.same .two{margin-top:10px}
+.clock{font:400 84px/1 Anton,Impact,sans-serif;text-align:center;padding:34px 0 22px}.rec{background:#b3261e}
+.nums label{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:12px;margin:12px 0}.nums small{display:block;font-weight:400;color:#45546f}.nums input{font:400 30px/1 Anton,Impact,sans-serif;text-align:center}
+.pick{display:grid;border-top:2px solid var(--navy);margin-top:14px}.pick button{text-align:left;padding:14px 0;border-bottom:1px solid #c9d2df;font-weight:400}.pick b{display:block;font-size:18px}
+.prev{margin-top:16px}.prev video,.prev img{display:block;width:100%;max-height:50svh;object-fit:contain;background:#000}.prev audio{width:100%}
+</style></head><body>
+<main><div class="in" id="c"></div></main><input id="file" type="file" accept="video/*,image/*" hidden>
+<script src="../player/shared.js"></script>
+<script>
+{
+// Jamie's own drills, from past reviews. An amount shows only where Jamie gave one.
+const DRILLS=[['Step and Pull Back','Step and pull your hands back at the same time, with no bat. Go slow and feel the stretch. Then do the same move off a tee.',''],['Stride and Load','Stride and load with no swing. Keep your front shoulder closed as long as you can.','15 to 30 a day'],['Split-Hands Tee','Hold the bat with your hands about 3 inches apart. Hit off a tee at 75% effort to the back of the net.',''],['Two-Tee Drill','Put tee 1 at the front middle of the plate, even with your stride foot. Put tee 2 in line toward the pitcher, 6 to 10 inches past it. Hit ball 1 into ball 2.',''],['High Tee','Set the tee right below the chest. Stay tall, with your hands high.',''],['Front-Foot Board','Lay down a board or a line as the target for your front foot. Hit off a tee, then check your foot after every swing.',''],['Inside and Outside Tee','Inside pitch: tee out in front of the plate. Outside pitch: tee near the back of the plate. Move it up and down too.','']];
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg>';
+const K='brq-coach',KIND={voice:'Voice Message',note:'Note',video:'Video',photo:'Photo',numbers:'Numbers',drill:'Drill'};
+let code=get(K)||'',D=null,v='in',pid='',blob=null,bkind='',rid='',rec=null,tick=0,wake=null,words='';
+const P=()=>D.players.find(p=>p.id==pid),of=id=>D.updates.filter(u=>u.player==id).map((u,i)=>[u,i]).sort((a,b)=>a[0].date<b[0].date?1:a[0].date>b[0].date?-1:b[1]-a[1]).map(x=>x[0]);
+const first=p=>p.name.split(' ')[0],its=n=>n+(/s$/i.test(n)?"'":"'s"),uid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+lookup=id=>D?.updates.find(u=>u.id==id);asWho=()=>({code});
+const shown=u=>u.kind=='numbers'?Object.entries(u.more).map(([k,x])=>`${TESTS[k][0]} ${x}`).join(', '):u.kind=='drill'?u.more.name:u.text;
+const sms=p=>'sms:?&body='+encodeURIComponent(`${its(first(p))} page is updated.\n${p.link}\nPassword: ${p.password}\nJamie`);
+const back='<button class="back" data-go="player">Back</button>',err='<p class="err" id="err" role="alert"></p>';
+const views={
+in:()=>`<form id="f"><h1 style="margin-top:12vh">My Players</h1><p class="sub">Jamie's page at Baseball Reel IQ</p><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false">${err}<div class="stack"><button class="go t">Open</button></div></form>`,
+list:()=>`<h1>My Players</h1><div class="list">${[...D.players].map(p=>[p,of(p.id)[0]]).sort((a,b)=>(b[1]?.date||'9')>(a[1]?.date||'9')?1:-1).map(([p,u])=>`<button data-open="${esc(p.id)}"><span><b>${esc(p.name)}</b>${u?'Last update '+day(u.date):p.from=='Website'?'New from the website':'Nothing yet'}</span><i aria-hidden="true">›</i></button>`).join('')||'<p class="sub" style="padding:14px 0">Add your first player below.</p>'}</div><div class="stack"><button class="go" data-go="add">Add a Player</button></div><p style="margin-top:22px"><button class="back" data-do="out">Sign Out</button></p>`,
+add:()=>`<button class="back" data-go="list">Back</button><h1>Add a Player</h1><form id="f"><label for="pn">First Name and Last Initial</label><input id="pn" maxlength="28" autocomplete="off" placeholder="Casey M.">${err}<div class="stack"><button class="go t">Add</button></div></form>`,
+player:()=>{const p=P(),n=first(p),us=of(p.id),tw=D.players.find(x=>x.id!=p.id&&x.site!=p.site&&x.name.toLowerCase()==p.name.toLowerCase()&&get('brq-not-'+[p.id,x.id].sort())==null);return`<button class="back" data-go="list">All Players</button><h1>${esc(p.name)}</h1>
+${tw?`<div class="same">There's another ${esc(p.name)} ${tw.site?'from the website':'in your list'}. Same player?<div class="two"><button class="go" data-do="same" data-id="${esc(tw.id)}">Yes</button><button class="go o" data-do="notsame" data-id="${esc(tw.id)}">No</button></div></div>`:''}
+<div class="stack"><button class="go t big" data-do="rec">${MIC}Record a Message</button><div class="two"><button class="go" data-go="note">Write a Note</button><button class="go" data-do="pick">Video or Photo</button></div><div class="two small"><button class="go o" data-go="numbers">Numbers</button><button class="go o" data-go="drill">Drill</button></div></div>
+<h2>${esc(its(n))} Page</h2><div class="stack small" style="margin-top:8px"><a class="go o" href="${esc(sms(p))}">Text the Family the Link</a><a class="go o" href="${esc(p.link)}" target="_blank">See ${esc(its(n))} Page</a></div><p class="sub" style="margin-top:10px">Password: <b>${esc(p.password)}</b></p>
+${us.map(u=>`<div class="item"><b>${day(u.date)} · ${u.kind=='reel'?'Reel':KIND[u.kind]}</b>${shown(u)?`<p class="text">${esc(shown(u))}</p>`:''}${u.kind=='voice'?slot(u):''}<button class="rm" data-rm="${esc(u.id)}">Remove</button></div>`).join('')||`<p class="sub" style="margin-top:14px">Nothing here yet.</p>`}
+<p style="margin-top:22px"><button class="back" data-do="hide">Remove This Player</button></p>`},
+note:()=>`${back}<h1>Write a Note</h1><form id="f"><label for="nt">For ${esc(first(P()))} and Family</label><textarea id="nt" maxlength="3000">${esc(words)}</textarea>${err}<div class="stack"><button class="go t">Post</button></div></form>`,
+numbers:()=>{const us=of(pid).filter(u=>u.kind=='numbers');return`${back}<h1>Numbers</h1><p class="sub">Fill in only what you measured.</p><form id="f" class="nums">${Object.entries(TESTS).map(([k,t])=>{const l=us.find(u=>u.more[k]!=null);return`<label for="n-${k}"><span>${t[0]} <small>${t[1]}${l?`, last time ${l.more[k]}`:''}</small></span><input id="n-${k}" inputmode="decimal" autocomplete="off" maxlength="5"></label>`}).join('')}${err}<div class="stack"><button class="go t">Post</button></div></form>`},
+drill:()=>`${back}<h1>Drill</h1><p class="sub">Tap one to post it.</p><div class="pick">${DRILLS.map((d,i)=>`<button data-drill="${i}"><b>${d[0]}</b>${d[1]}</button>`).join('')}</div>${err}<form id="f"><h2>Or Write Your Own</h2><label for="dn">Name</label><input id="dn" maxlength="60" autocomplete="off"><label for="dh">How to Do It</label><textarea id="dh" maxlength="600" style="min-height:100px"></textarea><div class="stack"><button class="go t">Post</button></div></form>`,
+rec:()=>`<h1>Recording</h1><p class="sub">Talk to ${esc(first(P()))}.</p><p class="clock" id="clock">0:00</p><div class="stack"><button class="go rec big" data-do="stop">Stop</button></div>`,
+check:()=>`<h1>${bkind=='voice'?'Your Message':bkind=='photo'?'Your Photo':'Your Video'}</h1><div class="prev" id="prev"></div>${bkind=='voice'?'':`<label for="nt">Add a Note (Optional)</label><textarea id="nt" maxlength="3000" style="min-height:90px"></textarea>`}${err}<div class="stack"><button class="go t" data-do="send" id="send">Post</button><button class="go o" data-do="${bkind=='voice'?'rec':'pick'}">${bkind=='voice'?'Record Again':'Choose Another'}</button><button class="go o" data-go="player">Cancel</button></div>`,
+done:()=>`<h1 style="margin-top:8vh">Posted</h1><p class="sub">It's on ${esc(its(first(P())))} page.</p><div class="stack"><a class="go t" href="${esc(sms(P()))}">Text the Family the Link</a><button class="go" data-go="player">Add More</button><button class="go o" data-go="list">All Players</button></div>`};
+function draw(x){if(x)v=x;$('c').innerHTML=views[v]();watch($('c'));if($('f'))$('f').onsubmit=e=>{e.preventDefault();submit()};if(v=='check'){const u=URL.createObjectURL(blob);$('prev').innerHTML=bkind=='voice'?`<audio controls src="${u}"></audio>`:bkind=='photo'?`<img src="${u}" alt="">`:`<video controls playsinline src="${u}#t=0.1"></video>`}scrollTo(0,0)}
+const oops=(t,el)=>{const e=$('err');if(e){e.textContent=t;e.scrollIntoView({block:'nearest'})}if(el)$(el).focus()};
+const busy=on=>$('c').querySelectorAll('button').forEach(b=>b.disabled=on);
+// Runs one save. On trouble the screen stays as it is, so nothing typed is lost.
+async function save(req,next){busy(true);oops('');try{const r=await call({code,...req});D=r;if(r.id&&(req.action=='add'||req.action=='combine'))pid=r.id;draw(next);return true}catch(e){busy(false);if(e.code=='password'){code='';put(K);draw('in')}oops(say(e));return false}}
+const send=(kind,x={})=>{rid||=uid();return save({action:'post',id:rid,player:pid,kind,...x},'done').then(ok=>{if(ok)rid=words=''})};
+async function submit(){
+ if(v=='in'){code=$('pw').value.trim();busy(true);oops('Opening...');try{D=await call({code,action:'open'});put(K,code);draw('list')}catch(e){busy(false);oops(e.code=='password'?"That password didn't work.":say(e),'pw')}return}
+ if(v=='add'){const n=$('pn').value.trim();rid||=uid();return n?save({action:'add',id:rid,name:n},'player').then(ok=>{if(ok)rid=''}):oops('Type a first name.','pn')}
+ if(v=='note'){const t=$('nt').value.trim();return t?send('note',{text:t}):oops('Write something first.','nt')}
+ if(v=='drill'){const n=$('dn').value.trim();return n?send('drill',{more:{name:n,how:$('dh').value.trim(),much:''}}):oops('Give the drill a name.','dn')}
+ if(v=='numbers'){const m={};for(const[k,t]of Object.entries(TESTS)){const s=$('n-'+k).value.trim();if(!s)continue;const x=Number(s);if(!(x>=t[2]&&x<=t[3]))return oops(`Check ${t[0]}. ${s} looks off.`,'n-'+k);m[k]=x}return Object.keys(m).length?send('numbers',{more:m}):oops('Type at least one number.')}}
+// ---------- Voice ----------
+async function record(){let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch{if(v!='player')draw('player');const p=document.createElement('p');p.className='err';p.textContent="Your phone didn't allow the microphone. Allow it for baseballreeliq.com in your browser settings, then try again.";$('c').querySelector('.stack').before(p);return}
+ const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder?.isTypeSupported?.(t)),parts=[];rec=new MediaRecorder(s,type?{mimeType:type,audioBitsPerSecond:64000}:{});const t0=Date.now();
+ rec.ondataavailable=e=>e.data.size&&parts.push(e.data);rec.onstop=()=>{clearInterval(tick);s.getTracks().forEach(t=>t.stop());wake?.release?.();wake=null;blob=new Blob(parts,{type:(rec.mimeType||type||'audio/mp4').split(';')[0]});rec=null;bkind='voice';rid='';blob.size?draw('check'):draw('player')};
+ draw('rec');rec.start(1000);navigator.wakeLock?.request('screen').then(w=>wake=w).catch(()=>{});tick=setInterval(()=>{const n=Math.floor((Date.now()-t0)/1000);if($('clock'))$('clock').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(n>=600)rec?.stop()},250)}
+// ---------- Sending a file in pieces ----------
+const b64=b=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(b)});
+async function upload(){const note=$('nt')?.value.trim()||'',file=blob,b=$('send');busy(true);oops('');rid||=uid();let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch{}
+ try{const s=await call({code,action:'start',name:P().name+' '+bkind,type:file.type||(bkind=='video'?'video/mp4':'image/jpeg'),size:file.size});let at=0;b.textContent='Sending... 0%';
+  for(;;){const r=await call({code,action:'piece',upload:s.upload,start:at,data:await b64(file.slice(at,at+s.piece))},6);if(r.done)break;at=r.next;b.textContent=`Sending... ${Math.round(at/file.size*100)}%`}
+  b.textContent='Almost done...';await send(bkind,{upload:s.upload,text:note});if(v=='done')blob=null;else b.textContent='Try Again'}
+ catch(e){busy(false);b.textContent='Try Again';oops(say(e))}finally{lock?.release?.()}}
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;bkind=f.type.startsWith('image/')?'photo':'video';blob=f;rid='';draw('check')};
+$('c').onclick=async ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const s=b.dataset;
+ if(s.go){if(v=='note'&&$('nt'))words=$('nt').value;rid='';return draw(s.go)}
+ if(s.open){pid=s.open;words='';rid='';return draw('player')}
+ if(s.drill){const d=DRILLS[s.drill];return send('drill',{more:{name:d[0],how:d[1],much:d[2]}})}
+ if(s.rm){const y=scrollY,box=b.closest('.item');b.disabled=true;try{D=await call({code,action:'remove',id:s.rm});box.innerHTML='<b>Removed.</b> <button class="rm">Undo</button>';box.lastChild.onclick=async e=>{e.stopPropagation();e.target.disabled=true;try{D=await call({code,action:'remove',id:s.rm,undo:true});draw();scrollTo(0,y)}catch(x){e.target.disabled=false;e.target.textContent='Undo (try again)'}}}catch(e){b.disabled=false;b.textContent='Remove (try again)'}return}
+ if(s.do=='rec')record();if(s.do=='stop')rec?.stop();if(s.do=='pick')$('file').click();if(s.do=='send')upload();
+ if(s.do=='same')save({action:'combine',player:P().site?s.id:pid,other:P().site?pid:s.id},'player');
+ if(s.do=='notsame'){put('brq-not-'+[pid,s.id].sort(),1);draw()}
+ if(s.do=='hide'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Tap again to remove ${first(P())}. The family's page will stop working.`}else save({action:'hide',player:pid},'list')}
+ if(s.do=='out'){code='';D=null;put(K);draw('in')}};
+addEventListener('beforeunload',e=>{if(rec||$('send')?.disabled)e.preventDefault()});
+draw('in');
+if(code){$('pw').value=code;submit()}
+}
+</script></body></html>
