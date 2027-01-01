@@ -8,6 +8,7 @@ const HEAD = {
   Orders: ['Order ID', 'Order', 'Player ID', 'Parent email', 'First name', 'Hitting', 'Reel added', 'Seen'],
   Coaches: ['Coach', 'Password', 'Active (yes or no)'],
   Measurements: ['Key', 'Measurement', 'Unit', 'Better when it goes (up or down)', 'Showing (yes or no)', 'Added'],
+  Breakdowns: ['Breakdown ID', 'Player ID', 'Player', 'Asked', 'Folder ID', 'Clip ID', 'Clip size', 'Jamie\'s note', 'Status', 'Draft', 'Draft file ID', 'Draft type', 'Draft size', 'Draft words', 'Updated'],
 };
 const SITE = 'https://baseballreeliq.com/player/#';
 // Folders the order script uses, on info@.
@@ -36,8 +37,8 @@ function api(req) {
   if (req.key !== undefined) return family_(req);
   const coach = coach_(req.code);
   if (coach.error) return coach;
-  const act = { open: () => everything_(coach.name), add: () => add_(req), post: () => post_(req, coach.name), remove: () => remove_(req), hide: () => hide_(req), combine: () => combine_(req), measure: () => measure_(req), setRush: () => setRush_(req),
-    start: () => start_(req), piece: () => piece_(req), media: () => media_(req, live_('Updates')) };
+  const act = { open: () => everything_(coach.name), add: () => add_(req), post: () => post_(req, coach.name), remove: () => remove_(req), hide: () => hide_(req), combine: () => combine_(req), measure: () => measure_(req), setRush: () => setRush_(req), breakdown: () => breakdown_(req), answer: () => answerDraft_(req),
+    start: () => start_(req), piece: () => piece_(req), media: () => media_(req, live_().concat(breakdowns_().filter(b => b[10]).map(b => ['draft-' + b[0] + '-' + b[9], '', '', '', '', '', '', b[10], b[11], b[12]]))) };
   return Object.prototype.hasOwnProperty.call(act, req.action) ? act[req.action]() : { error: 'bad' };
 }
 
@@ -76,6 +77,7 @@ const on_ = p => /^y/i.test(p[4]) && !p[7];
 function everything_(coach) {
   const players = rows_('Players').filter(on_), ids = players.map(p => p[0]);
   return { coach, today: today_(), tests: tests_(), rush: rush_().on, players: players.map(p => ({ id: p[0], name: p[1], about: [[p[10], p[11]].filter(Boolean).join(', '), p[12]].filter(Boolean).join(' · '), link: SITE + p[2], password: p[3], from: p[5], site: !!p[6] || p[5] === 'Website' })),
+    breakdowns: breakdowns_().filter(b => ids.includes(b[1])).map(b => ({ id: b[0], player: b[1], date: b[3], note: b[7], status: b[8], draft: Number(b[9]) || 0, type: b[11], size: Number(b[12]) || 0, words: b[13] ? JSON.parse(b[13]) : null })),
     updates: live_().filter(u => ids.includes(u[1])).map(update_) };
 }
 function newPlayer_(name, from, email, id) {
@@ -131,6 +133,7 @@ function combine_(req) {
     const ps = rows_('Players'), a = ps.findIndex(p => p[0] === req.player && on_(p)), b = ps.findIndex(p => p[0] === req.other && on_(p));
     if (a < 0 || b < 0 || a === b || (ps[a][6] && ps[b][6])) return { error: 'bad' };
     rows_('Updates').forEach((u, i) => { if (u[1] === ps[b][0]) { put_('Updates', i, 2, ps[a][0]); put_('Updates', i, 3, ps[a][1]); } });
+    if (tab_('Breakdowns')) rows_('Breakdowns').forEach((x, i) => { if (x[1] === ps[b][0]) { put_('Breakdowns', i, 2, ps[a][0]); put_('Breakdowns', i, 3, ps[a][1]); } });
     rows_('Orders').forEach((o, i) => { if (o[2] === ps[b][0]) put_('Orders', i, 3, ps[a][0]); });
     if (ps[b][6]) put_('Players', a, 7, ps[b][6]);
     put_('Players', b, 8, ps[a][0]);
@@ -286,6 +289,8 @@ const answer_ = (text, question) => ((text.replace(/\r/g, '').split('\n\n').find
 function checkOrders() {
   const out = locked_(() => { newOrders_(); finishedReels_(); return {}; });
   if (out.error) console.log('Busy, will try again in 10 minutes.');
+  sendClips_();
+  readDrafts_();
 }
 function newOrders_() {
   const seen = rows_('Orders').map(o => o[0]);
@@ -359,6 +364,109 @@ function addHits_(p, id, date, lines) {
   append_('Updates', [id, p[0], p[1], date, 'numbers', '', JSON.stringify(more), '', '', '', 'Reel', '', stamp_()]);
 }
 
+// ---------- Full breakdowns ----------
+// Jamie can send a clip for the full breakdown instead of posting it. Each one gets a private folder, and everything is passed in files:
+//   from here   Details.txt, the clip (in pieces when it's big), READY.txt last
+//   from us     DRAFT 1.txt, then DRAFT 1.mp4
+//   from Jamie  CHANGES 1.txt or APPROVED 1.txt, and so on with 2, 3. CANCELLED.txt calls it off.
+//   from us     FINAL OK.txt with the draft's number, once Mark has OK'd it. Only then does the family's page show it.
+// Status goes: sending, making, ready, approved, posted (or cancelled).
+const breakdowns_ = () => tab_('Breakdowns') ? rows_('Breakdowns').filter(b => !['posted', 'cancelled'].includes(b[8])) : [];
+const CLIP_PIECE = 7 * 1024 * 1024;
+function breakdownsFolder_() {
+  const props = PropertiesService.getScriptProperties();
+  let id = props.getProperty('breakdowns');
+  if (!id) { id = Drive.Files.create({ name: 'Jamie breakdowns (private)', mimeType: 'application/vnd.google-apps.folder' }).id; props.setProperty('breakdowns', id); }
+  return id;
+}
+const note_ = (folder, name, text) => Drive.Files.create({ name, mimeType: 'text/plain', parents: [folder] }, Utilities.newBlob(text, 'text/plain'));
+function breakdown_(req) {
+  if (!/^[a-z0-9]{12,40}$/.test(req.id)) return { error: 'bad' };
+  const up = JSON.parse(CacheService.getScriptCache().get('up' + req.upload) || 'null');
+  if (!up || !up.file) return { error: 'upload' };
+  if (!/^video\//.test(up.type)) return { error: 'bad' };
+  return locked_(() => {
+    const p = rows_('Players').find(x => x[0] === req.player && on_(x)), text = clean_(req.text, 1000), where = req.where === 'game' ? 'Game' : 'Practice';
+    if (!p) return { error: 'bad' };
+    if (!rows_('Breakdowns').some(b => b[0] === req.id)) {
+      const folder = Drive.Files.create({ name: (/\(sample\)/i.test(p[1]) ? 'TEST ' : '') + today_() + ' ' + p[1], mimeType: 'application/vnd.google-apps.folder', parents: [breakdownsFolder_()] }).id;
+      note_(folder, 'Details.txt', ['PLAYER: ' + p[1], 'TEAM: ' + (p[12] || 'not known'), 'BATS: ' + (p[13] || 'not known'), 'CLIP FROM: ' + where, 'SENT: ' + stamp_(), 'JAMIE\'S NOTE: ' + (text || 'none')].join('\n'));
+      append_('Breakdowns', [req.id, p[0], p[1], today_(), folder, up.file, up.size, text, 'sending', '', '', '', '', '', stamp_()]);
+    }
+    SpreadsheetApp.flush();
+    return everything_('');
+  });
+}
+// Jamie's answer to a draft. It only counts for the draft Jamie was looking at.
+function answerDraft_(req) {
+  return locked_(() => {
+    const i = rows_('Breakdowns').findIndex(b => b[0] === req.id), b = rows_('Breakdowns')[i], text = clean_(req.text, 3000);
+    if (i < 0) return { error: 'bad' };
+    if (req.cancel) { if (!['posted', 'cancelled'].includes(b[8])) { note_(b[4], 'CANCELLED.txt', stamp_()); put_('Breakdowns', i, 9, 'cancelled'); } }
+    else if (b[8] === 'ready' && Number(b[9]) === req.draft && (req.ok === true || text)) {
+      note_(b[4], (req.ok === true ? 'APPROVED ' : 'CHANGES ') + req.draft + '.txt', req.ok === true ? stamp_() : text);
+      put_('Breakdowns', i, 9, req.ok === true ? 'approved' : 'making'); put_('Breakdowns', i, 15, stamp_());
+    }
+    SpreadsheetApp.flush();
+    return everything_('');
+  });
+}
+const setBreakdown_ = (id, from, cells) => locked_(() => { // from: the status it must still have, so an answer that came in meanwhile wins
+  const i = rows_('Breakdowns').findIndex(b => b[0] === id && b[8] === from);
+  if (i >= 0) Object.keys(cells).forEach(c => put_('Breakdowns', i, Number(c), cells[c]));
+  return {};
+});
+// Copies the clip into its folder, in pieces small enough to pick up. A long one carries on in the next run.
+function sendClips_() {
+  const stop = Date.now() + 200000;
+  breakdowns_().filter(b => b[8] === 'sending').forEach(b => {
+    try {
+      const size = Number(b[6]), n = Math.ceil(size / CLIP_PIECE), have = list_(b[4]).map(f => f.name);
+      for (let k = 1; k <= n; k++) {
+        const name = n === 1 ? 'clip.mp4' : 'clip.mp4.part' + k + 'of' + n, at = (k - 1) * CLIP_PIECE;
+        if (have.includes(name)) continue;
+        if (Date.now() > stop) return;
+        const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + b[5] + '?alt=media', { headers: Object.assign({ Range: 'bytes=' + at + '-' + (Math.min(at + CLIP_PIECE, size) - 1) }, auth_()) });
+        Drive.Files.create({ name, mimeType: 'application/octet-stream', parents: [b[4]] }, Utilities.newBlob(r.getContent(), 'application/octet-stream'));
+      }
+      if (!have.includes('READY.txt')) note_(b[4], 'READY.txt', n + (n === 1 ? ' file, ' : ' pieces, ') + size + ' bytes');
+      setBreakdown_(b[0], 'sending', { 9: 'making', 15: stamp_() });
+    } catch (err) { console.error('Clip for ' + b[2] + ': ' + err); }
+  });
+}
+function draftWords_(text) {
+  const out = {}, keys = { TITLE: 'title', "WHAT'S WORKING": 'good', 'WHAT TO WORK ON': 'work', 'DRILL TO DO AT HOME': 'drill', NUMBERS: 'numbers' };
+  let key = '';
+  text.replace(/\r|^\uFEFF/g, '').replace(/\u2019/g, "'").split('\n').forEach(line => { const k = keys[line.trim().replace(/:$/, '')]; if (k) { key = k; out[k] = ''; } else if (key) out[key] += line + '\n'; });
+  Object.keys(out).forEach(k => out[k] = out[k].trim().slice(0, 1200));
+  return out;
+}
+function readDrafts_() {
+  breakdowns_().filter(b => ['making', 'approved'].includes(b[8])).forEach(b => {
+    try {
+      const files = list_(b[4]), find = name => files.find(f => f.name === name);
+      if (b[8] === 'making') {
+        const n = Math.max(0, ...files.map(f => Number((f.name.match(/^DRAFT (\d+)\.mp4$/) || [])[1] || 0))), words = find('DRAFT ' + n + '.txt');
+        if (!n || !words || n <= (Number(b[9]) || 0)) return;
+        const v = find('DRAFT ' + n + '.mp4');
+        setBreakdown_(b[0], 'making', { 9: 'ready', 10: n, 11: v.id, 12: 'video/mp4', 13: v.size, 14: JSON.stringify(draftWords_(read_(words.id))), 15: stamp_() });
+        return;
+      }
+      const ok = find('FINAL OK.txt');
+      if (!ok || read_(ok.id).replace(/\D/g, '') !== b[9]) return;
+      const w = JSON.parse(b[13] || '{}');
+      locked_(() => {
+        const all = rows_('Breakdowns'), i = all.findIndex(x => x[0] === b[0] && x[8] === 'approved'), p = i >= 0 && rows_('Players').find(x => x[0] === all[i][1]);
+        if (!p) return {};
+        if (!rows_('Updates').some(u => u[0] === b[0])) append_('Updates', [b[0], p[0], p[1], today_(), 'reel', clean_(w.title, 60) || 'Swing Breakdown', JSON.stringify({ good: w.good || '', work: w.work || '', drill: w.drill || '' }), b[10], b[11], b[12], 'Jamie', '', stamp_()]);
+        if (w.numbers) addHits_(p, 'hits' + b[0].slice(0, 30), b[3], w.numbers.split('\n').map(l => l.split('|').map(x => x.trim())));
+        put_('Breakdowns', i, 9, 'posted'); put_('Breakdowns', i, 15, stamp_());
+        return {};
+      });
+    } catch (err) { console.error('Breakdown for ' + b[2] + ': ' + err); }
+  });
+}
+
 // ---------- One-time setup. It refuses to run twice, so it can't wipe anything. ----------
 function setup() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
@@ -385,6 +493,12 @@ function upgrade() {
     s.getRange(1, 1, 1, w).setValues([HEAD.Measurements]).setBackground('#0b1730').setFontColor('#f4f8fc').setFontWeight('bold').setWrap(true); s.setFrozenRows(1);
     FIRST.forEach(t => append_('Measurements', [...t, 'up', 'yes', today_()]));
   }
+  if (!tab_('Breakdowns')) {
+    const s = book.insertSheet('Breakdowns', book.getSheets().length), w = HEAD.Breakdowns.length;
+    s.getRange(1, 1, 1000, w).setNumberFormat('@');
+    s.getRange(1, 1, 1, w).setValues([HEAD.Breakdowns]).setBackground('#0b1730').setFontColor('#f4f8fc').setFontWeight('bold').setWrap(true); s.setFrozenRows(1);
+  }
+  console.log('Breakdowns folder: ' + breakdownsFolder_());
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('rush')) props.setProperty('rush', JSON.stringify({ on: true, since: Date.now() })); // Mark, January 1, 2027: start with rush jobs on
   const ps = tab_('Players');
