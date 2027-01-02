@@ -38,6 +38,9 @@
    who, pic, note = the line under the video: the coach and what the coach said
    about = a short description for screen readers. */
 const TOP_VIDEOS = [
+  {file:"battery",    name:"The Battery", start:1,
+   who:"Aidan Murphy and Landon Travis", pic:"favicon.svg", note:"A slide step, a quick throw, and three runners out at second.",
+   about:"The Battery: pitcher Aidan Murphy and catcher Landon Travis throw out three runners at second base"},
   {file:"christmas",  name:"Christmas",   start:2.6,
    who:"Jamie Hemingway, former pro", pic:"jamie-card.jpg", note:"Stay back and trust your hands. Take the high pitch.",
    about:"Baseball Reel IQ Christmas video: four player swings with exit velo and distance, and feedback from Jamie Hemingway"},
@@ -178,7 +181,7 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppe
 .vtog button[aria-pressed=true]{background:var(--clay);color:#fff}
 .vtog.auto button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--chalk);transform-origin:0 50%;animation:fill var(--sec) linear}
 @keyframes fill{from{transform:scaleX(0)}}
-@media(max-width:480px){.vtog button{font-size:16px;padding:0 4px;letter-spacing:.2px}.hero .say p{font-size:17px}}
+@media(max-width:480px){.vtog button{font-size:16px;padding:0 4px;letter-spacing:.2px}.vtog .tabs button{font-size:min(15px,3.7vw);padding:0 1px;letter-spacing:0}.hero .say p{font-size:17px}}
 .clay{height:22px;background:repeating-linear-gradient(90deg,var(--clay) 0 60px,var(--clay2) 60px 62px);position:relative;z-index:3}
 @media(max-width:900px){
   .hero .wrap{grid-template-columns:1fr}
